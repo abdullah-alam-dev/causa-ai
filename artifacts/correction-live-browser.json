@@ -1,0 +1,823 @@
+{
+  "incident": "checkout",
+  "records": [
+    {
+      "id": "E1",
+      "time": "14:02:00",
+      "title": "Connection pool reduced",
+      "kind": "change",
+      "text": "release checkout-v2.18 changes DB_POOL_MAX from 80 to 8. Request concurrency remains 64."
+    },
+    {
+      "id": "E2",
+      "time": "14:03:12",
+      "title": "Pool wait queue grows",
+      "kind": "log",
+      "text": "checkout-api pool_in_use=8 pool_max=8 wait_queue=56 acquire_timeout_ms=5000."
+    },
+    {
+      "id": "E3",
+      "time": "14:04:01",
+      "title": "Retries amplify load",
+      "kind": "log",
+      "text": "checkout-api acquire timeout triggers immediate retry, attempts=3, jitter=false. Query arrival rate increases 2.7x."
+    },
+    {
+      "id": "E4",
+      "time": "14:04:38",
+      "title": "Database CPU spikes",
+      "kind": "metric",
+      "text": "database cpu=91%, active_queries=74, p95_query_ms=840. CPU spike begins after retry growth."
+    },
+    {
+      "id": "E5",
+      "time": "14:05:10",
+      "title": "Checkout SLO breached",
+      "kind": "alert",
+      "text": "checkout-api http_5xx=38%, p99_latency_ms=6200. Payments and inventory services remain healthy."
+    },
+    {
+      "id": "E6",
+      "time": "14:06:20",
+      "title": "Traffic stayed flat",
+      "kind": "metric",
+      "text": "edge requests_per_second=410, baseline=408. No request surge or abnormal client distribution."
+    },
+    {
+      "id": "E7",
+      "time": "14:09:00",
+      "title": "Pool restored, service recovers",
+      "kind": "change",
+      "text": "DB_POOL_MAX restored to 80. Wait queue drains, retries fall and checkout errors return to 0.4% by 14:11."
+    }
+  ],
+  "causal_model": {
+    "nodes": [
+      {
+        "id": "pool",
+        "label": "Pool reduced",
+        "event": "E1",
+        "parents": [],
+        "rule": "all"
+      },
+      {
+        "id": "queue",
+        "label": "Pool exhaustion",
+        "event": "E2",
+        "parents": [
+          "pool"
+        ],
+        "rule": "all"
+      },
+      {
+        "id": "retry",
+        "label": "Retry amplification",
+        "event": "E3",
+        "parents": [
+          "queue"
+        ],
+        "rule": "all"
+      },
+      {
+        "id": "cpu",
+        "label": "Database pressure",
+        "event": "E4",
+        "parents": [
+          "retry"
+        ],
+        "rule": "all"
+      },
+      {
+        "id": "failure",
+        "label": "Checkout failures",
+        "event": "E5",
+        "parents": [
+          "queue",
+          "cpu"
+        ],
+        "rule": "any"
+      }
+    ],
+    "simulation": {
+      "arrival_rate": 64,
+      "capacity": 80,
+      "effects": {
+        "pool": {
+          "capacity_factor": 0.1
+        },
+        "retry": {
+          "load_factor": 2.7
+        }
+      }
+    },
+    "unit": "%"
+  },
+  "investigation": {
+    "scenario_id": "checkout",
+    "mode": "gemini",
+    "requested_mode": "gemini",
+    "llm_calls": 2,
+    "hypotheses": [
+      {
+        "id": "prop1",
+        "root_event": "E1",
+        "title": "Configuration-Induced Connection Pool Saturation and Retry Storm",
+        "mechanism": "A deployment config change reduced DB_POOL_MAX from 80 to 8 while concurrency remained at 64. When the pool saturated, acquire timeouts without jitter caused aggressive immediate retries, amplifying query load on the database and spiking CPU and latency.",
+        "decision_level": "supported",
+        "category": "model_assessed_inference",
+        "verdict": "supported",
+        "score": 0,
+        "claims": [
+          {
+            "text": "release checkout-v2.18 changes DB_POOL_MAX from 80 to 8. Request concurrency remains 64.",
+            "citations": [
+              "E1"
+            ],
+            "valid_citations": true,
+            "supported": true,
+            "semantic_coverage": 1,
+            "category": "verified_source_excerpt",
+            "reason": "Whole source record preserved (provenance only; semantic support requires review)"
+          },
+          {
+            "text": "checkout-api pool_in_use=8 pool_max=8 wait_queue=56 acquire_timeout_ms=5000.",
+            "citations": [
+              "E2"
+            ],
+            "valid_citations": true,
+            "supported": true,
+            "semantic_coverage": 1,
+            "category": "verified_source_excerpt",
+            "reason": "Whole source record preserved (provenance only; semantic support requires review)"
+          },
+          {
+            "text": "checkout-api acquire timeout triggers immediate retry, attempts=3, jitter=false. Query arrival rate increases 2.7x.",
+            "citations": [
+              "E3"
+            ],
+            "valid_citations": true,
+            "supported": true,
+            "semantic_coverage": 1,
+            "category": "verified_source_excerpt",
+            "reason": "Whole source record preserved (provenance only; semantic support requires review)"
+          },
+          {
+            "text": "database cpu=91%, active_queries=74, p95_query_ms=840. CPU spike begins after retry growth.",
+            "citations": [
+              "E4"
+            ],
+            "valid_citations": true,
+            "supported": true,
+            "semantic_coverage": 1,
+            "category": "verified_source_excerpt",
+            "reason": "Whole source record preserved (provenance only; semantic support requires review)"
+          },
+          {
+            "text": "checkout-api http_5xx=38%, p99_latency_ms=6200. Payments and inventory services remain healthy.",
+            "citations": [
+              "E5"
+            ],
+            "valid_citations": true,
+            "supported": true,
+            "semantic_coverage": 1,
+            "category": "verified_source_excerpt",
+            "reason": "Whole source record preserved (provenance only; semantic support requires review)"
+          },
+          {
+            "text": "DB_POOL_MAX restored to 80. Wait queue drains, retries fall and checkout errors return to 0.4% by 14:11.",
+            "citations": [
+              "E7"
+            ],
+            "valid_citations": true,
+            "supported": true,
+            "semantic_coverage": 1,
+            "category": "verified_source_excerpt",
+            "reason": "Whole source record preserved (provenance only; semantic support requires review)"
+          }
+        ],
+        "contradictions": [],
+        "challenge": "Record E1 shows the initiating configuration change reducing pool size below active concurrency. Records E2, E3, and E4 trace the exact mechanism of pool saturation, timeout-triggered retries amplifying load, and subsequent database CPU spikes. Record E5 captures the resulting SLO breach, and Record E7 confirms full recovery upon restoring the pool limit. The records directly trace the causal chain from configuration reduction (E1) to pool queue growth (E2), retry amplification (E3), database CPU spike (E4), SLO breach (E5), flat external traffic ruling out traffic surges (E6), and successful remediation upon restoring the configuration (E7).",
+        "skeptic_source": "Independent second-stage synthesis; model assessment, not causal proof",
+        "assumptions": [],
+        "confounders": [],
+        "relationships": [
+          {
+            "cause": "E1",
+            "effect": "E2",
+            "kind": "causal",
+            "evidence_ids": [
+              "E1",
+              "E2"
+            ],
+            "reason": "Reducing DB_POOL_MAX to 8 directly caused the connection pool to saturate under 64 concurrent requests, growing the wait queue.",
+            "category": "model_assessed_inference",
+            "temporally_consistent": true
+          },
+          {
+            "cause": "E2",
+            "effect": "E3",
+            "kind": "causal",
+            "evidence_ids": [
+              "E2",
+              "E3"
+            ],
+            "reason": "Connection acquire timeouts in the saturated pool triggered immediate retries without jitter.",
+            "category": "model_assessed_inference",
+            "temporally_consistent": true
+          },
+          {
+            "cause": "E3",
+            "effect": "E4",
+            "kind": "causal",
+            "evidence_ids": [
+              "E3",
+              "E4"
+            ],
+            "reason": "The 2.7x increase in query arrival rate from retries directly caused active queries and database CPU to spike.",
+            "category": "model_assessed_inference",
+            "temporally_consistent": true
+          },
+          {
+            "cause": "E4",
+            "effect": "E5",
+            "kind": "causal",
+            "evidence_ids": [
+              "E4",
+              "E5"
+            ],
+            "reason": "Database resource saturation and query latency resulted in HTTP 5xx errors and latency spikes breaching the checkout SLO.",
+            "category": "model_assessed_inference",
+            "temporally_consistent": true
+          },
+          {
+            "cause": "E7",
+            "effect": "E5",
+            "kind": "recovery",
+            "evidence_ids": [
+              "E5",
+              "E7"
+            ],
+            "reason": "Restoring DB_POOL_MAX to 80 drained the queue and returned checkout error rates to normal baseline levels.",
+            "category": "model_assessed_inference",
+            "temporally_consistent": null
+          }
+        ],
+        "alternatives": [
+          {
+            "explanation": "External traffic surge caused database CPU exhaustion and subsequent failures.",
+            "status": "ruled_out",
+            "evidence_ids": [
+              "E6"
+            ],
+            "reason": "Edge metrics explicitly demonstrate that requests per second remained completely flat (410 vs baseline 408), disproving an external traffic surge."
+          }
+        ],
+        "evidence_review": [
+          {
+            "record": "E1",
+            "role": "observation",
+            "reason": "Identifies the root configuration change reducing DB_POOL_MAX."
+          },
+          {
+            "record": "E2",
+            "role": "observation",
+            "reason": "Shows immediate pool saturation and wait queue growth."
+          },
+          {
+            "record": "E3",
+            "role": "observation",
+            "reason": "Demonstrates how acquire timeouts triggered immediate retries, amplifying query arrival rate."
+          },
+          {
+            "record": "E4",
+            "role": "observation",
+            "reason": "Traces the database CPU and active query spikes following retry growth."
+          },
+          {
+            "record": "E5",
+            "role": "observation",
+            "reason": "Captures the resulting checkout SLO breach (HTTP 5xx and latency)."
+          },
+          {
+            "record": "E6",
+            "role": "observation",
+            "reason": "Provides counterevidence against an external traffic surge."
+          },
+          {
+            "record": "E7",
+            "role": "observation",
+            "reason": "Confirms service recovery and error rate normalization upon reverting the configuration change."
+          }
+        ],
+        "verification": {
+          "admissible": true,
+          "failures": [],
+          "semantic_authority": "Second model judgment; exact source provenance checked independently"
+        },
+        "incident_outcome": {
+          "record": "E5",
+          "description": "Checkout service SLO breached due to high error rates and latency resulting from connection pool exhaustion and retry storms."
+        },
+        "checks": {
+          "temporal_consistent": true
+        }
+      }
+    ],
+    "conclusion": "prop1",
+    "root_event": "E1",
+    "decision_level": "supported",
+    "tentative_lead": null,
+    "uncertainty": "None. The causal chain from configuration change through pool saturation, retry amplification, database CPU exhaustion, SLO breach, and successful remediation via configuration rollback is completely corroborated by direct logs, metrics, and change records.",
+    "abstention_reason": null,
+    "integrity": {
+      "claims": [
+        {
+          "text": "release checkout-v2.18 changes DB_POOL_MAX from 80 to 8. Request concurrency remains 64.",
+          "citations": [
+            "E1"
+          ],
+          "valid_citations": true,
+          "supported": true,
+          "semantic_coverage": 1,
+          "category": "verified_source_excerpt",
+          "reason": "Whole source record preserved (provenance only; semantic support requires review)"
+        },
+        {
+          "text": "checkout-api pool_in_use=8 pool_max=8 wait_queue=56 acquire_timeout_ms=5000.",
+          "citations": [
+            "E2"
+          ],
+          "valid_citations": true,
+          "supported": true,
+          "semantic_coverage": 1,
+          "category": "verified_source_excerpt",
+          "reason": "Whole source record preserved (provenance only; semantic support requires review)"
+        },
+        {
+          "text": "checkout-api acquire timeout triggers immediate retry, attempts=3, jitter=false. Query arrival rate increases 2.7x.",
+          "citations": [
+            "E3"
+          ],
+          "valid_citations": true,
+          "supported": true,
+          "semantic_coverage": 1,
+          "category": "verified_source_excerpt",
+          "reason": "Whole source record preserved (provenance only; semantic support requires review)"
+        },
+        {
+          "text": "database cpu=91%, active_queries=74, p95_query_ms=840. CPU spike begins after retry growth.",
+          "citations": [
+            "E4"
+          ],
+          "valid_citations": true,
+          "supported": true,
+          "semantic_coverage": 1,
+          "category": "verified_source_excerpt",
+          "reason": "Whole source record preserved (provenance only; semantic support requires review)"
+        },
+        {
+          "text": "checkout-api http_5xx=38%, p99_latency_ms=6200. Payments and inventory services remain healthy.",
+          "citations": [
+            "E5"
+          ],
+          "valid_citations": true,
+          "supported": true,
+          "semantic_coverage": 1,
+          "category": "verified_source_excerpt",
+          "reason": "Whole source record preserved (provenance only; semantic support requires review)"
+        },
+        {
+          "text": "DB_POOL_MAX restored to 80. Wait queue drains, retries fall and checkout errors return to 0.4% by 14:11.",
+          "citations": [
+            "E7"
+          ],
+          "valid_citations": true,
+          "supported": true,
+          "semantic_coverage": 1,
+          "category": "verified_source_excerpt",
+          "reason": "Whole source record preserved (provenance only; semantic support requires review)"
+        }
+      ],
+      "total": 6,
+      "valid": 6,
+      "supported": 6,
+      "unsupported": 0
+    },
+    "timeline": [
+      {
+        "id": "E1",
+        "time": "14:02:00",
+        "title": "Connection pool reduced",
+        "kind": "change",
+        "text": "release checkout-v2.18 changes DB_POOL_MAX from 80 to 8. Request concurrency remains 64.",
+        "context": "observed"
+      },
+      {
+        "id": "E2",
+        "time": "14:03:12",
+        "title": "Pool wait queue grows",
+        "kind": "log",
+        "text": "checkout-api pool_in_use=8 pool_max=8 wait_queue=56 acquire_timeout_ms=5000.",
+        "context": "observed"
+      },
+      {
+        "id": "E3",
+        "time": "14:04:01",
+        "title": "Retries amplify load",
+        "kind": "log",
+        "text": "checkout-api acquire timeout triggers immediate retry, attempts=3, jitter=false. Query arrival rate increases 2.7x.",
+        "context": "observed"
+      },
+      {
+        "id": "E4",
+        "time": "14:04:38",
+        "title": "Database CPU spikes",
+        "kind": "metric",
+        "text": "database cpu=91%, active_queries=74, p95_query_ms=840. CPU spike begins after retry growth.",
+        "context": "observed"
+      },
+      {
+        "id": "E5",
+        "time": "14:05:10",
+        "title": "Checkout SLO breached",
+        "kind": "alert",
+        "text": "checkout-api http_5xx=38%, p99_latency_ms=6200. Payments and inventory services remain healthy.",
+        "context": "observed"
+      },
+      {
+        "id": "E6",
+        "time": "14:06:20",
+        "title": "Traffic stayed flat",
+        "kind": "metric",
+        "text": "edge requests_per_second=410, baseline=408. No request surge or abnormal client distribution.",
+        "context": "observed"
+      },
+      {
+        "id": "E7",
+        "time": "14:09:00",
+        "title": "Pool restored, service recovers",
+        "kind": "change",
+        "text": "DB_POOL_MAX restored to 80. Wait queue drains, retries fall and checkout errors return to 0.4% by 14:11.",
+        "context": "observed"
+      }
+    ],
+    "retrieved_ids": [
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "E5",
+      "E6",
+      "E7"
+    ],
+    "searches": [
+      {
+        "hypothesis": "search_evidence",
+        "query": "checkout-api acquire timeout retry configuration jitter DB_POOL_MAX",
+        "results": [
+          {
+            "event_id": "E1",
+            "score": 1,
+            "requested": true
+          },
+          {
+            "event_id": "E2",
+            "score": 1,
+            "requested": true
+          },
+          {
+            "event_id": "E3",
+            "score": 1,
+            "requested": true
+          },
+          {
+            "event_id": "E4",
+            "score": 1,
+            "requested": true
+          },
+          {
+            "event_id": "E7",
+            "score": 0.058531,
+            "text": "DB_POOL_MAX restored to 80. Wait queue drains, retries fall and checkout errors return to 0.4% by 14:11."
+          },
+          {
+            "event_id": "E5",
+            "score": 0.05482,
+            "text": "checkout-api http_5xx=38%, p99_latency_ms=6200. Payments and inventory services remain healthy."
+          }
+        ]
+      },
+      {
+        "hypothesis": "search_evidence",
+        "query": "edge requests database cpu active queries recovery E7",
+        "results": [
+          {
+            "event_id": "E6",
+            "score": 1,
+            "requested": true
+          },
+          {
+            "event_id": "E7",
+            "score": 1,
+            "requested": true
+          },
+          {
+            "event_id": "E4",
+            "score": 0.265851,
+            "text": "database cpu=91%, active_queries=74, p95_query_ms=840. CPU spike begins after retry growth."
+          }
+        ]
+      },
+      {
+        "hypothesis": "search_evidence",
+        "query": "checkout SLO breached E5",
+        "results": [
+          {
+            "event_id": "E5",
+            "score": 1,
+            "requested": true
+          },
+          {
+            "event_id": "E7",
+            "score": 0.071769,
+            "text": "DB_POOL_MAX restored to 80. Wait queue drains, retries fall and checkout errors return to 0.4% by 14:11."
+          }
+        ]
+      },
+      {
+        "hypothesis": "analyze_hypotheses",
+        "query": "checkout-api acquire timeout retry configuration jitter DB_POOL_MAX",
+        "results": [
+          {
+            "event_id": "E3",
+            "score": 0.387483,
+            "text": "checkout-api acquire timeout triggers immediate retry, attempts=3, jitter=false. Query arrival rate increases 2.7x."
+          },
+          {
+            "event_id": "E1",
+            "score": 0.072105,
+            "text": "release checkout-v2.18 changes DB_POOL_MAX from 80 to 8. Request concurrency remains 64."
+          },
+          {
+            "event_id": "E4",
+            "score": 0.063544,
+            "text": "database cpu=91%, active_queries=74, p95_query_ms=840. CPU spike begins after retry growth."
+          },
+          {
+            "event_id": "E7",
+            "score": 0.058531,
+            "text": "DB_POOL_MAX restored to 80. Wait queue drains, retries fall and checkout errors return to 0.4% by 14:11."
+          },
+          {
+            "event_id": "E2",
+            "score": 0.058376,
+            "text": "checkout-api pool_in_use=8 pool_max=8 wait_queue=56 acquire_timeout_ms=5000."
+          },
+          {
+            "event_id": "E5",
+            "score": 0.05482,
+            "text": "checkout-api http_5xx=38%, p99_latency_ms=6200. Payments and inventory services remain healthy."
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "reasons": {
+        "E1": "explicit record request",
+        "E2": "explicit record request",
+        "E3": "explicit record request",
+        "E4": "explicit record request",
+        "E6": "explicit record request",
+        "E7": "explicit record request",
+        "E5": "explicit record request"
+      },
+      "omitted": 0,
+      "safety_omitted": [],
+      "retrieved": 7,
+      "total": 7,
+      "scope": "Retrieved records only; omitted records are unreviewed, not presumed irrelevant"
+    },
+    "tool_calls": [
+      {
+        "name": "search_evidence",
+        "args": {
+          "query": "checkout-api acquire timeout retry configuration jitter DB_POOL_MAX",
+          "record_ids": [
+            "E1",
+            "E2",
+            "E3",
+            "E4"
+          ]
+        },
+        "origin": "model"
+      },
+      {
+        "name": "search_evidence",
+        "args": {
+          "record_ids": [
+            "E6",
+            "E7"
+          ],
+          "query": "edge requests database cpu active queries recovery E7"
+        },
+        "origin": "model"
+      },
+      {
+        "name": "search_evidence",
+        "args": {
+          "query": "checkout SLO breached E5",
+          "record_ids": [
+            "E5"
+          ]
+        },
+        "origin": "model"
+      },
+      {
+        "name": "analyze_hypotheses",
+        "args": {
+          "query": "checkout-api acquire timeout retry configuration jitter DB_POOL_MAX",
+          "proposals": [
+            {
+              "id": "prop1",
+              "evidence_ids": [
+                "E1",
+                "E2",
+                "E3",
+                "E4"
+              ],
+              "title": "Configuration-Induced Connection Pool Saturation and Retry Storm",
+              "mechanism": "A deployment config change reduced the database connection pool limit from 80 to 8 while concurrency remained at 64. When the pool saturated, connection acquire timeouts without jitter caused aggressive immediate retries, amplifying request load on the database and spiking CPU.",
+              "root_event": "E1"
+            },
+            {
+              "title": "Internal Retry Amplification Independent of External Traffic",
+              "mechanism": "Although external edge request traffic remained flat, internal polling or retry mechanics triggered a cascading resource exhaustion after the pool size was constrained, pointing to client-side retry feedback loops rather than external traffic surges.",
+              "root_event": "E1",
+              "id": "prop2",
+              "evidence_ids": [
+                "E1",
+                "E6"
+              ]
+            }
+          ]
+        },
+        "origin": "model"
+      }
+    ],
+    "trace": [
+      {
+        "tool": "reconstruct_timeline",
+        "detail": "7 source records ordered; timestamps remain source assertions",
+        "elapsed_ms": 1
+      },
+      {
+        "tool": "retrieve_evidence",
+        "detail": "7/7 records retrieved; omitted records remain unreviewed",
+        "elapsed_ms": 9973,
+        "searches": [
+          {
+            "hypothesis": "search_evidence",
+            "query": "checkout-api acquire timeout retry configuration jitter DB_POOL_MAX",
+            "results": [
+              {
+                "event_id": "E1",
+                "score": 1,
+                "requested": true
+              },
+              {
+                "event_id": "E2",
+                "score": 1,
+                "requested": true
+              },
+              {
+                "event_id": "E3",
+                "score": 1,
+                "requested": true
+              },
+              {
+                "event_id": "E4",
+                "score": 1,
+                "requested": true
+              },
+              {
+                "event_id": "E7",
+                "score": 0.058531,
+                "text": "DB_POOL_MAX restored to 80. Wait queue drains, retries fall and checkout errors return to 0.4% by 14:11."
+              },
+              {
+                "event_id": "E5",
+                "score": 0.05482,
+                "text": "checkout-api http_5xx=38%, p99_latency_ms=6200. Payments and inventory services remain healthy."
+              }
+            ]
+          },
+          {
+            "hypothesis": "search_evidence",
+            "query": "edge requests database cpu active queries recovery E7",
+            "results": [
+              {
+                "event_id": "E6",
+                "score": 1,
+                "requested": true
+              },
+              {
+                "event_id": "E7",
+                "score": 1,
+                "requested": true
+              },
+              {
+                "event_id": "E4",
+                "score": 0.265851,
+                "text": "database cpu=91%, active_queries=74, p95_query_ms=840. CPU spike begins after retry growth."
+              }
+            ]
+          },
+          {
+            "hypothesis": "search_evidence",
+            "query": "checkout SLO breached E5",
+            "results": [
+              {
+                "event_id": "E5",
+                "score": 1,
+                "requested": true
+              },
+              {
+                "event_id": "E7",
+                "score": 0.071769,
+                "text": "DB_POOL_MAX restored to 80. Wait queue drains, retries fall and checkout errors return to 0.4% by 14:11."
+              }
+            ]
+          },
+          {
+            "hypothesis": "analyze_hypotheses",
+            "query": "checkout-api acquire timeout retry configuration jitter DB_POOL_MAX",
+            "results": [
+              {
+                "event_id": "E3",
+                "score": 0.387483,
+                "text": "checkout-api acquire timeout triggers immediate retry, attempts=3, jitter=false. Query arrival rate increases 2.7x."
+              },
+              {
+                "event_id": "E1",
+                "score": 0.072105,
+                "text": "release checkout-v2.18 changes DB_POOL_MAX from 80 to 8. Request concurrency remains 64."
+              },
+              {
+                "event_id": "E4",
+                "score": 0.063544,
+                "text": "database cpu=91%, active_queries=74, p95_query_ms=840. CPU spike begins after retry growth."
+              },
+              {
+                "event_id": "E7",
+                "score": 0.058531,
+                "text": "DB_POOL_MAX restored to 80. Wait queue drains, retries fall and checkout errors return to 0.4% by 14:11."
+              },
+              {
+                "event_id": "E2",
+                "score": 0.058376,
+                "text": "checkout-api pool_in_use=8 pool_max=8 wait_queue=56 acquire_timeout_ms=5000."
+              },
+              {
+                "event_id": "E5",
+                "score": 0.05482,
+                "text": "checkout-api http_5xx=38%, p99_latency_ms=6200. Payments and inventory services remain healthy."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tool": "investigator",
+        "detail": "1 proposed explanations",
+        "elapsed_ms": 9974,
+        "source": "gemini"
+      },
+      {
+        "tool": "skeptic",
+        "detail": "0 rejected; 0 unresolved",
+        "elapsed_ms": 9975,
+        "source": "gemini"
+      },
+      {
+        "tool": "verify_citations",
+        "detail": "6/6 source excerpts preserved; semantic judgments remain model assessments",
+        "elapsed_ms": 9982
+      },
+      {
+        "tool": "finalize",
+        "detail": "Model-assessed causal inference selected",
+        "elapsed_ms": 9983
+      }
+    ],
+    "baseline": null,
+    "warnings": [],
+    "usage": {
+      "promptTokenCount": 3887,
+      "candidatesTokenCount": 1578,
+      "thoughtsTokenCount": 0,
+      "totalTokenCount": 5465
+    },
+    "duration_ms": 9984
+  },
+  "counterfactual": null
+}

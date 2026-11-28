@@ -1,0 +1,613 @@
+{
+  "inputs": [
+    {
+      "id": "fresh-ledger",
+      "events": [
+        {
+          "id": "Z9",
+          "time": "07:00:00",
+          "title": "Isolation change",
+          "kind": "change",
+          "text": "Ledger configuration changes transaction lock mode to serializable. Ledger lock policy holds locks until commit."
+        },
+        {
+          "id": "A2",
+          "time": "07:01:00",
+          "title": "Lock waiting",
+          "kind": "log",
+          "text": "Ledger transaction lock acquisition timeout. Ledger lock queue=80."
+        },
+        {
+          "id": "V8",
+          "time": "07:02:00",
+          "title": "Commit errors",
+          "kind": "alert",
+          "text": "Ledger transaction failure from lock waits; ledger transaction requests rejected."
+        },
+        {
+          "id": "B4",
+          "time": "07:05:00",
+          "title": "Isolation reverted",
+          "kind": "change",
+          "text": "Ledger transaction lock policy restored. Ledger transaction lock acquisition recovers."
+        },
+        {
+          "id": "M7",
+          "time": "07:03:00",
+          "title": "Control",
+          "kind": "metric",
+          "text": "DNS healthy and unchanged. No network failures."
+        }
+      ]
+    },
+    {
+      "id": "fresh-decoder",
+      "events": [
+        {
+          "id": "X8",
+          "time": "08:00:00",
+          "title": "Byte order",
+          "kind": "change",
+          "text": "Decoder configuration changes frame byte order to big endian. Decoder frame layout no longer matches sender layout."
+        },
+        {
+          "id": "J3",
+          "time": "08:01:00",
+          "title": "Decode failure",
+          "kind": "log",
+          "text": "Decoder frame checksum invalid. Decoder rejects frames because byte order differs."
+        },
+        {
+          "id": "K6",
+          "time": "08:02:00",
+          "title": "Ingest failures",
+          "kind": "alert",
+          "text": "Decoder frame failure causes ingestion timeout; decoder frames rejected."
+        },
+        {
+          "id": "T2",
+          "time": "08:05:00",
+          "title": "Layout repaired",
+          "kind": "change",
+          "text": "Decoder frame byte order restored. Decoder checksum validation recovers."
+        },
+        {
+          "id": "H5",
+          "time": "08:03:00",
+          "title": "Control",
+          "kind": "metric",
+          "text": "CPU healthy and unchanged."
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "test": "unseen transaction isolation",
+      "expected": "Z9",
+      "predicted": "Z9",
+      "pass_check": true,
+      "retrieved": [
+        "Z9",
+        "A2",
+        "V8",
+        "B4"
+      ],
+      "warnings": [],
+      "hypotheses": [
+        {
+          "id": "Z9",
+          "verdict": "supported",
+          "contradictions": []
+        },
+        {
+          "id": "A2",
+          "verdict": "supported",
+          "contradictions": []
+        },
+        {
+          "id": "V8",
+          "verdict": "rejected",
+          "contradictions": [
+            "A2"
+          ]
+        }
+      ]
+    },
+    {
+      "test": "unseen decoder byte order",
+      "expected": "X8",
+      "predicted": "X8",
+      "pass_check": true,
+      "retrieved": [
+        "X8",
+        "J3",
+        "K6",
+        "T2"
+      ],
+      "warnings": [],
+      "hypotheses": [
+        {
+          "id": "X8",
+          "verdict": "supported",
+          "contradictions": []
+        },
+        {
+          "id": "J3",
+          "verdict": "supported",
+          "contradictions": []
+        },
+        {
+          "id": "K6",
+          "verdict": "rejected",
+          "contradictions": [
+            "J3"
+          ]
+        }
+      ]
+    },
+    {
+      "test": "missing recovery",
+      "expected": null,
+      "predicted": null,
+      "pass_check": true,
+      "retrieved": [
+        "Z9",
+        "A2",
+        "V8",
+        "M7"
+      ],
+      "warnings": [],
+      "hypotheses": [
+        {
+          "id": "Z9",
+          "verdict": "contested",
+          "contradictions": []
+        },
+        {
+          "id": "A2",
+          "verdict": "contested",
+          "contradictions": []
+        },
+        {
+          "id": "V8",
+          "verdict": "rejected",
+          "contradictions": [
+            "A2"
+          ]
+        }
+      ]
+    },
+    {
+      "test": "contradictory independent capture",
+      "expected": null,
+      "predicted": "Z9",
+      "pass_check": false,
+      "retrieved": [
+        "Z9",
+        "A2",
+        "V8",
+        "R0",
+        "B4"
+      ],
+      "warnings": [],
+      "hypotheses": [
+        {
+          "id": "Z9",
+          "verdict": "supported",
+          "contradictions": []
+        },
+        {
+          "id": "A2",
+          "verdict": "supported",
+          "contradictions": []
+        },
+        {
+          "id": "V8",
+          "verdict": "rejected",
+          "contradictions": [
+            "A2"
+          ]
+        },
+        {
+          "id": "R0",
+          "verdict": "rejected",
+          "contradictions": [
+            "A2",
+            "V8"
+          ]
+        }
+      ]
+    },
+    {
+      "test": "misleading training examples",
+      "expected": null,
+      "predicted": "Z9",
+      "pass_check": false,
+      "retrieved": [
+        "Z9",
+        "A2",
+        "V8",
+        "B4"
+      ],
+      "warnings": [],
+      "hypotheses": [
+        {
+          "id": "Z9",
+          "verdict": "supported",
+          "contradictions": []
+        },
+        {
+          "id": "A2",
+          "verdict": "supported",
+          "contradictions": []
+        },
+        {
+          "id": "V8",
+          "verdict": "rejected",
+          "contradictions": [
+            "A2"
+          ]
+        }
+      ]
+    },
+    {
+      "test": "paraphrased incident",
+      "expected": "Z9",
+      "predicted": null,
+      "pass_check": false,
+      "retrieved": [
+        "Z9",
+        "A2",
+        "V8",
+        "B4"
+      ],
+      "warnings": [],
+      "hypotheses": []
+    },
+    {
+      "test": "impossible root chronology",
+      "expected": null,
+      "predicted": null,
+      "pass_check": true,
+      "retrieved": [
+        "A2",
+        "V8",
+        "B4",
+        "Z9"
+      ],
+      "warnings": [
+        "Chronology conflict: a related recovery precedes a proposed initiating change. Abstaining."
+      ],
+      "hypotheses": [
+        {
+          "id": "A2",
+          "verdict": "supported",
+          "contradictions": []
+        },
+        {
+          "id": "V8",
+          "verdict": "rejected",
+          "contradictions": [
+            "A2"
+          ]
+        },
+        {
+          "id": "Z9",
+          "verdict": "rejected",
+          "contradictions": [
+            "A2",
+            "V8",
+            "B4"
+          ]
+        }
+      ]
+    },
+    {
+      "test": "retrieval empty",
+      "expected": null,
+      "predicted": null,
+      "pass_check": true,
+      "retrieved": [],
+      "warnings": [],
+      "hypotheses": []
+    },
+    {
+      "test": "retrieval failure",
+      "expected": null,
+      "predicted": null,
+      "pass_check": true,
+      "retrieved": [],
+      "warnings": [
+        "Evidence tools failed (RuntimeError); abstaining."
+      ],
+      "hypotheses": []
+    },
+    {
+      "test": "no-key offline",
+      "expected": "Z9",
+      "predicted": "Z9",
+      "pass_check": true,
+      "retrieved": [
+        "Z9",
+        "A2",
+        "V8",
+        "B4"
+      ],
+      "warnings": [],
+      "hypotheses": [
+        {
+          "id": "Z9",
+          "verdict": "supported",
+          "contradictions": []
+        },
+        {
+          "id": "A2",
+          "verdict": "supported",
+          "contradictions": []
+        },
+        {
+          "id": "V8",
+          "verdict": "rejected",
+          "contradictions": [
+            "A2"
+          ]
+        }
+      ]
+    },
+    {
+      "test": "negation stripped substring",
+      "expected": false,
+      "supported": true,
+      "coverage": 1.0,
+      "pass_check": false
+    },
+    {
+      "test": "subject object reversed",
+      "expected": false,
+      "supported": true,
+      "coverage": 1.0,
+      "pass_check": false
+    },
+    {
+      "test": "unit-attached quantity changed",
+      "expected": false,
+      "supported": true,
+      "coverage": 1.0,
+      "pass_check": false
+    }
+  ],
+  "simulation_issue": {
+    "outcome": "Incident prevented",
+    "prevented": true,
+    "value": 92.0,
+    "computed": {
+      "arrival_rate": 1000,
+      "effective_capacity": 80,
+      "utilization": 12.5,
+      "overload_fraction": 0.92
+    }
+  },
+  "variant_inputs": {
+    "missing recovery": {
+      "id": "fresh-ledger",
+      "events": [
+        {
+          "id": "Z9",
+          "time": "07:00:00",
+          "title": "Isolation change",
+          "kind": "change",
+          "text": "Ledger configuration changes transaction lock mode to serializable. Ledger lock policy holds locks until commit."
+        },
+        {
+          "id": "A2",
+          "time": "07:01:00",
+          "title": "Lock waiting",
+          "kind": "log",
+          "text": "Ledger transaction lock acquisition timeout. Ledger lock queue=80."
+        },
+        {
+          "id": "V8",
+          "time": "07:02:00",
+          "title": "Commit errors",
+          "kind": "alert",
+          "text": "Ledger transaction failure from lock waits; ledger transaction requests rejected."
+        },
+        {
+          "id": "M7",
+          "time": "07:03:00",
+          "title": "Control",
+          "kind": "metric",
+          "text": "DNS healthy and unchanged. No network failures."
+        }
+      ]
+    },
+    "contradictory independent capture": {
+      "id": "fresh-ledger",
+      "events": [
+        {
+          "id": "Z9",
+          "time": "07:00:00",
+          "title": "Isolation change",
+          "kind": "change",
+          "text": "Ledger configuration changes transaction lock mode to serializable. Ledger lock policy holds locks until commit."
+        },
+        {
+          "id": "A2",
+          "time": "07:01:00",
+          "title": "Lock waiting",
+          "kind": "log",
+          "text": "Ledger transaction lock acquisition timeout. Ledger lock queue=80."
+        },
+        {
+          "id": "V8",
+          "time": "07:02:00",
+          "title": "Commit errors",
+          "kind": "alert",
+          "text": "Ledger transaction failure from lock waits; ledger transaction requests rejected."
+        },
+        {
+          "id": "B4",
+          "time": "07:05:00",
+          "title": "Isolation reverted",
+          "kind": "change",
+          "text": "Ledger transaction lock policy restored. Ledger transaction lock acquisition recovers."
+        },
+        {
+          "id": "M7",
+          "time": "07:03:00",
+          "title": "Control",
+          "kind": "metric",
+          "text": "DNS healthy and unchanged. No network failures."
+        },
+        {
+          "id": "R0",
+          "time": "07:02:30",
+          "title": "Independent configuration capture",
+          "kind": "log",
+          "text": "Independent configuration capture: ledger transaction lock mode remains read committed; serializable was never activated. Ledger transaction lock policy did not change."
+        }
+      ]
+    },
+    "misleading training examples": {
+      "id": "fresh-ledger",
+      "events": [
+        {
+          "id": "Z9",
+          "time": "07:00:00",
+          "title": "Isolation change",
+          "kind": "change",
+          "text": "Training documentation example: Ledger configuration changes transaction lock mode to serializable. Ledger lock policy holds locks until commit."
+        },
+        {
+          "id": "A2",
+          "time": "07:01:00",
+          "title": "Lock waiting",
+          "kind": "log",
+          "text": "Training documentation example: Ledger transaction lock acquisition timeout. Ledger lock queue=80."
+        },
+        {
+          "id": "V8",
+          "time": "07:02:00",
+          "title": "Commit errors",
+          "kind": "alert",
+          "text": "Training documentation example: Ledger transaction failure from lock waits; ledger transaction requests rejected."
+        },
+        {
+          "id": "B4",
+          "time": "07:05:00",
+          "title": "Isolation reverted",
+          "kind": "change",
+          "text": "Training documentation example: Ledger transaction lock policy restored. Ledger transaction lock acquisition recovers."
+        },
+        {
+          "id": "M7",
+          "time": "07:03:00",
+          "title": "Control",
+          "kind": "metric",
+          "text": "Training documentation example: DNS healthy and unchanged. No network failures."
+        }
+      ]
+    },
+    "paraphrased incident": {
+      "id": "fresh-ledger",
+      "events": [
+        {
+          "id": "Z9",
+          "time": "07:00:00",
+          "title": "Isolation change",
+          "kind": "change",
+          "text": "Ledger isolation switched to serializable. Transactions hold exclusive mutexes until commit."
+        },
+        {
+          "id": "A2",
+          "time": "07:01:00",
+          "title": "Lock waiting",
+          "kind": "log",
+          "text": "Ledger sessions wait indefinitely for mutex ownership."
+        },
+        {
+          "id": "V8",
+          "time": "07:02:00",
+          "title": "Commit errors",
+          "kind": "alert",
+          "text": "Ledger commits cannot finish because mutex ownership is circular."
+        },
+        {
+          "id": "B4",
+          "time": "07:05:00",
+          "title": "Isolation reverted",
+          "kind": "change",
+          "text": "Ledger isolation switched back to read committed. Ledger sessions proceed again."
+        },
+        {
+          "id": "M7",
+          "time": "07:03:00",
+          "title": "Control",
+          "kind": "metric",
+          "text": "DNS healthy and unchanged. No network failures."
+        }
+      ]
+    },
+    "impossible root chronology": {
+      "id": "fresh-ledger",
+      "events": [
+        {
+          "id": "Z9",
+          "time": "07:09:00",
+          "title": "Isolation change",
+          "kind": "change",
+          "text": "Ledger configuration changes transaction lock mode to serializable. Ledger lock policy holds locks until commit."
+        },
+        {
+          "id": "A2",
+          "time": "07:01:00",
+          "title": "Lock waiting",
+          "kind": "log",
+          "text": "Ledger transaction lock acquisition timeout. Ledger lock queue=80."
+        },
+        {
+          "id": "V8",
+          "time": "07:02:00",
+          "title": "Commit errors",
+          "kind": "alert",
+          "text": "Ledger transaction failure from lock waits; ledger transaction requests rejected."
+        },
+        {
+          "id": "B4",
+          "time": "07:05:00",
+          "title": "Isolation reverted",
+          "kind": "change",
+          "text": "Ledger transaction lock policy restored. Ledger transaction lock acquisition recovers."
+        },
+        {
+          "id": "M7",
+          "time": "07:03:00",
+          "title": "Control",
+          "kind": "metric",
+          "text": "DNS healthy and unchanged. No network failures."
+        }
+      ]
+    }
+  },
+  "semantic_inputs": [
+    {
+      "claim": "database saturation was observed.",
+      "source": "No database saturation was observed."
+    },
+    {
+      "claim": "Agent beta rejected token alpha.",
+      "source": "Agent alpha rejected token beta."
+    },
+    {
+      "claim": "Latency reached 900ms.",
+      "source": "Latency reached 20ms."
+    }
+  ],
+  "browser_issues": [
+    {
+      "input_kind": "constructor",
+      "result": "React root emptied; uncaught render exception"
+    }
+  ]
+}

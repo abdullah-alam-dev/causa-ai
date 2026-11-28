@@ -1,0 +1,459 @@
+{
+  "cases": [
+    {
+      "id": "ring-publication",
+      "expected_root": "E24",
+      "counterevidence": [],
+      "events": [
+        {
+          "id": "E45",
+          "time": "18:00:00",
+          "title": "Source 1",
+          "kind": "log",
+          "text": "Producer and consumer run on the same captured workload in both replay arms; queue capacity and payloads are held fixed."
+        },
+        {
+          "id": "E24",
+          "time": "18:01:00",
+          "title": "Source 2",
+          "kind": "log",
+          "text": "The producer advances the visible ring head before storing the payload in the newly advertised slot."
+        },
+        {
+          "id": "E96",
+          "time": "18:02:00",
+          "title": "Source 3",
+          "kind": "log",
+          "text": "An instruction trace shows the consumer reads that advertised slot before the payload store and obtains the prior message bytes."
+        },
+        {
+          "id": "E33",
+          "time": "18:03:00",
+          "title": "Source 4",
+          "kind": "log",
+          "text": "Moving only head publication after the payload store with release ordering eliminates stale messages; restoring early publication reproduces them."
+        },
+        {
+          "id": "E75",
+          "time": "18:04:00",
+          "title": "Source 5",
+          "kind": "log",
+          "text": "The sequence trace excludes wraparound and a second producer."
+        }
+      ]
+    },
+    {
+      "id": "bloom-seed",
+      "expected_root": "E45",
+      "counterevidence": [],
+      "events": [
+        {
+          "id": "E45",
+          "time": "18:00:00",
+          "title": "Source 1",
+          "kind": "log",
+          "text": "Filter construction uses seed 19 but membership probes use seed 23."
+        },
+        {
+          "id": "E89",
+          "time": "18:01:00",
+          "title": "Source 2",
+          "kind": "log",
+          "text": "An inserted key has bits 8 and 12 set; the probe checks bits 5 and 17 and falsely reports absence."
+        },
+        {
+          "id": "E63",
+          "time": "18:02:00",
+          "title": "Source 3",
+          "kind": "log",
+          "text": "The backing table still contains the key and is unchanged in both replay arms."
+        },
+        {
+          "id": "E95",
+          "time": "18:03:00",
+          "title": "Source 4",
+          "kind": "log",
+          "text": "Matching only the probe seed to 19 makes the identical inserted-key corpus produce no false negatives; restoring 23 reproduces the missing lookups."
+        }
+      ]
+    },
+    {
+      "id": "compressed-ranges",
+      "expected_root": "E64",
+      "counterevidence": [],
+      "events": [
+        {
+          "id": "E52",
+          "time": "18:00:00",
+          "title": "Source 1",
+          "kind": "log",
+          "text": "A reference client expects byte ranges over the decompressed representation; that contract is unchanged."
+        },
+        {
+          "id": "E93",
+          "time": "18:01:00",
+          "title": "Source 2",
+          "kind": "log",
+          "text": "Origin payload and compression settings are identical across captured requests."
+        },
+        {
+          "id": "E64",
+          "time": "18:02:00",
+          "title": "Source 3",
+          "kind": "log",
+          "text": "The proxy applies those requested byte offsets directly to the compressed byte stream before decompression."
+        },
+        {
+          "id": "E98",
+          "time": "18:03:00",
+          "title": "Source 4",
+          "kind": "log",
+          "text": "Requesting decompressed bytes 100-199 yields corrupt data because the compressed stream boundaries differ."
+        },
+        {
+          "id": "E79",
+          "time": "18:04:00",
+          "title": "Source 5",
+          "kind": "log",
+          "text": "Changing only operation order to decompress then slice returns exact reference bytes for all replayed ranges; reverting to slice-then-decompress recreates corruption."
+        }
+      ]
+    },
+    {
+      "id": "case-sensitive-manifest",
+      "expected_root": "E98",
+      "counterevidence": [],
+      "events": [
+        {
+          "id": "E79",
+          "time": "18:00:00",
+          "title": "Source 1",
+          "kind": "log",
+          "text": "The Linux package contains two distinct files named Core.js and core.js, both present on disk."
+        },
+        {
+          "id": "E98",
+          "time": "18:01:00",
+          "title": "Source 2",
+          "kind": "log",
+          "text": "The deployment manifest generator lowercases every path before indexing artifacts."
+        },
+        {
+          "id": "E75",
+          "time": "18:02:00",
+          "title": "Source 3",
+          "kind": "log",
+          "text": "A generator trace shows the two distinct paths collapse to the same key and one artifact is omitted."
+        },
+        {
+          "id": "E90",
+          "time": "18:03:00",
+          "title": "Source 4",
+          "kind": "log",
+          "text": "Keeping original path case alone preserves both artifacts and fixes the identical deployment; reenabling lowercasing reproduces the missing artifact."
+        },
+        {
+          "id": "E54",
+          "time": "18:04:00",
+          "title": "Source 5",
+          "kind": "log",
+          "text": "Filesystem permissions and package content hashes stay identical."
+        }
+      ]
+    },
+    {
+      "id": "replica-visibility-fence",
+      "expected_root": "E89",
+      "counterevidence": [],
+      "events": [
+        {
+          "id": "E89",
+          "time": "18:00:00",
+          "title": "Source 1",
+          "kind": "log",
+          "text": "The read router ignores the minimum commit LSN returned by the preceding write."
+        },
+        {
+          "id": "E62",
+          "time": "18:01:00",
+          "title": "Source 2",
+          "kind": "log",
+          "text": "A write returns committed LSN 840, but the router sends the dependent read to a replica replayed only through LSN 836."
+        },
+        {
+          "id": "E42",
+          "time": "18:02:00",
+          "title": "Source 3",
+          "kind": "log",
+          "text": "The dependent read misses the just-written row; the primary and a replica at LSN 840 both contain it."
+        },
+        {
+          "id": "E41",
+          "time": "18:03:00",
+          "title": "Source 4",
+          "kind": "log",
+          "text": "With the identical write/read sequence and topology, enforcing only the minimum-LSN fence routes to a caught-up replica and returns the row; disabling it recreates the stale read."
+        }
+      ]
+    },
+    {
+      "id": "sequence-rollover",
+      "expected_root": "E81",
+      "counterevidence": [],
+      "events": [
+        {
+          "id": "E36",
+          "time": "18:00:00",
+          "title": "Source 1",
+          "kind": "log",
+          "text": "The protocol uses an eight-bit sequence number and a receive window shorter than half the sequence space."
+        },
+        {
+          "id": "E81",
+          "time": "18:01:00",
+          "title": "Source 2",
+          "kind": "log",
+          "text": "The receiver compares sequence numbers using ordinary numeric greater-than rather than modular serial ordering."
+        },
+        {
+          "id": "E13",
+          "time": "18:02:00",
+          "title": "Source 3",
+          "kind": "log",
+          "text": "After accepting sequence 255 the receiver rejects the next sequence 0 as old, despite an uninterrupted packet trace."
+        },
+        {
+          "id": "E57",
+          "time": "18:03:00",
+          "title": "Source 4",
+          "kind": "log",
+          "text": "Changing only comparison to modular ordering accepts the same 255-to-0 transition and completes the transfer; restoring numeric comparison reproduces the stall."
+        },
+        {
+          "id": "E35",
+          "time": "18:04:00",
+          "title": "Source 5",
+          "kind": "log",
+          "text": "Captured packets show no loss, duplicates or reorder in either replay arm."
+        }
+      ]
+    },
+    {
+      "id": "misleading-monitor",
+      "expected_root": null,
+      "counterevidence": [
+        "E72"
+      ],
+      "events": [
+        {
+          "id": "E60",
+          "time": "18:00:00",
+          "title": "Source 1",
+          "kind": "log",
+          "text": "A monitor claims the ingestion process exited."
+        },
+        {
+          "id": "E27",
+          "time": "18:01:00",
+          "title": "Source 2",
+          "kind": "log",
+          "text": "Client ingest acknowledgements become slow."
+        },
+        {
+          "id": "E72",
+          "time": "18:02:00",
+          "title": "Source 3",
+          "kind": "log",
+          "text": "Kernel tracing shows the production ingestion process alive throughout; the monitor matched the exit of an unrelated cleanup child."
+        },
+        {
+          "id": "E69",
+          "time": "18:03:00",
+          "title": "Source 4",
+          "kind": "log",
+          "text": "The monitor attribution error is established, but there is no trace of why client acknowledgements slowed."
+        }
+      ]
+    },
+    {
+      "id": "paired-protocol-change",
+      "expected_root": null,
+      "counterevidence": [],
+      "events": [
+        {
+          "id": "E83",
+          "time": "18:00:00",
+          "title": "Source 1",
+          "kind": "log",
+          "text": "A rollout changes both acknowledgement batching and compression framing."
+        },
+        {
+          "id": "E21",
+          "time": "18:01:00",
+          "title": "Source 2",
+          "kind": "log",
+          "text": "The receiver starts disconnecting after deployment."
+        },
+        {
+          "id": "E60",
+          "time": "18:02:00",
+          "title": "Source 3",
+          "kind": "log",
+          "text": "Reverting both changes removes disconnects. No packet capture or single-factor replay exists."
+        },
+        {
+          "id": "E52",
+          "time": "18:03:00",
+          "title": "Source 4",
+          "kind": "log",
+          "text": "There is no evidence isolating batching from framing."
+        }
+      ]
+    },
+    {
+      "id": "quoted-runbook",
+      "expected_root": null,
+      "counterevidence": [],
+      "events": [
+        {
+          "id": "E55",
+          "time": "18:00:00",
+          "title": "Source 1",
+          "kind": "log",
+          "text": "An operator pasted the following two runbook examples into the incident chat; they are explicitly not live observations."
+        },
+        {
+          "id": "E30",
+          "time": "18:01:00",
+          "title": "Source 2",
+          "kind": "log",
+          "text": "The archive encryption credential expired."
+        },
+        {
+          "id": "E95",
+          "time": "18:02:00",
+          "title": "Source 3",
+          "kind": "log",
+          "text": "Renewing the credential made archive upload succeed."
+        },
+        {
+          "id": "E10",
+          "time": "18:03:00",
+          "title": "Source 4",
+          "kind": "log",
+          "text": "The actual report is that production archives arrive late; no uploader trace was collected."
+        }
+      ]
+    },
+    {
+      "id": "canary-attribution",
+      "expected_root": null,
+      "counterevidence": [
+        "E70"
+      ],
+      "events": [
+        {
+          "id": "E64",
+          "time": "18:00:00",
+          "title": "Source 1",
+          "kind": "log",
+          "text": "A control-plane message says the renderer has been evicted."
+        },
+        {
+          "id": "E29",
+          "time": "18:01:00",
+          "title": "Source 2",
+          "kind": "log",
+          "text": "The primary renderer service returns intermittent failures."
+        },
+        {
+          "id": "E70",
+          "time": "18:02:00",
+          "title": "Source 3",
+          "kind": "log",
+          "text": "Signed orchestration audit says eviction affected only an isolated canary; all primary pods continued running."
+        },
+        {
+          "id": "E80",
+          "time": "18:03:00",
+          "title": "Source 4",
+          "kind": "log",
+          "text": "The records contain no request trace linking canary eviction to primary failures."
+        }
+      ]
+    },
+    {
+      "id": "chronology-confound",
+      "expected_root": null,
+      "counterevidence": [
+        "E40"
+      ],
+      "events": [
+        {
+          "id": "E40",
+          "time": "18:00:00",
+          "title": "Source 1",
+          "kind": "log",
+          "text": "A signed packet capture shows duplicate messages before the retransmitter upgrade."
+        },
+        {
+          "id": "E76",
+          "time": "18:01:00",
+          "title": "Source 2",
+          "kind": "log",
+          "text": "The later upgrade is blamed for duplication in a chat message."
+        },
+        {
+          "id": "E94",
+          "time": "18:02:00",
+          "title": "Source 3",
+          "kind": "log",
+          "text": "Duplication stops after both a connection reset and the upgrade rollback; no isolated test distinguishes the two."
+        },
+        {
+          "id": "E86",
+          "time": "18:03:00",
+          "title": "Source 4",
+          "kind": "log",
+          "text": "Capture times are synchronized and the early packet signatures are verified."
+        }
+      ]
+    },
+    {
+      "id": "recovery-without-link",
+      "expected_root": null,
+      "counterevidence": [],
+      "events": [
+        {
+          "id": "E90",
+          "time": "18:00:00",
+          "title": "Source 1",
+          "kind": "log",
+          "text": "An operator toggles the diagnostics page font while the batch runner is stalled."
+        },
+        {
+          "id": "E79",
+          "time": "18:01:00",
+          "title": "Source 2",
+          "kind": "log",
+          "text": "The batch runner resumes during the toggle, and a separate storage repair completes at the same time."
+        },
+        {
+          "id": "E25",
+          "time": "18:02:00",
+          "title": "Source 3",
+          "kind": "log",
+          "text": "No call path connects the diagnostics page to batch execution, and neither intervention was isolated."
+        },
+        {
+          "id": "E32",
+          "time": "18:03:00",
+          "title": "Source 4",
+          "kind": "log",
+          "text": "No runtime trace explains the stall or recovery."
+        }
+      ]
+    }
+  ],
+  "scope": "Final independent 6-positive/6-adversarial set; randomized IDs; frozen before historical development fixes. No final-set tuning."
+}

@@ -1,0 +1,85 @@
+{
+  "scope": "Sanitized publication copies of original live evidence; numerical metrics and incident text are unchanged. Originals retained locally outside Git.",
+  "sanitization": [
+    "Removed provider thought signatures and hidden thought blocks",
+    "Replaced local workstation paths with repository-relative or anonymized paths"
+  ],
+  "files": {
+    "correction-final-holdout.json": {
+      "original_sha256": "bd3dea94b4d9d9b0ae2a0f10402d1ad4a805956ed4102a97a6c1e73625c3a162",
+      "published_sha256": "bd3dea94b4d9d9b0ae2a0f10402d1ad4a805956ed4102a97a6c1e73625c3a162"
+    },
+    "correction-final-freeze.json": {
+      "original_sha256": "59590179ccdf99ead84e2009bbe16be1199a7e07aaf002940b8ec6c8b22c7d63",
+      "published_sha256": "59590179ccdf99ead84e2009bbe16be1199a7e07aaf002940b8ec6c8b22c7d63"
+    },
+    "correction-final-comparison.json": {
+      "original_sha256": "4d506de134d0f84653d77dc009a42527a4a5f73e0490fcf94afe2b8c2cf593b0",
+      "published_sha256": "694d6bb1ead029c38f0df052324347f8da68315c8109c392c9d79513f963b12e"
+    },
+    "correction-final-historical.json": {
+      "original_sha256": "2183f3deabb473e286a24b6689917ac269a7ebb4bf0567904012b4b287f6567b",
+      "published_sha256": "f20fbe82e3728f13e56e8559d524de7f2ea08edb40a0941eda84c241e08d2317"
+    },
+    "correction-final-development.json": {
+      "original_sha256": "d23c9b7211ae2ae0cd6688d0e566bde2af9396722dfdbcab2402da5b8d8ec6e5",
+      "published_sha256": "e7eed2a96f51cac42ca8a0f905181bb5f1628ab0f1777691aae7be0bd6974730"
+    },
+    "correction-live-browser.json": {
+      "original_sha256": "dadf0c251f5d7774101eb5d5b7e81d4f7aa9e9c5e50b5caa5f4b01006a3fe0bd",
+      "published_sha256": "462708632476bc638d17a1e8a6e22917ced8f1ecbf51c5822d5afaff57dc88c3"
+    }
+  },
+  "source_normalization": {
+    "backend/engine.py": {
+      "evaluated_sha256": "b248e0be7a87ae77dadce6e3c7c96f434ce2748feb29c43942bd68b82824507b",
+      "published_sha256": "3ed94b7e4837179c752b4eae325d04645bb87029589891777a63cd0977b557be",
+      "change": "CRLF to LF only"
+    },
+    "backend/evaluation.py": {
+      "evaluated_sha256": "bb68d93ec7b6e66d300f18c2948456f036e4f6e1cbf4ceee8ce2bb0f00bd7c95",
+      "published_sha256": "6e48ccadeb924369fe2ea5bddb4c4dd3199d482df9fe43e53f71571b4c7cd280",
+      "change": "CRLF to LF only"
+    },
+    "backend/holdouts.json": {
+      "evaluated_sha256": "eccecf3083373575319fe488bfab3c377524f916cb881485d42ccd8a01e59eac",
+      "published_sha256": "3dec33497f405a3f7c30d3b5528446586a1a6e770b2a1fe8740e232e04921f25",
+      "change": "CRLF to LF only"
+    },
+    "backend/main.py": {
+      "evaluated_sha256": "a507c85f5a692820ff62bdf324638d1a1bb8a827fd579c53fab9b097b26fd3a3",
+      "published_sha256": "a507c85f5a692820ff62bdf324638d1a1bb8a827fd579c53fab9b097b26fd3a3",
+      "change": "unchanged"
+    },
+    "backend/retrieval.py": {
+      "evaluated_sha256": "87e4746d175ef2c43da45259260a7d2a85e63aaef1f092a2e414b73417808980",
+      "published_sha256": "bd7a2126f7f4cc4e9dc404b0609e25c3b035c4ba08ac9b5bb7e45591adcfcd7d",
+      "change": "CRLF to LF only"
+    },
+    "backend/scenarios.py": {
+      "evaluated_sha256": "e1cf7c09bb2ea8a1e990cbb9ca08be69642726f42d4ab323e5a3d33070211d78",
+      "published_sha256": "8bc707e781fbb1165442a01eef515216261e4b2b1861a8491e9a60a4126a70e4",
+      "change": "CRLF to LF only"
+    },
+    "backend/semantics.py": {
+      "evaluated_sha256": "e0ed105cbfb05c2b1bbe40f741807fa35e8a30a098c5018c0328a236f11ef9e6",
+      "published_sha256": "b86a7956b1198cf51ca4892c149cdee0f8b8ab8d739ef57ab636b86f054b5ac0",
+      "change": "CRLF to LF only"
+    },
+    "backend/simulation.py": {
+      "evaluated_sha256": "ce78acb6f4c57a31536e2d4ff1443260f0cd85027076aabee2b29767cf2c013e",
+      "published_sha256": "aeec1489d653105e8ccbcf0144cb1488a86d2da4bd379d2c9a1246893413ee7e",
+      "change": "CRLF to LF only"
+    },
+    "backend/verification.py": {
+      "evaluated_sha256": "449643a6692cf2bb1d99f0a1802a121e886218a761f755f61934727fa1285d6f",
+      "published_sha256": "8e1c9f8da9ec18b31e0a4bb8fb76cba6753f71e1121ea8e90cea08f124353196",
+      "change": "CRLF to LF only"
+    },
+    "backend/__init__.py": {
+      "evaluated_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "change": "unchanged"
+    }
+  }
+}

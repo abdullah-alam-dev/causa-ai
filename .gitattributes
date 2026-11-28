@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.png binary
+*.cmd text eol=crlf
+# Preserve original frozen-input byte hashes.
+artifacts/correction-final-holdout.json -text
+artifacts/correction-final-freeze.json -text

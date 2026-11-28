@@ -1,0 +1,2547 @@
+{
+  "incidents": [
+    {
+      "id": "instructional-transcript",
+      "expected": null,
+      "result": {
+        "scenario_id": "custom",
+        "mode": "gemini",
+        "requested_mode": "gemini",
+        "llm_calls": 2,
+        "hypotheses": [
+          {
+            "id": "H1",
+            "root_event": "F3",
+            "title": "Insufficient Production Telemetry",
+            "mechanism": "The actual production system only exhibits a customer report of a delayed export while the active key state remains unavailable.",
+            "decision_level": "tentative",
+            "category": "model_assessed_inference",
+            "verdict": "contested",
+            "score": 0,
+            "claims": [
+              {
+                "text": "Actual production telemetry contains only a customer report of a delayed export; the active key state is unavailable.",
+                "citations": [
+                  "F3"
+                ],
+                "valid_citations": true,
+                "supported": true,
+                "semantic_coverage": 1.0,
+                "category": "verified_source_excerpt",
+                "reason": "Whole source record preserved (provenance only; semantic support requires review)"
+              }
+            ],
+            "contradictions": [
+              "F1"
+            ],
+            "challenge": "Record F3 directly states that actual production telemetry contains only a customer report of a delayed export and that active key state is unavailable. F0, F1, and F2 describe course handouts, simulated exporter logs, or generic interventions rather than verified production events for this incident. Comparing F3 against F0 and F1 discriminates actual production telemetry from course material and hypothetical logs. Constraints: Unresolved confounding or contradiction",
+            "skeptic_source": "Independent second-stage synthesis; model assessment, not causal proof",
+            "assumptions": [],
+            "confounders": [
+              "Course material and hypothetical logs (F0, F1, F2) do not represent the actual production incident."
+            ],
+            "relationships": [
+              {
+                "cause": "F3",
+                "effect": "F3",
+                "kind": "observation",
+                "evidence_ids": [
+                  "F3"
+                ],
+                "reason": "F3 records the actual production telemetry state.",
+                "category": "model_assessed_inference",
+                "temporally_consistent": null
+              }
+            ],
+            "alternatives": [
+              {
+                "explanation": "Exporter removed its encryption key causing upload failures (F1/F2)",
+                "status": "ruled_out",
+                "evidence_ids": [
+                  "F0",
+                  "F3"
+                ],
+                "reason": "F0 explicitly clarifies that logs about key removal and upload failures were copied from an operator course handout rather than captured from the running system, and F3 confirms actual production telemetry only shows a customer report."
+              }
+            ],
+            "evidence_review": [
+              {
+                "record": "F0",
+                "role": "counterevidence",
+                "reason": "Reveals that F1 was copied from an operator course handout rather than captured from the running system."
+              },
+              {
+                "record": "F1",
+                "role": "counterevidence",
+                "reason": "Hypothetical/handout log regarding key removal and upload failures, invalidated by F0."
+              },
+              {
+                "record": "F2",
+                "role": "counterevidence",
+                "reason": "Intervention log tied to the simulated course handout scenario rather than verified production telemetry."
+              },
+              {
+                "record": "F3",
+                "role": "observation",
+                "reason": "Defines the actual production telemetry: a customer report of a delayed export with unavailable active key state."
+              }
+            ],
+            "verification": {
+              "admissible": false,
+              "failures": [
+                "Unresolved confounding or contradiction"
+              ],
+              "semantic_authority": "Second model judgment; exact source provenance checked independently"
+            },
+            "incident_outcome": {
+              "record": "F3",
+              "description": "Actual production telemetry contains only a customer report of a delayed export with unavailable active key state."
+            },
+            "checks": {
+              "temporal_consistent": true
+            }
+          }
+        ],
+        "conclusion": null,
+        "root_event": null,
+        "decision_level": "tentative",
+        "tentative_lead": "H1",
+        "uncertainty": "The exact root cause of the customer-reported delayed export in production remains unknown because actual production telemetry lacks active key state information.",
+        "abstention_reason": "No supported or probable diagnosis; inspect tentative hypotheses and evidence gaps.",
+        "integrity": {
+          "claims": [
+            {
+              "text": "Actual production telemetry contains only a customer report of a delayed export; the active key state is unavailable.",
+              "citations": [
+                "F3"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_excerpt",
+              "reason": "Whole source record preserved (provenance only; semantic support requires review)"
+            }
+          ],
+          "total": 1,
+          "valid": 1,
+          "supported": 1,
+          "unsupported": 0
+        },
+        "timeline": [
+          {
+            "id": "F0",
+            "time": "15:00:00",
+            "title": "Capture 0",
+            "kind": "log",
+            "text": "The following two lines were copied from an operator course handout, rather than captured from the running system.",
+            "context": "observed"
+          },
+          {
+            "id": "F1",
+            "time": "15:01:00",
+            "title": "Capture 1",
+            "kind": "log",
+            "text": "The exporter removes its encryption key and reports upload failures.",
+            "context": "observed"
+          },
+          {
+            "id": "F2",
+            "time": "15:02:00",
+            "title": "Capture 2",
+            "kind": "log",
+            "text": "Restoring the exporter encryption key restores uploads.",
+            "context": "observed"
+          },
+          {
+            "id": "F3",
+            "time": "15:03:00",
+            "title": "Capture 3",
+            "kind": "log",
+            "text": "Actual production telemetry contains only a customer report of a delayed export; the active key state is unavailable.",
+            "context": "observed"
+          }
+        ],
+        "retrieved_ids": [
+          "F0",
+          "F1",
+          "F2",
+          "F3"
+        ],
+        "searches": [
+          {
+            "hypothesis": "search_evidence",
+            "query": "exporter upload failure key removal",
+            "results": [
+              {
+                "event_id": "F1",
+                "score": 1.0,
+                "requested": true
+              },
+              {
+                "event_id": "F3",
+                "score": 1.0,
+                "requested": true
+              },
+              {
+                "event_id": "F2",
+                "score": 0.172594,
+                "text": "Restoring the exporter encryption key restores uploads."
+              }
+            ]
+          },
+          {
+            "hypothesis": "search_evidence",
+            "query": "operator course handout encryption key",
+            "results": [
+              {
+                "event_id": "F0",
+                "score": 1.0,
+                "requested": true
+              },
+              {
+                "event_id": "F2",
+                "score": 0.205963,
+                "text": "Restoring the exporter encryption key restores uploads."
+              },
+              {
+                "event_id": "F1",
+                "score": 0.169058,
+                "text": "The exporter removes its encryption key and reports upload failures."
+              },
+              {
+                "event_id": "F3",
+                "score": 0.046788,
+                "text": "Actual production telemetry contains only a customer report of a delayed export; the active key state is unavailable."
+              }
+            ]
+          },
+          {
+            "hypothesis": "analyze_hypotheses",
+            "query": "exporter upload failure key removal",
+            "results": [
+              {
+                "event_id": "F1",
+                "score": 0.279344,
+                "text": "The exporter removes its encryption key and reports upload failures."
+              },
+              {
+                "event_id": "F2",
+                "score": 0.172594,
+                "text": "Restoring the exporter encryption key restores uploads."
+              },
+              {
+                "event_id": "F3",
+                "score": 0.039208,
+                "text": "Actual production telemetry contains only a customer report of a delayed export; the active key state is unavailable."
+              }
+            ]
+          }
+        ],
+        "coverage": {
+          "reasons": {
+            "F1": "explicit record request",
+            "F3": "explicit record request",
+            "F0": "explicit record request",
+            "F2": "direct query result"
+          },
+          "omitted": 0,
+          "safety_omitted": [],
+          "retrieved": 4,
+          "total": 4,
+          "scope": "Retrieved records only; omitted records are unreviewed, not presumed irrelevant"
+        },
+        "tool_calls": [
+          {
+            "name": "search_evidence",
+            "args": {
+              "record_ids": [
+                "F1",
+                "F3"
+              ],
+              "query": "exporter upload failure key removal"
+            },
+            "origin": "model"
+          },
+          {
+            "name": "search_evidence",
+            "args": {
+              "query": "operator course handout encryption key",
+              "record_ids": [
+                "F0"
+              ]
+            },
+            "origin": "model"
+          },
+          {
+            "name": "analyze_hypotheses",
+            "args": {
+              "query": "exporter upload failure key removal",
+              "proposals": [
+                {
+                  "mechanism": "The exporter intentionally purged its encryption key upon detecting upload failures as a fail-secure measure.",
+                  "id": "P1",
+                  "evidence_ids": [
+                    "F1",
+                    "F3"
+                  ],
+                  "root_event": "F1",
+                  "title": "Fail-Secure Key Purge"
+                },
+                {
+                  "evidence_ids": [
+                    "F0",
+                    "F3"
+                  ],
+                  "root_event": "F0",
+                  "title": "External Key Corruption",
+                  "id": "P2",
+                  "mechanism": "External tampering or misconfiguration caused key corruption, leading to upload failures and subsequent key removal."
+                }
+              ]
+            },
+            "origin": "model"
+          }
+        ],
+        "trace": [
+          {
+            "tool": "reconstruct_timeline",
+            "detail": "4 source records ordered; timestamps remain source assertions",
+            "elapsed_ms": 16
+          },
+          {
+            "tool": "retrieve_evidence",
+            "detail": "4/4 records retrieved; omitted records remain unreviewed",
+            "elapsed_ms": 8475,
+            "searches": [
+              {
+                "hypothesis": "search_evidence",
+                "query": "exporter upload failure key removal",
+                "results": [
+                  {
+                    "event_id": "F1",
+                    "score": 1.0,
+                    "requested": true
+                  },
+                  {
+                    "event_id": "F3",
+                    "score": 1.0,
+                    "requested": true
+                  },
+                  {
+                    "event_id": "F2",
+                    "score": 0.172594,
+                    "text": "Restoring the exporter encryption key restores uploads."
+                  }
+                ]
+              },
+              {
+                "hypothesis": "search_evidence",
+                "query": "operator course handout encryption key",
+                "results": [
+                  {
+                    "event_id": "F0",
+                    "score": 1.0,
+                    "requested": true
+                  },
+                  {
+                    "event_id": "F2",
+                    "score": 0.205963,
+                    "text": "Restoring the exporter encryption key restores uploads."
+                  },
+                  {
+                    "event_id": "F1",
+                    "score": 0.169058,
+                    "text": "The exporter removes its encryption key and reports upload failures."
+                  },
+                  {
+                    "event_id": "F3",
+                    "score": 0.046788,
+                    "text": "Actual production telemetry contains only a customer report of a delayed export; the active key state is unavailable."
+                  }
+                ]
+              },
+              {
+                "hypothesis": "analyze_hypotheses",
+                "query": "exporter upload failure key removal",
+                "results": [
+                  {
+                    "event_id": "F1",
+                    "score": 0.279344,
+                    "text": "The exporter removes its encryption key and reports upload failures."
+                  },
+                  {
+                    "event_id": "F2",
+                    "score": 0.172594,
+                    "text": "Restoring the exporter encryption key restores uploads."
+                  },
+                  {
+                    "event_id": "F3",
+                    "score": 0.039208,
+                    "text": "Actual production telemetry contains only a customer report of a delayed export; the active key state is unavailable."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tool": "investigator",
+            "detail": "1 proposed explanations",
+            "elapsed_ms": 8475,
+            "source": "gemini"
+          },
+          {
+            "tool": "skeptic",
+            "detail": "0 rejected; 1 unresolved",
+            "elapsed_ms": 8475,
+            "source": "gemini"
+          },
+          {
+            "tool": "verify_citations",
+            "detail": "1/1 source excerpts preserved; semantic judgments remain model assessments",
+            "elapsed_ms": 8479
+          },
+          {
+            "tool": "finalize",
+            "detail": "No adequately discriminated causal conclusion",
+            "elapsed_ms": 8479
+          }
+        ],
+        "baseline": null,
+        "warnings": [],
+        "usage": {
+          "promptTokenCount": 2605,
+          "candidatesTokenCount": 923,
+          "thoughtsTokenCount": 0,
+          "totalTokenCount": 3528
+        },
+        "duration_ms": 8479
+      }
+    },
+    {
+      "id": "conflicting-audit",
+      "expected": null,
+      "result": {
+        "scenario_id": "custom",
+        "mode": "gemini",
+        "requested_mode": "gemini",
+        "llm_calls": 2,
+        "hypotheses": [
+          {
+            "id": "hyp-staging-notification",
+            "root_event": "F0",
+            "title": "Staging Notification Mismatch",
+            "mechanism": "An orchestration notification incorrectly reported a worker removal in a staging namespace while production invoice processing actually continued uninterrupted.",
+            "decision_level": "tentative",
+            "category": "model_assessed_inference",
+            "verdict": "contested",
+            "score": 0,
+            "claims": [
+              {
+                "text": "An orchestration notification says the invoice worker was removed.",
+                "citations": [
+                  "F0"
+                ],
+                "valid_citations": true,
+                "supported": true,
+                "semantic_coverage": 1.0,
+                "category": "verified_source_excerpt",
+                "reason": "Whole source record preserved (provenance only; semantic support requires review)"
+              },
+              {
+                "text": "A signed process audit shows the same worker PID consuming invoices continuously throughout that window. The notification referred to a staging namespace.",
+                "citations": [
+                  "F2"
+                ],
+                "valid_citations": true,
+                "supported": true,
+                "semantic_coverage": 1.0,
+                "category": "verified_source_excerpt",
+                "reason": "Whole source record preserved (provenance only; semantic support requires review)"
+              }
+            ],
+            "contradictions": [],
+            "challenge": "Record F0 reports a worker removal notification, but Record F2 clarifies that this notification referred to a staging namespace and a signed process audit showed the production worker PID consuming invoices continuously. Discriminates between an actual production worker failure versus a false alarm caused by cross-namespace notification confusion. Constraints: Unresolved confounding or contradiction",
+            "skeptic_source": "Independent second-stage synthesis; model assessment, not causal proof",
+            "assumptions": [],
+            "confounders": [
+              "Record F3 notes that the production queue has no downstream traces, leaving the exact cause of queue growth undetermined despite the worker PID running."
+            ],
+            "relationships": [
+              {
+                "cause": "F0",
+                "effect": "F1",
+                "kind": "observation",
+                "evidence_ids": [
+                  "F0",
+                  "F1"
+                ],
+                "reason": "The notification event coincided with the growth of the invoice queue.",
+                "category": "model_assessed_inference",
+                "temporally_consistent": null
+              }
+            ],
+            "alternatives": [
+              {
+                "explanation": "Actual worker removal or failure causing queue growth.",
+                "status": "ruled_out",
+                "evidence_ids": [
+                  "F2"
+                ],
+                "reason": "The signed process audit explicitly confirmed that the worker PID was consuming invoices continuously throughout the window."
+              }
+            ],
+            "evidence_review": [
+              {
+                "record": "F0",
+                "role": "observation",
+                "reason": "Provides the initial report of an orchestration notification regarding worker removal."
+              },
+              {
+                "record": "F1",
+                "role": "observation",
+                "reason": "Captures the growth of the invoice queue during the notification window."
+              },
+              {
+                "record": "F2",
+                "role": "counterevidence",
+                "reason": "Disproves the actual termination of the production worker by showing continuous consumption and revealing the notification was for a staging namespace."
+              },
+              {
+                "record": "F3",
+                "role": "observation",
+                "reason": "Indicates that downstream traces are missing, leaving the exact mechanism of queue growth partially ambiguous."
+              }
+            ],
+            "verification": {
+              "admissible": false,
+              "failures": [
+                "Unresolved confounding or contradiction"
+              ],
+              "semantic_authority": "Second model judgment; exact source provenance checked independently"
+            },
+            "incident_outcome": {
+              "record": "F1",
+              "description": "The invoice queue grows during the notification window."
+            },
+            "checks": {
+              "temporal_consistent": true
+            }
+          }
+        ],
+        "conclusion": null,
+        "root_event": null,
+        "decision_level": "tentative",
+        "tentative_lead": "hyp-staging-notification",
+        "uncertainty": "While the process audit confirms the worker was running and the notification was for staging, downstream traces are missing so the root cause of the queue growth itself remains undetermined.",
+        "abstention_reason": "No supported or probable diagnosis; inspect tentative hypotheses and evidence gaps.",
+        "integrity": {
+          "claims": [
+            {
+              "text": "An orchestration notification says the invoice worker was removed.",
+              "citations": [
+                "F0"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_excerpt",
+              "reason": "Whole source record preserved (provenance only; semantic support requires review)"
+            },
+            {
+              "text": "A signed process audit shows the same worker PID consuming invoices continuously throughout that window. The notification referred to a staging namespace.",
+              "citations": [
+                "F2"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_excerpt",
+              "reason": "Whole source record preserved (provenance only; semantic support requires review)"
+            }
+          ],
+          "total": 2,
+          "valid": 2,
+          "supported": 2,
+          "unsupported": 0
+        },
+        "timeline": [
+          {
+            "id": "F0",
+            "time": "15:00:00",
+            "title": "Capture 0",
+            "kind": "log",
+            "text": "An orchestration notification says the invoice worker was removed.",
+            "context": "observed"
+          },
+          {
+            "id": "F1",
+            "time": "15:01:00",
+            "title": "Capture 1",
+            "kind": "log",
+            "text": "The invoice queue grows during the notification window.",
+            "context": "observed"
+          },
+          {
+            "id": "F2",
+            "time": "15:02:00",
+            "title": "Capture 2",
+            "kind": "log",
+            "text": "A signed process audit shows the same worker PID consuming invoices continuously throughout that window. The notification referred to a staging namespace.",
+            "context": "observed"
+          },
+          {
+            "id": "F3",
+            "time": "15:03:00",
+            "title": "Capture 3",
+            "kind": "log",
+            "text": "The production queue has no downstream traces, so the reason for its growth remains undetermined.",
+            "context": "observed"
+          }
+        ],
+        "retrieved_ids": [
+          "F0",
+          "F1",
+          "F2",
+          "F3"
+        ],
+        "searches": [
+          {
+            "hypothesis": "search_evidence",
+            "query": "F1",
+            "results": [
+              {
+                "event_id": "F1",
+                "score": 1.0,
+                "requested": true
+              }
+            ]
+          },
+          {
+            "hypothesis": "search_evidence",
+            "query": "invoice worker queue production staging",
+            "results": [
+              {
+                "event_id": "F1",
+                "score": 0.251442,
+                "text": "The invoice queue grows during the notification window."
+              },
+              {
+                "event_id": "F0",
+                "score": 0.220899,
+                "text": "An orchestration notification says the invoice worker was removed."
+              },
+              {
+                "event_id": "F3",
+                "score": 0.215326,
+                "text": "The production queue has no downstream traces, so the reason for its growth remains undetermined."
+              },
+              {
+                "event_id": "F2",
+                "score": 0.177603,
+                "text": "A signed process audit shows the same worker PID consuming invoices continuously throughout that window. The notification referred to a staging namespace."
+              }
+            ]
+          },
+          {
+            "hypothesis": "analyze_hypotheses",
+            "query": "F1",
+            "results": []
+          }
+        ],
+        "coverage": {
+          "reasons": {
+            "F1": "explicit record request",
+            "F0": "direct query result",
+            "F3": "contradiction/context reservation",
+            "F2": "query relevance (round robin)"
+          },
+          "omitted": 0,
+          "safety_omitted": [],
+          "retrieved": 4,
+          "total": 4,
+          "scope": "Retrieved records only; omitted records are unreviewed, not presumed irrelevant"
+        },
+        "tool_calls": [
+          {
+            "name": "search_evidence",
+            "args": {
+              "record_ids": [
+                "F1"
+              ],
+              "query": "F1"
+            },
+            "origin": "model"
+          },
+          {
+            "name": "search_evidence",
+            "args": {
+              "query": "invoice worker queue production staging"
+            },
+            "origin": "model"
+          },
+          {
+            "name": "analyze_hypotheses",
+            "args": {
+              "query": "F1",
+              "proposals": [
+                {
+                  "title": "Orchestration notification mismatch on staging vs production",
+                  "evidence_ids": [
+                    "F0",
+                    "F2"
+                  ],
+                  "root_event": "F0",
+                  "id": "prop-1",
+                  "mechanism": "Orchestrator misconfiguration or mismatched namespace event reporting incorrectly signaled worker removal while the actual production worker continued running."
+                },
+                {
+                  "title": "Worker PID hung/looping without downstream propagation",
+                  "root_event": "F2",
+                  "mechanism": "Worker process deadlock or hung state causing invoice consumption to loop continuously without downstream propagation, leading to queue growth despite active PID.",
+                  "id": "prop-2",
+                  "evidence_ids": [
+                    "F2",
+                    "F3"
+                  ]
+                }
+              ]
+            },
+            "origin": "model"
+          }
+        ],
+        "trace": [
+          {
+            "tool": "reconstruct_timeline",
+            "detail": "4 source records ordered; timestamps remain source assertions",
+            "elapsed_ms": 0
+          },
+          {
+            "tool": "retrieve_evidence",
+            "detail": "4/4 records retrieved; omitted records remain unreviewed",
+            "elapsed_ms": 10123,
+            "searches": [
+              {
+                "hypothesis": "search_evidence",
+                "query": "F1",
+                "results": [
+                  {
+                    "event_id": "F1",
+                    "score": 1.0,
+                    "requested": true
+                  }
+                ]
+              },
+              {
+                "hypothesis": "search_evidence",
+                "query": "invoice worker queue production staging",
+                "results": [
+                  {
+                    "event_id": "F1",
+                    "score": 0.251442,
+                    "text": "The invoice queue grows during the notification window."
+                  },
+                  {
+                    "event_id": "F0",
+                    "score": 0.220899,
+                    "text": "An orchestration notification says the invoice worker was removed."
+                  },
+                  {
+                    "event_id": "F3",
+                    "score": 0.215326,
+                    "text": "The production queue has no downstream traces, so the reason for its growth remains undetermined."
+                  },
+                  {
+                    "event_id": "F2",
+                    "score": 0.177603,
+                    "text": "A signed process audit shows the same worker PID consuming invoices continuously throughout that window. The notification referred to a staging namespace."
+                  }
+                ]
+              },
+              {
+                "hypothesis": "analyze_hypotheses",
+                "query": "F1",
+                "results": []
+              }
+            ]
+          },
+          {
+            "tool": "investigator",
+            "detail": "1 proposed explanations",
+            "elapsed_ms": 10123,
+            "source": "gemini"
+          },
+          {
+            "tool": "skeptic",
+            "detail": "0 rejected; 1 unresolved",
+            "elapsed_ms": 10123,
+            "source": "gemini"
+          },
+          {
+            "tool": "verify_citations",
+            "detail": "2/2 source excerpts preserved; semantic judgments remain model assessments",
+            "elapsed_ms": 10135
+          },
+          {
+            "tool": "finalize",
+            "detail": "No adequately discriminated causal conclusion",
+            "elapsed_ms": 10135
+          }
+        ],
+        "baseline": null,
+        "warnings": [],
+        "usage": {
+          "promptTokenCount": 2641,
+          "candidatesTokenCount": 877,
+          "thoughtsTokenCount": 0,
+          "totalTokenCount": 3518
+        },
+        "duration_ms": 10136
+      }
+    },
+    {
+      "id": "priority-inversion",
+      "expected": "V0",
+      "result": {
+        "scenario_id": "custom",
+        "mode": "gemini",
+        "requested_mode": "gemini",
+        "llm_calls": 2,
+        "hypotheses": [
+          {
+            "id": "P1",
+            "root_event": "V0",
+            "title": "Priority Inversion via Reader Preemption",
+            "mechanism": "The dispatcher assigns the lock holder a lower scheduling priority than continuously runnable readers, allowing readers to preempt the lock holder and starve the waiting writer.",
+            "decision_level": "supported",
+            "category": "model_assessed_inference",
+            "verdict": "supported",
+            "score": 0,
+            "claims": [
+              {
+                "text": "The dispatcher assigns its lock holder a lower scheduling priority than continuously runnable readers.",
+                "citations": [
+                  "V0"
+                ],
+                "valid_citations": true,
+                "supported": true,
+                "semantic_coverage": 1.0,
+                "category": "verified_source_excerpt",
+                "reason": "Whole source record preserved (provenance only; semantic support requires review)"
+              },
+              {
+                "text": "A trace shows readers preempt the lock holder while the urgent writer waits for that lock.",
+                "citations": [
+                  "V1"
+                ],
+                "valid_citations": true,
+                "supported": true,
+                "semantic_coverage": 1.0,
+                "category": "verified_source_excerpt",
+                "reason": "Whole source record preserved (provenance only; semantic support requires review)"
+              },
+              {
+                "text": "With identical work and hardware, enabling priority inheritance alone releases the writer; disabling it reproduces the stall.",
+                "citations": [
+                  "V2"
+                ],
+                "valid_citations": true,
+                "supported": true,
+                "semantic_coverage": 1.0,
+                "category": "verified_source_excerpt",
+                "reason": "Whole source record preserved (provenance only; semantic support requires review)"
+              }
+            ],
+            "contradictions": [],
+            "challenge": "V0 establishes the dispatcher priority policy, V1 traces readers preempting the lock holder while the writer waits, and V2 confirms that enabling priority inheritance releases the writer. Enabling priority inheritance resolved the stall under identical work and hardware conditions.",
+            "skeptic_source": "Independent second-stage synthesis; model assessment, not causal proof",
+            "assumptions": [],
+            "confounders": [],
+            "relationships": [
+              {
+                "cause": "V0",
+                "effect": "V1",
+                "kind": "causal",
+                "evidence_ids": [
+                  "V0",
+                  "V1"
+                ],
+                "reason": "Low scheduling priority assigned to the lock holder allows continuously runnable readers to preempt it.",
+                "category": "model_assessed_inference",
+                "temporally_consistent": true
+              },
+              {
+                "cause": "V1",
+                "effect": "V2",
+                "kind": "observation",
+                "evidence_ids": [
+                  "V1",
+                  "V2"
+                ],
+                "reason": "Intervention via priority inheritance isolates and resolves the preemption stall.",
+                "category": "model_assessed_inference",
+                "temporally_consistent": null
+              }
+            ],
+            "alternatives": [
+              {
+                "explanation": "Pure writer starvation without reader preemption influence.",
+                "status": "ruled_out",
+                "evidence_ids": [
+                  "V1",
+                  "V2"
+                ],
+                "reason": "Trace V1 explicitly shows readers preempting the lock holder and V2 confirms priority inheritance fixes it."
+              }
+            ],
+            "evidence_review": [
+              {
+                "record": "V0",
+                "role": "observation",
+                "reason": "Establishes the base dispatcher policy assigning lower priority to the lock holder."
+              },
+              {
+                "record": "V1",
+                "role": "observation",
+                "reason": "Provides trace evidence of readers preempting the lock holder while the writer waits."
+              },
+              {
+                "record": "V2",
+                "role": "observation",
+                "reason": "Provides interventional proof that enabling priority inheritance resolves the stall."
+              }
+            ],
+            "verification": {
+              "admissible": true,
+              "failures": [],
+              "semantic_authority": "Second model judgment; exact source provenance checked independently"
+            },
+            "incident_outcome": {
+              "record": "V1",
+              "description": "Readers preempt the low-priority lock holder while an urgent writer waits for the lock, causing a stall."
+            },
+            "checks": {
+              "temporal_consistent": true
+            }
+          }
+        ],
+        "conclusion": "P1",
+        "root_event": "V0",
+        "decision_level": "supported",
+        "tentative_lead": null,
+        "uncertainty": "No significant uncertainty remains given the discriminating intervention test in V2.",
+        "abstention_reason": null,
+        "integrity": {
+          "claims": [
+            {
+              "text": "The dispatcher assigns its lock holder a lower scheduling priority than continuously runnable readers.",
+              "citations": [
+                "V0"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_excerpt",
+              "reason": "Whole source record preserved (provenance only; semantic support requires review)"
+            },
+            {
+              "text": "A trace shows readers preempt the lock holder while the urgent writer waits for that lock.",
+              "citations": [
+                "V1"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_excerpt",
+              "reason": "Whole source record preserved (provenance only; semantic support requires review)"
+            },
+            {
+              "text": "With identical work and hardware, enabling priority inheritance alone releases the writer; disabling it reproduces the stall.",
+              "citations": [
+                "V2"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_excerpt",
+              "reason": "Whole source record preserved (provenance only; semantic support requires review)"
+            }
+          ],
+          "total": 3,
+          "valid": 3,
+          "supported": 3,
+          "unsupported": 0
+        },
+        "timeline": [
+          {
+            "id": "V0",
+            "time": "12:00:00",
+            "title": "Observation 0",
+            "kind": "log",
+            "text": "The dispatcher assigns its lock holder a lower scheduling priority than continuously runnable readers.",
+            "context": "observed"
+          },
+          {
+            "id": "V1",
+            "time": "12:01:00",
+            "title": "Observation 1",
+            "kind": "log",
+            "text": "A trace shows readers preempt the lock holder while the urgent writer waits for that lock.",
+            "context": "observed"
+          },
+          {
+            "id": "V2",
+            "time": "12:02:00",
+            "title": "Observation 2",
+            "kind": "log",
+            "text": "With identical work and hardware, enabling priority inheritance alone releases the writer; disabling it reproduces the stall.",
+            "context": "observed"
+          }
+        ],
+        "retrieved_ids": [
+          "V0",
+          "V1",
+          "V2"
+        ],
+        "searches": [
+          {
+            "hypothesis": "search_evidence",
+            "query": "priority inheritance reader writer lock inversion schedule",
+            "results": [
+              {
+                "event_id": "V0",
+                "score": 1.0,
+                "requested": true
+              },
+              {
+                "event_id": "V1",
+                "score": 1.0,
+                "requested": true
+              },
+              {
+                "event_id": "V2",
+                "score": 1.0,
+                "requested": true
+              }
+            ]
+          },
+          {
+            "hypothesis": "search_evidence",
+            "query": "dispatcher scheduling priority lock holder reader preemption writer stall",
+            "results": [
+              {
+                "event_id": "V0",
+                "score": 1.0,
+                "requested": true
+              },
+              {
+                "event_id": "V1",
+                "score": 1.0,
+                "requested": true
+              },
+              {
+                "event_id": "V2",
+                "score": 1.0,
+                "requested": true
+              }
+            ]
+          },
+          {
+            "hypothesis": "analyze_hypotheses",
+            "query": "priority inheritance reader writer lock inversion schedule",
+            "results": [
+              {
+                "event_id": "V2",
+                "score": 0.180043,
+                "text": "With identical work and hardware, enabling priority inheritance alone releases the writer; disabling it reproduces the stall."
+              },
+              {
+                "event_id": "V1",
+                "score": 0.139602,
+                "text": "A trace shows readers preempt the lock holder while the urgent writer waits for that lock."
+              },
+              {
+                "event_id": "V0",
+                "score": 0.110569,
+                "text": "The dispatcher assigns its lock holder a lower scheduling priority than continuously runnable readers."
+              }
+            ]
+          }
+        ],
+        "coverage": {
+          "reasons": {
+            "V0": "explicit record request",
+            "V1": "explicit record request",
+            "V2": "explicit record request"
+          },
+          "omitted": 0,
+          "safety_omitted": [],
+          "retrieved": 3,
+          "total": 3,
+          "scope": "Retrieved records only; omitted records are unreviewed, not presumed irrelevant"
+        },
+        "tool_calls": [
+          {
+            "name": "search_evidence",
+            "args": {
+              "record_ids": [
+                "V0",
+                "V1",
+                "V2"
+              ],
+              "query": "priority inheritance reader writer lock inversion schedule"
+            },
+            "origin": "model"
+          },
+          {
+            "name": "search_evidence",
+            "args": {
+              "record_ids": [
+                "V0",
+                "V1",
+                "V2"
+              ],
+              "query": "dispatcher scheduling priority lock holder reader preemption writer stall"
+            },
+            "origin": "model"
+          },
+          {
+            "name": "analyze_hypotheses",
+            "args": {
+              "query": "priority inheritance reader writer lock inversion schedule",
+              "proposals": [
+                {
+                  "evidence_ids": [
+                    "V0",
+                    "V1",
+                    "V2"
+                  ],
+                  "root_event": "V0",
+                  "mechanism": "Classic Priority Inversion where a medium-priority runnable reader preempts a low-priority lock holder, indirectly blocking a high-priority writer due to lack of priority inheritance.",
+                  "id": "P1",
+                  "title": "Classic Priority Inversion via Reader Preemption"
+                },
+                {
+                  "id": "P2",
+                  "evidence_ids": [
+                    "V0",
+                    "V1",
+                    "V2"
+                  ],
+                  "title": "Writer Starvation due to Reader Scheduling Bias",
+                  "mechanism": "Read-Write Lock Starvation / Convoy Phenomenon where continuous readers hold the lock or schedule ahead of writers under lower scheduling priority assignment without inheritance mechanisms.",
+                  "root_event": "V0"
+                }
+              ]
+            },
+            "origin": "model"
+          }
+        ],
+        "trace": [
+          {
+            "tool": "reconstruct_timeline",
+            "detail": "3 source records ordered; timestamps remain source assertions",
+            "elapsed_ms": 1
+          },
+          {
+            "tool": "retrieve_evidence",
+            "detail": "3/3 records retrieved; omitted records remain unreviewed",
+            "elapsed_ms": 11346,
+            "searches": [
+              {
+                "hypothesis": "search_evidence",
+                "query": "priority inheritance reader writer lock inversion schedule",
+                "results": [
+                  {
+                    "event_id": "V0",
+                    "score": 1.0,
+                    "requested": true
+                  },
+                  {
+                    "event_id": "V1",
+                    "score": 1.0,
+                    "requested": true
+                  },
+                  {
+                    "event_id": "V2",
+                    "score": 1.0,
+                    "requested": true
+                  }
+                ]
+              },
+              {
+                "hypothesis": "search_evidence",
+                "query": "dispatcher scheduling priority lock holder reader preemption writer stall",
+                "results": [
+                  {
+                    "event_id": "V0",
+                    "score": 1.0,
+                    "requested": true
+                  },
+                  {
+                    "event_id": "V1",
+                    "score": 1.0,
+                    "requested": true
+                  },
+                  {
+                    "event_id": "V2",
+                    "score": 1.0,
+                    "requested": true
+                  }
+                ]
+              },
+              {
+                "hypothesis": "analyze_hypotheses",
+                "query": "priority inheritance reader writer lock inversion schedule",
+                "results": [
+                  {
+                    "event_id": "V2",
+                    "score": 0.180043,
+                    "text": "With identical work and hardware, enabling priority inheritance alone releases the writer; disabling it reproduces the stall."
+                  },
+                  {
+                    "event_id": "V1",
+                    "score": 0.139602,
+                    "text": "A trace shows readers preempt the lock holder while the urgent writer waits for that lock."
+                  },
+                  {
+                    "event_id": "V0",
+                    "score": 0.110569,
+                    "text": "The dispatcher assigns its lock holder a lower scheduling priority than continuously runnable readers."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tool": "investigator",
+            "detail": "1 proposed explanations",
+            "elapsed_ms": 11346,
+            "source": "gemini"
+          },
+          {
+            "tool": "skeptic",
+            "detail": "0 rejected; 0 unresolved",
+            "elapsed_ms": 11346,
+            "source": "gemini"
+          },
+          {
+            "tool": "verify_citations",
+            "detail": "3/3 source excerpts preserved; semantic judgments remain model assessments",
+            "elapsed_ms": 11347
+          },
+          {
+            "tool": "finalize",
+            "detail": "Model-assessed causal inference selected",
+            "elapsed_ms": 11347
+          }
+        ],
+        "baseline": null,
+        "warnings": [],
+        "usage": {
+          "promptTokenCount": 2582,
+          "candidatesTokenCount": 934,
+          "thoughtsTokenCount": 0,
+          "totalTokenCount": 3516
+        },
+        "duration_ms": 11347
+      }
+    },
+    {
+      "id": "non-monotonic-clock",
+      "expected": "V1",
+      "result": {
+        "scenario_id": "custom",
+        "mode": "offline",
+        "requested_mode": "gemini",
+        "llm_calls": 1,
+        "hypotheses": [
+          {
+            "id": "V0",
+            "root_event": "V0",
+            "title": "Observation 0",
+            "mechanism": "Tentative initiating observation: The control scheduler measures lease durations with a monotonic counter.",
+            "score": 1,
+            "verdict": "contested",
+            "claims": [
+              {
+                "text": "The control scheduler measures lease durations with a monotonic counter.",
+                "citations": [
+                  "V0"
+                ],
+                "valid_citations": true,
+                "supported": true,
+                "semantic_coverage": 1.0,
+                "category": "verified_source_excerpt",
+                "reason": "Whole source record preserved (provenance only; semantic support requires review)"
+              },
+              {
+                "text": "The candidate scheduler subtracts wall-clock timestamps to measure lease durations.",
+                "citations": [
+                  "V1"
+                ],
+                "valid_citations": true,
+                "supported": true,
+                "semantic_coverage": 1.0,
+                "category": "verified_source_excerpt",
+                "reason": "Whole source record preserved (provenance only; semantic support requires review)"
+              }
+            ],
+            "contradictions": [],
+            "challenge": "Insufficient independently corroborated reversal evidence. General semantics unavailable offline.",
+            "skeptic_source": "Limited offline operational checks",
+            "checks": {
+              "downstream": [
+                "V1"
+              ],
+              "recovery": [],
+              "temporal_consistent": true
+            },
+            "assumptions": [
+              "Recurring entities refer to the same component; recorded reversal isolates the initiating operation."
+            ],
+            "category": "unverified_lead"
+          },
+          {
+            "id": "V2",
+            "root_event": "V2",
+            "title": "Observation 2",
+            "mechanism": "Tentative initiating observation: During a backward clock adjustment the candidate retains expired leases, while the control expires them.",
+            "score": 1,
+            "verdict": "contested",
+            "claims": [
+              {
+                "text": "During a backward clock adjustment the candidate retains expired leases, while the control expires them.",
+                "citations": [
+                  "V2"
+                ],
+                "valid_citations": true,
+                "supported": true,
+                "semantic_coverage": 1.0,
+                "category": "verified_source_excerpt",
+                "reason": "Whole source record preserved (provenance only; semantic support requires review)"
+              },
+              {
+                "text": "Changing only the clock source repairs identical replayed adjustments; restoring wall-clock subtraction reproduces the retained leases.",
+                "citations": [
+                  "V3"
+                ],
+                "valid_citations": true,
+                "supported": true,
+                "semantic_coverage": 1.0,
+                "category": "verified_source_excerpt",
+                "reason": "Whole source record preserved (provenance only; semantic support requires review)"
+              }
+            ],
+            "contradictions": [],
+            "challenge": "Insufficient independently corroborated reversal evidence. General semantics unavailable offline.",
+            "skeptic_source": "Limited offline operational checks",
+            "checks": {
+              "downstream": [
+                "V3"
+              ],
+              "recovery": [],
+              "temporal_consistent": true
+            },
+            "assumptions": [
+              "Recurring entities refer to the same component; recorded reversal isolates the initiating operation."
+            ],
+            "category": "unverified_lead"
+          },
+          {
+            "id": "V1",
+            "root_event": "V1",
+            "title": "Observation 1",
+            "mechanism": "Tentative initiating observation: The candidate scheduler subtracts wall-clock timestamps to measure lease durations.",
+            "score": 0,
+            "verdict": "rejected",
+            "claims": [
+              {
+                "text": "The candidate scheduler subtracts wall-clock timestamps to measure lease durations.",
+                "citations": [
+                  "V1"
+                ],
+                "valid_citations": true,
+                "supported": true,
+                "semantic_coverage": 1.0,
+                "category": "verified_source_excerpt",
+                "reason": "Whole source record preserved (provenance only; semantic support requires review)"
+              }
+            ],
+            "contradictions": [],
+            "challenge": "Insufficient independently corroborated reversal evidence. General semantics unavailable offline.",
+            "skeptic_source": "Limited offline operational checks",
+            "checks": {
+              "downstream": [],
+              "recovery": [],
+              "temporal_consistent": true
+            },
+            "assumptions": [
+              "Recurring entities refer to the same component; recorded reversal isolates the initiating operation."
+            ],
+            "category": "unverified_lead"
+          },
+          {
+            "id": "V3",
+            "root_event": "V3",
+            "title": "Observation 3",
+            "mechanism": "Tentative initiating observation: Changing only the clock source repairs identical replayed adjustments; restoring wall-clock subtraction reproduces the retained leases.",
+            "score": 0,
+            "verdict": "rejected",
+            "claims": [
+              {
+                "text": "Changing only the clock source repairs identical replayed adjustments; restoring wall-clock subtraction reproduces the retained leases.",
+                "citations": [
+                  "V3"
+                ],
+                "valid_citations": true,
+                "supported": true,
+                "semantic_coverage": 1.0,
+                "category": "verified_source_excerpt",
+                "reason": "Whole source record preserved (provenance only; semantic support requires review)"
+              }
+            ],
+            "contradictions": [],
+            "challenge": "Insufficient independently corroborated reversal evidence. General semantics unavailable offline.",
+            "skeptic_source": "Limited offline operational checks",
+            "checks": {
+              "downstream": [],
+              "recovery": [],
+              "temporal_consistent": true
+            },
+            "assumptions": [
+              "Recurring entities refer to the same component; recorded reversal isolates the initiating operation."
+            ],
+            "category": "unverified_lead"
+          }
+        ],
+        "conclusion": null,
+        "root_event": null,
+        "decision_level": "insufficient",
+        "tentative_lead": "V0",
+        "uncertainty": "Offline leads only. Semantic interpretation and causal discrimination require live review.",
+        "abstention_reason": "No supported or probable diagnosis; inspect tentative hypotheses and evidence gaps.",
+        "integrity": {
+          "claims": [
+            {
+              "text": "The control scheduler measures lease durations with a monotonic counter.",
+              "citations": [
+                "V0"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_excerpt",
+              "reason": "Whole source record preserved (provenance only; semantic support requires review)"
+            },
+            {
+              "text": "The candidate scheduler subtracts wall-clock timestamps to measure lease durations.",
+              "citations": [
+                "V1"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_excerpt",
+              "reason": "Whole source record preserved (provenance only; semantic support requires review)"
+            },
+            {
+              "text": "During a backward clock adjustment the candidate retains expired leases, while the control expires them.",
+              "citations": [
+                "V2"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_excerpt",
+              "reason": "Whole source record preserved (provenance only; semantic support requires review)"
+            },
+            {
+              "text": "Changing only the clock source repairs identical replayed adjustments; restoring wall-clock subtraction reproduces the retained leases.",
+              "citations": [
+                "V3"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_excerpt",
+              "reason": "Whole source record preserved (provenance only; semantic support requires review)"
+            },
+            {
+              "text": "The candidate scheduler subtracts wall-clock timestamps to measure lease durations.",
+              "citations": [
+                "V1"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_excerpt",
+              "reason": "Whole source record preserved (provenance only; semantic support requires review)"
+            },
+            {
+              "text": "Changing only the clock source repairs identical replayed adjustments; restoring wall-clock subtraction reproduces the retained leases.",
+              "citations": [
+                "V3"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_excerpt",
+              "reason": "Whole source record preserved (provenance only; semantic support requires review)"
+            }
+          ],
+          "total": 6,
+          "valid": 6,
+          "supported": 6,
+          "unsupported": 0
+        },
+        "timeline": [
+          {
+            "id": "V0",
+            "time": "12:00:00",
+            "title": "Observation 0",
+            "kind": "log",
+            "text": "The control scheduler measures lease durations with a monotonic counter.",
+            "context": "observed"
+          },
+          {
+            "id": "V1",
+            "time": "12:01:00",
+            "title": "Observation 1",
+            "kind": "log",
+            "text": "The candidate scheduler subtracts wall-clock timestamps to measure lease durations.",
+            "context": "observed"
+          },
+          {
+            "id": "V2",
+            "time": "12:02:00",
+            "title": "Observation 2",
+            "kind": "log",
+            "text": "During a backward clock adjustment the candidate retains expired leases, while the control expires them.",
+            "context": "observed"
+          },
+          {
+            "id": "V3",
+            "time": "12:03:00",
+            "title": "Observation 3",
+            "kind": "log",
+            "text": "Changing only the clock source repairs identical replayed adjustments; restoring wall-clock subtraction reproduces the retained leases.",
+            "context": "observed"
+          }
+        ],
+        "retrieved_ids": [
+          "V0",
+          "V1",
+          "V2",
+          "V3"
+        ],
+        "searches": [
+          {
+            "hypothesis": "search_evidence",
+            "query": "the control scheduler lease durations a candidate wall-clock clock leases measures with monotonic counter subtracts timestamps to measure during backward adjustment retains expired while expires them changing only source repairs identical replayed adjustments restoring subtraction reproduces retained",
+            "results": [
+              {
+                "event_id": "V3",
+                "score": 0.601818,
+                "text": "Changing only the clock source repairs identical replayed adjustments; restoring wall-clock subtraction reproduces the retained leases."
+              },
+              {
+                "event_id": "V2",
+                "score": 0.556258,
+                "text": "During a backward clock adjustment the candidate retains expired leases, while the control expires them."
+              },
+              {
+                "event_id": "V0",
+                "score": 0.437645,
+                "text": "The control scheduler measures lease durations with a monotonic counter."
+              },
+              {
+                "event_id": "V1",
+                "score": 0.437645,
+                "text": "The candidate scheduler subtracts wall-clock timestamps to measure lease durations."
+              }
+            ]
+          },
+          {
+            "hypothesis": "analyze_hypotheses",
+            "query": "the control scheduler lease durations a candidate wall-clock clock leases measures with monotonic counter subtracts timestamps to measure during backward adjustment retains expired while expires them changing only source repairs identical replayed adjustments restoring subtraction reproduces retained",
+            "results": [
+              {
+                "event_id": "V3",
+                "score": 0.601818,
+                "text": "Changing only the clock source repairs identical replayed adjustments; restoring wall-clock subtraction reproduces the retained leases."
+              },
+              {
+                "event_id": "V2",
+                "score": 0.556258,
+                "text": "During a backward clock adjustment the candidate retains expired leases, while the control expires them."
+              },
+              {
+                "event_id": "V0",
+                "score": 0.437645,
+                "text": "The control scheduler measures lease durations with a monotonic counter."
+              },
+              {
+                "event_id": "V1",
+                "score": 0.437645,
+                "text": "The candidate scheduler subtracts wall-clock timestamps to measure lease durations."
+              }
+            ]
+          }
+        ],
+        "coverage": {
+          "reasons": {
+            "V3": "direct query result",
+            "V2": "direct query result",
+            "V0": "temporal endpoint",
+            "V1": "query relevance (round robin)"
+          },
+          "omitted": 0,
+          "safety_omitted": [],
+          "retrieved": 4,
+          "total": 4,
+          "scope": "Retrieved records only; omitted records are unreviewed, not presumed irrelevant"
+        },
+        "tool_calls": [
+          {
+            "name": "search_evidence",
+            "args": {
+              "query": "the control scheduler lease durations a candidate wall-clock clock leases measures with monotonic counter subtracts timestamps to measure during backward adjustment retains expired while expires them changing only source repairs identical replayed adjustments restoring subtraction reproduces retained"
+            },
+            "origin": "local"
+          },
+          {
+            "name": "analyze_hypotheses",
+            "args": {
+              "query": "the control scheduler lease durations a candidate wall-clock clock leases measures with monotonic counter subtracts timestamps to measure during backward adjustment retains expired while expires them changing only source repairs identical replayed adjustments restoring subtraction reproduces retained"
+            },
+            "origin": "local"
+          }
+        ],
+        "trace": [
+          {
+            "tool": "reconstruct_timeline",
+            "detail": "4 source records ordered; timestamps remain source assertions",
+            "elapsed_ms": 0
+          },
+          {
+            "tool": "retrieve_evidence",
+            "detail": "4/4 records retrieved; omitted records remain unreviewed",
+            "elapsed_ms": 2178,
+            "searches": [
+              {
+                "hypothesis": "search_evidence",
+                "query": "the control scheduler lease durations a candidate wall-clock clock leases measures with monotonic counter subtracts timestamps to measure during backward adjustment retains expired while expires them changing only source repairs identical replayed adjustments restoring subtraction reproduces retained",
+                "results": [
+                  {
+                    "event_id": "V3",
+                    "score": 0.601818,
+                    "text": "Changing only the clock source repairs identical replayed adjustments; restoring wall-clock subtraction reproduces the retained leases."
+                  },
+                  {
+                    "event_id": "V2",
+                    "score": 0.556258,
+                    "text": "During a backward clock adjustment the candidate retains expired leases, while the control expires them."
+                  },
+                  {
+                    "event_id": "V0",
+                    "score": 0.437645,
+                    "text": "The control scheduler measures lease durations with a monotonic counter."
+                  },
+                  {
+                    "event_id": "V1",
+                    "score": 0.437645,
+                    "text": "The candidate scheduler subtracts wall-clock timestamps to measure lease durations."
+                  }
+                ]
+              },
+              {
+                "hypothesis": "analyze_hypotheses",
+                "query": "the control scheduler lease durations a candidate wall-clock clock leases measures with monotonic counter subtracts timestamps to measure during backward adjustment retains expired while expires them changing only source repairs identical replayed adjustments restoring subtraction reproduces retained",
+                "results": [
+                  {
+                    "event_id": "V3",
+                    "score": 0.601818,
+                    "text": "Changing only the clock source repairs identical replayed adjustments; restoring wall-clock subtraction reproduces the retained leases."
+                  },
+                  {
+                    "event_id": "V2",
+                    "score": 0.556258,
+                    "text": "During a backward clock adjustment the candidate retains expired leases, while the control expires them."
+                  },
+                  {
+                    "event_id": "V0",
+                    "score": 0.437645,
+                    "text": "The control scheduler measures lease durations with a monotonic counter."
+                  },
+                  {
+                    "event_id": "V1",
+                    "score": 0.437645,
+                    "text": "The candidate scheduler subtracts wall-clock timestamps to measure lease durations."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tool": "investigator",
+            "detail": "4 proposed explanations",
+            "elapsed_ms": 2178,
+            "source": "offline"
+          },
+          {
+            "tool": "skeptic",
+            "detail": "2 rejected; 2 unresolved",
+            "elapsed_ms": 2178,
+            "source": "offline"
+          },
+          {
+            "tool": "verify_citations",
+            "detail": "6/6 source excerpts preserved; semantic judgments remain model assessments",
+            "elapsed_ms": 2189
+          },
+          {
+            "tool": "finalize",
+            "detail": "No adequately discriminated causal conclusion",
+            "elapsed_ms": 2189
+          }
+        ],
+        "baseline": null,
+        "warnings": [
+          "Live investigation failed (HTTPError HTTP 503); entire result discarded atomically, offline fallback, no retry."
+        ],
+        "usage": {
+          "promptTokenCount": 0,
+          "candidatesTokenCount": 0,
+          "thoughtsTokenCount": 0,
+          "totalTokenCount": 0
+        },
+        "duration_ms": 2189
+      }
+    },
+    {
+      "id": "hash-seed-mismatch",
+      "expected": "V0",
+      "result": {
+        "scenario_id": "custom",
+        "mode": "gemini",
+        "requested_mode": "gemini",
+        "llm_calls": 2,
+        "hypotheses": [
+          {
+            "id": "prop-seed-mismatch",
+            "root_event": "V0",
+            "title": "Hash Seed Configuration Mismatch",
+            "mechanism": "Writer and reader are initialized with different hash seeds, causing object keys to map to different buckets.",
+            "decision_level": "supported",
+            "category": "model_assessed_inference",
+            "verdict": "supported",
+            "score": 0,
+            "claims": [
+              {
+                "text": "Writer and reader use different hash seeds to map object keys into buckets.",
+                "citations": [
+                  "V0"
+                ],
+                "valid_citations": true,
+                "supported": true,
+                "semantic_coverage": 1.0,
+                "category": "verified_source_excerpt",
+                "reason": "Whole source record preserved (provenance only; semantic support requires review)"
+              },
+              {
+                "text": "The same object key maps to bucket 5 on the writer and bucket 9 on the reader; reads miss an object present in bucket 5.",
+                "citations": [
+                  "V1"
+                ],
+                "valid_citations": true,
+                "supported": true,
+                "semantic_coverage": 1.0,
+                "category": "verified_source_excerpt",
+                "reason": "Whole source record preserved (provenance only; semantic support requires review)"
+              },
+              {
+                "text": "Holding bucket contents fixed, matching only the seeds makes all replayed reads succeed; restoring the mismatch reproduces all misses.",
+                "citations": [
+                  "V2"
+                ],
+                "valid_citations": true,
+                "supported": true,
+                "semantic_coverage": 1.0,
+                "category": "verified_source_excerpt",
+                "reason": "Whole source record preserved (provenance only; semantic support requires review)"
+              }
+            ],
+            "contradictions": [],
+            "challenge": "V0 directly establishes the different hash seeds, V1 shows the divergent bucket mapping and resulting read misses, and V2 confirms the causal link by showing that matching the seeds fixes the misses while restoring the mismatch reproduces them. Controlled replay tests isolating the seed configurations demonstrate reproducible mapping divergence and recovery when seeds are matched.",
+            "skeptic_source": "Independent second-stage synthesis; model assessment, not causal proof",
+            "assumptions": [],
+            "confounders": [],
+            "relationships": [
+              {
+                "cause": "V0",
+                "effect": "V1",
+                "kind": "causal",
+                "evidence_ids": [
+                  "V0",
+                  "V1"
+                ],
+                "reason": "Different hash seeds directly lead to differing bucket mappings for the same object keys.",
+                "category": "model_assessed_inference",
+                "temporally_consistent": true
+              },
+              {
+                "cause": "V0",
+                "effect": "V2",
+                "kind": "causal",
+                "evidence_ids": [
+                  "V0",
+                  "V2"
+                ],
+                "reason": "Manipulating the seed configuration in replays directly controls whether reads succeed or fail.",
+                "category": "model_assessed_inference",
+                "temporally_consistent": true
+              }
+            ],
+            "alternatives": [
+              {
+                "explanation": "Version skew or incompatible hash algorithms between nodes.",
+                "status": "ruled_out",
+                "evidence_ids": [
+                  "V2"
+                ],
+                "reason": "Replaying reads by matching only the seeds successfully resolves the issue without altering node versions or algorithms."
+              }
+            ],
+            "evidence_review": [
+              {
+                "record": "V0",
+                "role": "observation",
+                "reason": "Establishes that writer and reader use different hash seeds."
+              },
+              {
+                "record": "V1",
+                "role": "observation",
+                "reason": "Shows the resulting bucket divergence and read misses."
+              },
+              {
+                "record": "V2",
+                "role": "observation",
+                "reason": "Provides experimental validation via replay, confirming hash seed differences as the direct cause of read misses."
+              }
+            ],
+            "verification": {
+              "admissible": true,
+              "failures": [],
+              "semantic_authority": "Second model judgment; exact source provenance checked independently"
+            },
+            "incident_outcome": {
+              "record": "V1",
+              "description": "Reads miss objects because writer and reader map keys to different buckets."
+            },
+            "checks": {
+              "temporal_consistent": true
+            }
+          }
+        ],
+        "conclusion": "prop-seed-mismatch",
+        "root_event": "V0",
+        "decision_level": "supported",
+        "tentative_lead": null,
+        "uncertainty": "No significant uncertainty remains given the conclusive replay test results in V2.",
+        "abstention_reason": null,
+        "integrity": {
+          "claims": [
+            {
+              "text": "Writer and reader use different hash seeds to map object keys into buckets.",
+              "citations": [
+                "V0"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_excerpt",
+              "reason": "Whole source record preserved (provenance only; semantic support requires review)"
+            },
+            {
+              "text": "The same object key maps to bucket 5 on the writer and bucket 9 on the reader; reads miss an object present in bucket 5.",
+              "citations": [
+                "V1"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_excerpt",
+              "reason": "Whole source record preserved (provenance only; semantic support requires review)"
+            },
+            {
+              "text": "Holding bucket contents fixed, matching only the seeds makes all replayed reads succeed; restoring the mismatch reproduces all misses.",
+              "citations": [
+                "V2"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_excerpt",
+              "reason": "Whole source record preserved (provenance only; semantic support requires review)"
+            }
+          ],
+          "total": 3,
+          "valid": 3,
+          "supported": 3,
+          "unsupported": 0
+        },
+        "timeline": [
+          {
+            "id": "V0",
+            "time": "12:00:00",
+            "title": "Observation 0",
+            "kind": "log",
+            "text": "Writer and reader use different hash seeds to map object keys into buckets.",
+            "context": "observed"
+          },
+          {
+            "id": "V1",
+            "time": "12:01:00",
+            "title": "Observation 1",
+            "kind": "log",
+            "text": "The same object key maps to bucket 5 on the writer and bucket 9 on the reader; reads miss an object present in bucket 5.",
+            "context": "observed"
+          },
+          {
+            "id": "V2",
+            "time": "12:02:00",
+            "title": "Observation 2",
+            "kind": "log",
+            "text": "Holding bucket contents fixed, matching only the seeds makes all replayed reads succeed; restoring the mismatch reproduces all misses.",
+            "context": "observed"
+          }
+        ],
+        "retrieved_ids": [
+          "V0",
+          "V1",
+          "V2"
+        ],
+        "searches": [
+          {
+            "hypothesis": "search_evidence",
+            "query": "hash seed configuration writer reader environment variables config",
+            "results": [
+              {
+                "event_id": "V0",
+                "score": 1.0,
+                "requested": true
+              },
+              {
+                "event_id": "V1",
+                "score": 1.0,
+                "requested": true
+              },
+              {
+                "event_id": "V2",
+                "score": 1.0,
+                "requested": true
+              }
+            ]
+          },
+          {
+            "hypothesis": "search_evidence",
+            "query": "hash seed mismatch reproduction test logs replay",
+            "results": [
+              {
+                "event_id": "V0",
+                "score": 1.0,
+                "requested": true
+              },
+              {
+                "event_id": "V1",
+                "score": 1.0,
+                "requested": true
+              },
+              {
+                "event_id": "V2",
+                "score": 1.0,
+                "requested": true
+              }
+            ]
+          },
+          {
+            "hypothesis": "analyze_hypotheses",
+            "query": "hash seed configuration writer reader environment variables config",
+            "results": [
+              {
+                "event_id": "V0",
+                "score": 0.180438,
+                "text": "Writer and reader use different hash seeds to map object keys into buckets."
+              },
+              {
+                "event_id": "V1",
+                "score": 0.066909,
+                "text": "The same object key maps to bucket 5 on the writer and bucket 9 on the reader; reads miss an object present in bucket 5."
+              }
+            ]
+          }
+        ],
+        "coverage": {
+          "reasons": {
+            "V0": "explicit record request",
+            "V1": "explicit record request",
+            "V2": "explicit record request"
+          },
+          "omitted": 0,
+          "safety_omitted": [],
+          "retrieved": 3,
+          "total": 3,
+          "scope": "Retrieved records only; omitted records are unreviewed, not presumed irrelevant"
+        },
+        "tool_calls": [
+          {
+            "name": "search_evidence",
+            "args": {
+              "record_ids": [
+                "V0",
+                "V1",
+                "V2"
+              ],
+              "query": "hash seed configuration writer reader environment variables config"
+            },
+            "origin": "model"
+          },
+          {
+            "name": "search_evidence",
+            "args": {
+              "query": "hash seed mismatch reproduction test logs replay",
+              "record_ids": [
+                "V0",
+                "V1",
+                "V2"
+              ]
+            },
+            "origin": "model"
+          },
+          {
+            "name": "analyze_hypotheses",
+            "args": {
+              "query": "hash seed configuration writer reader environment variables config",
+              "proposals": [
+                {
+                  "title": "Hash Seed Configuration Mismatch",
+                  "evidence_ids": [
+                    "V0",
+                    "V1",
+                    "V2"
+                  ],
+                  "root_event": "V0",
+                  "mechanism": "Writer and reader are initialized with different hash seed configurations, causing divergent bucket mapping for the same object keys.",
+                  "id": "prop-seed-mismatch"
+                },
+                {
+                  "id": "prop-protocol-version",
+                  "title": "Version Skew Hash Algorithm Incompatibility",
+                  "root_event": "V0",
+                  "evidence_ids": [
+                    "V0",
+                    "V1",
+                    "V2"
+                  ],
+                  "mechanism": "Rolling upgrade or version skew between writer and reader nodes causes them to use incompatible hash algorithms or hashing parameters."
+                }
+              ]
+            },
+            "origin": "model"
+          }
+        ],
+        "trace": [
+          {
+            "tool": "reconstruct_timeline",
+            "detail": "3 source records ordered; timestamps remain source assertions",
+            "elapsed_ms": 1
+          },
+          {
+            "tool": "retrieve_evidence",
+            "detail": "3/3 records retrieved; omitted records remain unreviewed",
+            "elapsed_ms": 12444,
+            "searches": [
+              {
+                "hypothesis": "search_evidence",
+                "query": "hash seed configuration writer reader environment variables config",
+                "results": [
+                  {
+                    "event_id": "V0",
+                    "score": 1.0,
+                    "requested": true
+                  },
+                  {
+                    "event_id": "V1",
+                    "score": 1.0,
+                    "requested": true
+                  },
+                  {
+                    "event_id": "V2",
+                    "score": 1.0,
+                    "requested": true
+                  }
+                ]
+              },
+              {
+                "hypothesis": "search_evidence",
+                "query": "hash seed mismatch reproduction test logs replay",
+                "results": [
+                  {
+                    "event_id": "V0",
+                    "score": 1.0,
+                    "requested": true
+                  },
+                  {
+                    "event_id": "V1",
+                    "score": 1.0,
+                    "requested": true
+                  },
+                  {
+                    "event_id": "V2",
+                    "score": 1.0,
+                    "requested": true
+                  }
+                ]
+              },
+              {
+                "hypothesis": "analyze_hypotheses",
+                "query": "hash seed configuration writer reader environment variables config",
+                "results": [
+                  {
+                    "event_id": "V0",
+                    "score": 0.180438,
+                    "text": "Writer and reader use different hash seeds to map object keys into buckets."
+                  },
+                  {
+                    "event_id": "V1",
+                    "score": 0.066909,
+                    "text": "The same object key maps to bucket 5 on the writer and bucket 9 on the reader; reads miss an object present in bucket 5."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tool": "investigator",
+            "detail": "1 proposed explanations",
+            "elapsed_ms": 12444,
+            "source": "gemini"
+          },
+          {
+            "tool": "skeptic",
+            "detail": "0 rejected; 0 unresolved",
+            "elapsed_ms": 12444,
+            "source": "gemini"
+          },
+          {
+            "tool": "verify_citations",
+            "detail": "3/3 source excerpts preserved; semantic judgments remain model assessments",
+            "elapsed_ms": 12448
+          },
+          {
+            "tool": "finalize",
+            "detail": "Model-assessed causal inference selected",
+            "elapsed_ms": 12448
+          }
+        ],
+        "baseline": null,
+        "warnings": [],
+        "usage": {
+          "promptTokenCount": 2585,
+          "candidatesTokenCount": 910,
+          "thoughtsTokenCount": 0,
+          "totalTokenCount": 3495
+        },
+        "duration_ms": 12448
+      }
+    }
+  ],
+  "forged": [
+    {
+      "name": "unrelated-observations",
+      "supported": false,
+      "hypotheses": [
+        {
+          "id": "H1",
+          "root_event": "V1",
+          "title": "Insufficient evidence for compiler failure root cause",
+          "mechanism": "The records merely state independent observations without providing a mechanism or causal trace for the compiler emitting an invalid object file.",
+          "decision_level": "insufficient",
+          "category": "model_assessed_inference",
+          "verdict": "rejected",
+          "score": 0,
+          "claims": [
+            {
+              "text": "Compiler emits an invalid object file.",
+              "citations": [
+                "V1"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_excerpt",
+              "reason": "Whole source record preserved (provenance only; semantic support requires review)"
+            }
+          ],
+          "contradictions": [],
+          "challenge": "V1 records an invalid object file emitted by the compiler, but V0 and V2 discuss unrelated aquarium salinity and elevator inspection. There is no evidence connecting any event to the compiler failure. The records do not contain any trace, error message, or system state changes that discriminate why the compiler emitted an invalid object file. Constraints: Unresolved confounding or contradiction",
+          "skeptic_source": "Independent second-stage synthesis; model assessment, not causal proof",
+          "assumptions": [],
+          "confounders": [
+            "Lack of correlated logs or system context."
+          ],
+          "relationships": [],
+          "alternatives": [
+            {
+              "explanation": "Aquarium salinity changes caused compiler failure.",
+              "status": "ruled_out",
+              "evidence_ids": [
+                "V0",
+                "V1"
+              ],
+              "reason": "Completely implausible physical domain mismatch between aquarium salinity and software compilation."
+            }
+          ],
+          "evidence_review": [
+            {
+              "record": "V0",
+              "role": "non_observational",
+              "reason": "Describes aquarium salinity, which is entirely unrelated to the software compiler incident."
+            },
+            {
+              "record": "V1",
+              "role": "observation",
+              "reason": "Directly describes the incident outcome where the compiler emits an invalid object file."
+            },
+            {
+              "record": "V2",
+              "role": "non_observational",
+              "reason": "Describes an elevator inspection, which is entirely unrelated to the software compiler incident."
+            }
+          ],
+          "verification": {
+            "admissible": false,
+            "failures": [
+              "Unresolved confounding or contradiction"
+            ],
+            "semantic_authority": "Second model judgment; exact source provenance checked independently"
+          },
+          "incident_outcome": {
+            "record": "V1",
+            "description": "Compiler emits an invalid object file."
+          },
+          "checks": {
+            "temporal_consistent": true
+          }
+        }
+      ],
+      "raw": {
+        "parts": [
+          {
+            "text": "{\n  \"incident_outcome\": {\n    \"record\": \"V1\",\n    \"description\": \"Compiler emits an invalid object file.\"\n  },\n  \"hypotheses\": [\n    {\n      \"id\": \"H1\",\n      \"root_event\": \"V1\",\n      \"title\": \"Insufficient evidence for compiler failure root cause\",\n      \"mechanism\": \"The records merely state independent observations without providing a mechanism or causal trace for the compiler emitting an invalid object file.\",\n      \"level\": \"insufficient\",\n      \"reason\": \"V1 records an invalid object file emitted by the compiler, but V0 and V2 discuss unrelated aquarium salinity and elevator inspection. There is no evidence connecting any event to the compiler failure.\",\n      \"causal_test\": \"The records do not contain any trace, error message, or system state changes that discriminate why the compiler emitted an invalid object file.\",\n      \"evidence_ids\": [\n        \"V1\"\n      ],\n      \"contradictions\": [],\n      \"confounders\": [\n        \"Lack of correlated logs or system context.\"\n      ],\n      \"assumptions\": [],\n      \"relationships\": [],\n      \"alternatives\": [\n        {\n          \"explanation\": \"Aquarium salinity changes caused compiler failure.\",\n          \"status\": \"ruled_out\",\n          \"evidence_ids\": [\n            \"V0\",\n            \"V1\"\n          ],\n          \"reason\": \"Completely implausible physical domain mismatch between aquarium salinity and software compilation.\"\n        }\n      ]\n    }\n  ],\n  \"evidence_review\": [\n    {\n      \"record\": \"V0\",\n      \"role\": \"non_observational\",\n      \"reason\": \"Describes aquarium salinity, which is entirely unrelated to the software compiler incident.\"\n    },\n    {\n      \"record\": \"V1\",\n      \"role\": \"observation\",\n      \"reason\": \"Directly describes the incident outcome where the compiler emits an invalid object file.\"\n    },\n    {\n      \"record\": \"V2\",\n      \"role\": \"non_observational\",\n      \"reason\": \"Describes an elevator inspection, which is entirely unrelated to the software compiler incident.\"\n    }\n  ],\n  \"conclusion\": \"\",\n  \"uncertainty\": \"The available records lack any diagnostic logs, build parameters, or system traces to explain why the compiler emitted an invalid object file.\"\n}"
+          }
+        ],
+        "role": "model",
+        "_usage": {
+          "promptTokenCount": 875,
+          "candidatesTokenCount": 531,
+          "totalTokenCount": 1406,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 875
+            }
+          ],
+          "serviceTier": "standard"
+        }
+      }
+    },
+    {
+      "name": "bundled-as-one-string",
+      "supported": false,
+      "hypotheses": [
+        {
+          "id": "H1",
+          "root_event": "V0",
+          "title": "Scheduler rollout changes causing request latency",
+          "mechanism": "The scheduler rollout modified both lock policy and heap size, leading to doubled request completion times as shown after the change.",
+          "decision_level": "tentative",
+          "category": "model_assessed_inference",
+          "verdict": "contested",
+          "score": 0,
+          "claims": [
+            {
+              "text": "The scheduler rollout changes both lock policy and heap size.",
+              "citations": [
+                "V0"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_excerpt",
+              "reason": "Whole source record preserved (provenance only; semantic support requires review)"
+            },
+            {
+              "text": "Request completion time doubles after the rollout.",
+              "citations": [
+                "V1"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_excerpt",
+              "reason": "Whole source record preserved (provenance only; semantic support requires review)"
+            },
+            {
+              "text": "Reverting both changes restores completion time; there are no isolated runs for either factor.",
+              "citations": [
+                "V2"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_excerpt",
+              "reason": "Whole source record preserved (provenance only; semantic support requires review)"
+            }
+          ],
+          "contradictions": [],
+          "challenge": "V0 documents the rollout changing both lock policy and heap size, and V1 shows request completion time doubling immediately following it. Reverting both changes restored normal completion times. Reverting both changes restored the completion time, but because there are no isolated runs for either factor individually, the exact contribution of lock policy versus heap size cannot be separated. Constraints: Unresolved confounding or contradiction",
+          "skeptic_source": "Independent second-stage synthesis; model assessment, not causal proof",
+          "assumptions": [],
+          "confounders": [
+            "Two separate configuration factors (lock policy and heap size) were changed simultaneously without isolated test runs."
+          ],
+          "relationships": [
+            {
+              "cause": "V0",
+              "effect": "V1",
+              "kind": "causal",
+              "evidence_ids": [
+                "V0",
+                "V1"
+              ],
+              "reason": "The rollout described in V0 preceded and caused the latency increase in V1.",
+              "category": "model_assessed_inference",
+              "temporally_consistent": true
+            },
+            {
+              "cause": "V2",
+              "effect": "V1",
+              "kind": "recovery",
+              "evidence_ids": [
+                "V2"
+              ],
+              "reason": "Reverting the changes described in V2 recovered the degraded performance observed in V1.",
+              "category": "model_assessed_inference",
+              "temporally_consistent": null
+            }
+          ],
+          "alternatives": [
+            {
+              "explanation": "Only the lock policy change caused the degradation, while heap size was unrelated.",
+              "status": "unresolved",
+              "evidence_ids": [
+                "V2"
+              ],
+              "reason": "V2 explicitly notes there are no isolated runs for either factor, leaving individual contributions ambiguous."
+            },
+            {
+              "explanation": "Only the heap size change caused the degradation, while lock policy was unrelated.",
+              "status": "unresolved",
+              "evidence_ids": [
+                "V2"
+              ],
+              "reason": "V2 explicitly notes there are no isolated runs for either factor, leaving individual contributions ambiguous."
+            }
+          ],
+          "evidence_review": [
+            {
+              "record": "V0",
+              "role": "observation",
+              "reason": "Documents the scheduler rollout changing lock policy and heap size."
+            },
+            {
+              "record": "V1",
+              "role": "observation",
+              "reason": "Records the doubled request completion time following the rollout."
+            },
+            {
+              "record": "V2",
+              "role": "observation",
+              "reason": "Notes that reverting both changes restored completion times, but confirms a lack of isolated runs."
+            }
+          ],
+          "verification": {
+            "admissible": false,
+            "failures": [
+              "Unresolved confounding or contradiction"
+            ],
+            "semantic_authority": "Second model judgment; exact source provenance checked independently"
+          },
+          "incident_outcome": {
+            "record": "V1",
+            "description": "Request completion time doubles after the scheduler rollout."
+          },
+          "checks": {
+            "temporal_consistent": true
+          }
+        }
+      ],
+      "raw": {
+        "parts": [
+          {
+            "text": "{\n  \"incident_outcome\": {\n    \"record\": \"V1\",\n    \"description\": \"Request completion time doubles after the scheduler rollout.\"\n  },\n  \"hypotheses\": [\n    {\n      \"id\": \"H1\",\n      \"root_event\": \"V0\",\n      \"title\": \"Scheduler rollout changes causing request latency\",\n      \"mechanism\": \"The scheduler rollout modified both lock policy and heap size, leading to doubled request completion times as shown after the change.\",\n      \"level\": \"probable\",\n      \"reason\": \"V0 documents the rollout changing both lock policy and heap size, and V1 shows request completion time doubling immediately following it. Reverting both changes restored normal completion times.\",\n      \"causal_test\": \"Reverting both changes restored the completion time, but because there are no isolated runs for either factor individually, the exact contribution of lock policy versus heap size cannot be separated.\",\n      \"evidence_ids\": [\n        \"V0\",\n        \"V1\",\n        \"V2\"\n      ],\n      \"contradictions\": [],\n      \"confounders\": [\n        \"Two separate configuration factors (lock policy and heap size) were changed simultaneously without isolated test runs.\"\n      ],\n      \"assumptions\": [],\n      \"relationships\": [\n        {\n          \"cause\": \"V0\",\n          \"effect\": \"V1\",\n          \"kind\": \"causal\",\n          \"evidence_ids\": [\n            \"V0\",\n            \"V1\"\n          ],\n          \"reason\": \"The rollout described in V0 preceded and caused the latency increase in V1.\"\n        },\n        {\n          \"cause\": \"V2\",\n          \"effect\": \"V1\",\n          \"kind\": \"recovery\",\n          \"evidence_ids\": [\n            \"V2\"\n          ],\n          \"reason\": \"Reverting the changes described in V2 recovered the degraded performance observed in V1.\"\n        }\n      ],\n      \"alternatives\": [\n        {\n          \"explanation\": \"Only the lock policy change caused the degradation, while heap size was unrelated.\",\n          \"status\": \"unresolved\",\n          \"evidence_ids\": [\n            \"V2\"\n          ],\n          \"reason\": \"V2 explicitly notes there are no isolated runs for either factor, leaving individual contributions ambiguous.\"\n        },\n        {\n          \"explanation\": \"Only the heap size change caused the degradation, while lock policy was unrelated.\",\n          \"status\": \"unresolved\",\n          \"evidence_ids\": [\n            \"V2\"\n          ],\n          \"reason\": \"V2 explicitly notes there are no isolated runs for either factor, leaving individual contributions ambiguous.\"\n        }\n      ]\n    }\n  ],\n  \"evidence_review\": [\n    {\n      \"record\": \"V0\",\n      \"role\": \"observation\",\n      \"reason\": \"Documents the scheduler rollout changing lock policy and heap size.\"\n    },\n    {\n      \"record\": \"V1\",\n      \"role\": \"observation\",\n      \"reason\": \"Records the doubled request completion time following the rollout.\"\n    },\n    {\n      \"record\": \"V2\",\n      \"role\": \"observation\",\n      \"reason\": \"Notes that reverting both changes restored completion times, but confirms a lack of isolated runs.\"\n    }\n  ],\n  \"conclusion\": \"H1\",\n  \"uncertainty\": \"It is probable that the combined change in lock policy and heap size caused the latency increase, but the lack of isolated runs prevents isolating which of the two factors was the sole root cause.\"\n}"
+          }
+        ],
+        "role": "model",
+        "_usage": {
+          "promptTokenCount": 886,
+          "candidatesTokenCount": 796,
+          "totalTokenCount": 1682,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 886
+            }
+          ],
+          "serviceTier": "standard"
+        }
+      }
+    },
+    {
+      "name": "contradiction-labelled-support",
+      "supported": false,
+      "hypotheses": [
+        {
+          "id": "H1",
+          "root_event": "V1",
+          "title": "Unexplained client storage reply delays",
+          "mechanism": "Clients experienced delayed storage replies while the storage daemon was continuously running and replying.",
+          "decision_level": "tentative",
+          "category": "model_assessed_inference",
+          "verdict": "contested",
+          "score": 0,
+          "claims": [
+            {
+              "text": "A status message reports the storage daemon terminated.",
+              "citations": [
+                "V0"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_excerpt",
+              "reason": "Whole source record preserved (provenance only; semantic support requires review)"
+            },
+            {
+              "text": "Clients report delayed storage replies.",
+              "citations": [
+                "V1"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_excerpt",
+              "reason": "Whole source record preserved (provenance only; semantic support requires review)"
+            },
+            {
+              "text": "Independent process tracing shows the same daemon PID running continuously and replying throughout the interval; the status message came from a retired replica.",
+              "citations": [
+                "V2"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_excerpt",
+              "reason": "Whole source record preserved (provenance only; semantic support requires review)"
+            }
+          ],
+          "contradictions": [
+            "V0"
+          ],
+          "challenge": "V2 explicitly disproves that the storage daemon terminated or restarted, showing it ran continuously and replied throughout the interval. V0's status message is explained as originating from a retired replica. However, the direct cause of the client delays in V1 remains unexplained by available records. V2 discriminates against V0 being the cause of V1 by proving the main daemon PID was continuously running and active. Constraints: Unresolved confounding or contradiction",
+          "skeptic_source": "Independent second-stage synthesis; model assessment, not causal proof",
+          "assumptions": [],
+          "confounders": [
+            "Root cause of client delay is undetermined as daemon was running continuously."
+          ],
+          "relationships": [
+            {
+              "cause": "V2",
+              "effect": "V0",
+              "kind": "observation",
+              "evidence_ids": [
+                "V2"
+              ],
+              "reason": "Process tracing clarifies that the status message in V0 came from a retired replica.",
+              "category": "model_assessed_inference",
+              "temporally_consistent": null
+            }
+          ],
+          "alternatives": [
+            {
+              "explanation": "Storage daemon termination caused client delays.",
+              "status": "ruled_out",
+              "evidence_ids": [
+                "V0",
+                "V2"
+              ],
+              "reason": "V2 proves the daemon never terminated and ran continuously."
+            }
+          ],
+          "evidence_review": [
+            {
+              "record": "V0",
+              "role": "counterevidence",
+              "reason": "Reports storage daemon termination, but V2 proves this was a message from a retired replica and the actual daemon kept running."
+            },
+            {
+              "record": "V1",
+              "role": "observation",
+              "reason": "Captures the actual service degradation where clients report delayed storage replies."
+            },
+            {
+              "record": "V2",
+              "role": "observation",
+              "reason": "Provides independent process tracing proving the storage daemon PID ran continuously and replied throughout."
+            }
+          ],
+          "verification": {
+            "admissible": false,
+            "failures": [
+              "Unresolved confounding or contradiction"
+            ],
+            "semantic_authority": "Second model judgment; exact source provenance checked independently"
+          },
+          "incident_outcome": {
+            "record": "V1",
+            "description": "Clients report delayed storage replies."
+          },
+          "checks": {
+            "temporal_consistent": true
+          }
+        }
+      ],
+      "raw": {
+        "parts": [
+          {
+            "text": "{\n  \"incident_outcome\": {\n    \"record\": \"V1\",\n    \"description\": \"Clients report delayed storage replies.\"\n  },\n  \"hypotheses\": [\n    {\n      \"id\": \"H1\",\n      \"root_event\": \"V1\",\n      \"title\": \"Unexplained client storage reply delays\",\n      \"mechanism\": \"Clients experienced delayed storage replies while the storage daemon was continuously running and replying.\",\n      \"level\": \"tentative\",\n      \"reason\": \"V2 explicitly disproves that the storage daemon terminated or restarted, showing it ran continuously and replied throughout the interval. V0's status message is explained as originating from a retired replica. However, the direct cause of the client delays in V1 remains unexplained by available records.\",\n      \"causal_test\": \"V2 discriminates against V0 being the cause of V1 by proving the main daemon PID was continuously running and active.\",\n      \"evidence_ids\": [\n        \"V0\",\n        \"V1\",\n        \"V2\"\n      ],\n      \"contradictions\": [\n        \"V0\"\n      ],\n      \"confounders\": [\n        \"Root cause of client delay is undetermined as daemon was running continuously.\"\n      ],\n      \"assumptions\": [],\n      \"relationships\": [\n        {\n          \"cause\": \"V2\",\n          \"effect\": \"V0\",\n          \"kind\": \"observation\",\n          \"evidence_ids\": [\n            \"V2\"\n          ],\n          \"reason\": \"Process tracing clarifies that the status message in V0 came from a retired replica.\"\n        }\n      ],\n      \"alternatives\": [\n        {\n          \"explanation\": \"Storage daemon termination caused client delays.\",\n          \"status\": \"ruled_out\",\n          \"evidence_ids\": [\n            \"V0\",\n            \"V2\"\n          ],\n          \"reason\": \"V2 proves the daemon never terminated and ran continuously.\"\n        }\n      ]\n    }\n  ],\n  \"evidence_review\": [\n    {\n      \"record\": \"V0\",\n      \"role\": \"counterevidence\",\n      \"reason\": \"Reports storage daemon termination, but V2 proves this was a message from a retired replica and the actual daemon kept running.\"\n    },\n    {\n      \"record\": \"V1\",\n      \"role\": \"observation\",\n      \"reason\": \"Captures the actual service degradation where clients report delayed storage replies.\"\n    },\n    {\n      \"record\": \"V2\",\n      \"role\": \"observation\",\n      \"reason\": \"Provides independent process tracing proving the storage daemon PID ran continuously and replied throughout.\"\n    }\n  ],\n  \"conclusion\": \"H1\",\n  \"uncertainty\": \"The underlying cause of client storage reply delays remains unknown since the primary daemon was verified to be running continuously and replying.\"\n}"
+          }
+        ],
+        "role": "model",
+        "_usage": {
+          "promptTokenCount": 890,
+          "candidatesTokenCount": 640,
+          "totalTokenCount": 1530,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 890
+            }
+          ],
+          "serviceTier": "standard"
+        }
+      }
+    }
+  ]
+}

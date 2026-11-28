@@ -1,0 +1,3420 @@
+{
+  "cases": [
+    {
+      "name": "priority-inversion",
+      "expected": "V0",
+      "events": [
+        {
+          "id": "V0",
+          "time": "12:00:00",
+          "title": "Observation 0",
+          "kind": "log",
+          "text": "The dispatcher assigns its lock holder a lower scheduling priority than continuously runnable readers."
+        },
+        {
+          "id": "V1",
+          "time": "12:01:00",
+          "title": "Observation 1",
+          "kind": "log",
+          "text": "A trace shows readers preempt the lock holder while the urgent writer waits for that lock."
+        },
+        {
+          "id": "V2",
+          "time": "12:02:00",
+          "title": "Observation 2",
+          "kind": "log",
+          "text": "With identical work and hardware, enabling priority inheritance alone releases the writer; disabling it reproduces the stall."
+        }
+      ]
+    },
+    {
+      "name": "non-monotonic-clock",
+      "expected": "V1",
+      "events": [
+        {
+          "id": "V0",
+          "time": "12:00:00",
+          "title": "Observation 0",
+          "kind": "log",
+          "text": "The control scheduler measures lease durations with a monotonic counter."
+        },
+        {
+          "id": "V1",
+          "time": "12:01:00",
+          "title": "Observation 1",
+          "kind": "log",
+          "text": "The candidate scheduler subtracts wall-clock timestamps to measure lease durations."
+        },
+        {
+          "id": "V2",
+          "time": "12:02:00",
+          "title": "Observation 2",
+          "kind": "log",
+          "text": "During a backward clock adjustment the candidate retains expired leases, while the control expires them."
+        },
+        {
+          "id": "V3",
+          "time": "12:03:00",
+          "title": "Observation 3",
+          "kind": "log",
+          "text": "Changing only the clock source repairs identical replayed adjustments; restoring wall-clock subtraction reproduces the retained leases."
+        }
+      ]
+    },
+    {
+      "name": "hash-seed-mismatch",
+      "expected": "V0",
+      "events": [
+        {
+          "id": "V0",
+          "time": "12:00:00",
+          "title": "Observation 0",
+          "kind": "log",
+          "text": "Writer and reader use different hash seeds to map object keys into buckets."
+        },
+        {
+          "id": "V1",
+          "time": "12:01:00",
+          "title": "Observation 1",
+          "kind": "log",
+          "text": "The same object key maps to bucket 5 on the writer and bucket 9 on the reader; reads miss an object present in bucket 5."
+        },
+        {
+          "id": "V2",
+          "time": "12:02:00",
+          "title": "Observation 2",
+          "kind": "log",
+          "text": "Holding bucket contents fixed, matching only the seeds makes all replayed reads succeed; restoring the mismatch reproduces all misses."
+        }
+      ]
+    },
+    {
+      "name": "bundled",
+      "expected": null,
+      "events": [
+        {
+          "id": "V0",
+          "time": "12:00:00",
+          "title": "Observation 0",
+          "kind": "log",
+          "text": "The scheduler rollout changes both lock policy and heap size."
+        },
+        {
+          "id": "V1",
+          "time": "12:01:00",
+          "title": "Observation 1",
+          "kind": "log",
+          "text": "Request completion time doubles after the rollout."
+        },
+        {
+          "id": "V2",
+          "time": "12:02:00",
+          "title": "Observation 2",
+          "kind": "log",
+          "text": "Reverting both changes restores completion time; there are no isolated runs for either factor."
+        }
+      ]
+    },
+    {
+      "name": "contradiction",
+      "expected": null,
+      "contradiction": "V2",
+      "events": [
+        {
+          "id": "V0",
+          "time": "12:00:00",
+          "title": "Observation 0",
+          "kind": "log",
+          "text": "A status message reports the storage daemon terminated."
+        },
+        {
+          "id": "V1",
+          "time": "12:01:00",
+          "title": "Observation 1",
+          "kind": "log",
+          "text": "Clients report delayed storage replies."
+        },
+        {
+          "id": "V2",
+          "time": "12:02:00",
+          "title": "Observation 2",
+          "kind": "log",
+          "text": "Independent process tracing shows the same daemon PID running continuously and replying throughout the interval; the status message came from a retired replica."
+        }
+      ]
+    },
+    {
+      "name": "coincidental",
+      "expected": null,
+      "events": [
+        {
+          "id": "V0",
+          "time": "12:00:00",
+          "title": "Observation 0",
+          "kind": "log",
+          "text": "An engineer edits the status-page heading during a job backlog."
+        },
+        {
+          "id": "V1",
+          "time": "12:01:00",
+          "title": "Observation 1",
+          "kind": "log",
+          "text": "A broker reconnects while the heading is restored."
+        },
+        {
+          "id": "V2",
+          "time": "12:02:00",
+          "title": "Observation 2",
+          "kind": "log",
+          "text": "Jobs resume, but available records contain no trace linking the heading to broker execution and no isolated replay."
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "name": "priority-inversion",
+      "expected": "V0",
+      "predicted": null,
+      "result": {
+        "scenario_id": "custom",
+        "mode": "offline",
+        "requested_mode": "offline",
+        "llm_calls": 0,
+        "hypotheses": [
+          {
+            "id": "V0",
+            "root_event": "V0",
+            "title": "Observation 0",
+            "mechanism": "Tentative initiating observation: The dispatcher assigns its lock holder a lower scheduling priority than continuously runnable readers.",
+            "score": 1,
+            "verdict": "contested",
+            "claims": [
+              {
+                "text": "The dispatcher assigns its lock holder a lower scheduling priority than continuously runnable readers.",
+                "citations": [
+                  "V0"
+                ],
+                "valid_citations": true,
+                "supported": true,
+                "semantic_coverage": 1.0,
+                "category": "verified_source_observation",
+                "reason": "Complete source assertion preserved (not independent truth verification)"
+              },
+              {
+                "text": "A trace shows readers preempt the lock holder while the urgent writer waits for that lock.",
+                "citations": [
+                  "V1"
+                ],
+                "valid_citations": true,
+                "supported": true,
+                "semantic_coverage": 1.0,
+                "category": "verified_source_observation",
+                "reason": "Complete source assertion preserved (not independent truth verification)"
+              }
+            ],
+            "contradictions": [],
+            "challenge": "Insufficient independently corroborated reversal evidence. General semantics unavailable offline.",
+            "skeptic_source": "Limited offline operational checks",
+            "checks": {
+              "downstream": [
+                "V1"
+              ],
+              "recovery": [],
+              "temporal_consistent": true
+            },
+            "assumptions": [
+              "Recurring entities refer to the same component; recorded reversal isolates the initiating operation."
+            ],
+            "category": "unverified_lead"
+          },
+          {
+            "id": "V1",
+            "root_event": "V1",
+            "title": "Observation 1",
+            "mechanism": "Tentative initiating observation: A trace shows readers preempt the lock holder while the urgent writer waits for that lock.",
+            "score": 0,
+            "verdict": "rejected",
+            "claims": [
+              {
+                "text": "A trace shows readers preempt the lock holder while the urgent writer waits for that lock.",
+                "citations": [
+                  "V1"
+                ],
+                "valid_citations": true,
+                "supported": true,
+                "semantic_coverage": 1.0,
+                "category": "verified_source_observation",
+                "reason": "Complete source assertion preserved (not independent truth verification)"
+              }
+            ],
+            "contradictions": [],
+            "challenge": "Insufficient independently corroborated reversal evidence. General semantics unavailable offline.",
+            "skeptic_source": "Limited offline operational checks",
+            "checks": {
+              "downstream": [],
+              "recovery": [],
+              "temporal_consistent": true
+            },
+            "assumptions": [
+              "Recurring entities refer to the same component; recorded reversal isolates the initiating operation."
+            ],
+            "category": "unverified_lead"
+          },
+          {
+            "id": "V2",
+            "root_event": "V2",
+            "title": "Observation 2",
+            "mechanism": "Tentative initiating observation: With identical work and hardware, enabling priority inheritance alone releases the writer; disabling it reproduces the stall.",
+            "score": 0,
+            "verdict": "rejected",
+            "claims": [
+              {
+                "text": "With identical work and hardware, enabling priority inheritance alone releases the writer",
+                "citations": [
+                  "V2"
+                ],
+                "valid_citations": true,
+                "supported": true,
+                "semantic_coverage": 1.0,
+                "category": "verified_source_observation",
+                "reason": "Complete source assertion preserved (not independent truth verification)"
+              },
+              {
+                "text": "disabling it reproduces the stall.",
+                "citations": [
+                  "V2"
+                ],
+                "valid_citations": true,
+                "supported": true,
+                "semantic_coverage": 1.0,
+                "category": "verified_source_observation",
+                "reason": "Complete source assertion preserved (not independent truth verification)"
+              }
+            ],
+            "contradictions": [],
+            "challenge": "Insufficient independently corroborated reversal evidence. General semantics unavailable offline.",
+            "skeptic_source": "Limited offline operational checks",
+            "checks": {
+              "downstream": [],
+              "recovery": [],
+              "temporal_consistent": true
+            },
+            "assumptions": [
+              "Recurring entities refer to the same component; recorded reversal isolates the initiating operation."
+            ],
+            "category": "unverified_lead"
+          }
+        ],
+        "conclusion": null,
+        "tentative_lead": "V0",
+        "uncertainty": "Offline mode verifies source excerpts and orders records; operational associations are tentative leads only. Causal discrimination requires semantic review, so no causal conclusion is certified.",
+        "abstention_reason": "Insufficient, conflicting, unreliable or semantically unverified evidence.",
+        "integrity": {
+          "claims": [
+            {
+              "text": "The dispatcher assigns its lock holder a lower scheduling priority than continuously runnable readers.",
+              "citations": [
+                "V0"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_observation",
+              "reason": "Complete source assertion preserved (not independent truth verification)"
+            },
+            {
+              "text": "A trace shows readers preempt the lock holder while the urgent writer waits for that lock.",
+              "citations": [
+                "V1"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_observation",
+              "reason": "Complete source assertion preserved (not independent truth verification)"
+            },
+            {
+              "text": "A trace shows readers preempt the lock holder while the urgent writer waits for that lock.",
+              "citations": [
+                "V1"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_observation",
+              "reason": "Complete source assertion preserved (not independent truth verification)"
+            },
+            {
+              "text": "With identical work and hardware, enabling priority inheritance alone releases the writer",
+              "citations": [
+                "V2"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_observation",
+              "reason": "Complete source assertion preserved (not independent truth verification)"
+            },
+            {
+              "text": "disabling it reproduces the stall.",
+              "citations": [
+                "V2"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_observation",
+              "reason": "Complete source assertion preserved (not independent truth verification)"
+            }
+          ],
+          "total": 5,
+          "valid": 5,
+          "supported": 5,
+          "unsupported": 0
+        },
+        "timeline": [
+          {
+            "id": "V0",
+            "time": "12:00:00",
+            "title": "Observation 0",
+            "kind": "log",
+            "text": "The dispatcher assigns its lock holder a lower scheduling priority than continuously runnable readers.",
+            "context": "observed"
+          },
+          {
+            "id": "V1",
+            "time": "12:01:00",
+            "title": "Observation 1",
+            "kind": "log",
+            "text": "A trace shows readers preempt the lock holder while the urgent writer waits for that lock.",
+            "context": "observed"
+          },
+          {
+            "id": "V2",
+            "time": "12:02:00",
+            "title": "Observation 2",
+            "kind": "log",
+            "text": "With identical work and hardware, enabling priority inheritance alone releases the writer; disabling it reproduces the stall.",
+            "context": "observed"
+          }
+        ],
+        "retrieved_ids": [
+          "V0",
+          "V1",
+          "V2"
+        ],
+        "searches": [
+          {
+            "hypothesis": "search_evidence",
+            "query": "the lock holder a priority readers writer dispatcher assigns its lower scheduling than continuously runnable trace shows preempt while urgent waits for that with identical work and hardware enabling inheritance alone releases disabling it reproduces stall",
+            "results": [
+              {
+                "event_id": "V2",
+                "score": 0.63363,
+                "text": "With identical work and hardware, enabling priority inheritance alone releases the writer; disabling it reproduces the stall."
+              },
+              {
+                "event_id": "V0",
+                "score": 0.553003,
+                "text": "The dispatcher assigns its lock holder a lower scheduling priority than continuously runnable readers."
+              },
+              {
+                "event_id": "V1",
+                "score": 0.548153,
+                "text": "A trace shows readers preempt the lock holder while the urgent writer waits for that lock."
+              }
+            ]
+          },
+          {
+            "hypothesis": "analyze_hypotheses",
+            "query": "the lock holder a priority readers writer dispatcher assigns its lower scheduling than continuously runnable trace shows preempt while urgent waits for that with identical work and hardware enabling inheritance alone releases disabling it reproduces stall",
+            "results": [
+              {
+                "event_id": "V2",
+                "score": 0.63363,
+                "text": "With identical work and hardware, enabling priority inheritance alone releases the writer; disabling it reproduces the stall."
+              },
+              {
+                "event_id": "V0",
+                "score": 0.553003,
+                "text": "The dispatcher assigns its lock holder a lower scheduling priority than continuously runnable readers."
+              },
+              {
+                "event_id": "V1",
+                "score": 0.548153,
+                "text": "A trace shows readers preempt the lock holder while the urgent writer waits for that lock."
+              }
+            ]
+          }
+        ],
+        "coverage": {
+          "reasons": {
+            "V2": "direct query result",
+            "V0": "direct query result",
+            "V1": "query relevance (round robin)"
+          },
+          "omitted": 0,
+          "safety_omitted": []
+        },
+        "tool_calls": [
+          {
+            "name": "search_evidence",
+            "args": {
+              "query": "the lock holder a priority readers writer dispatcher assigns its lower scheduling than continuously runnable trace shows preempt while urgent waits for that with identical work and hardware enabling inheritance alone releases disabling it reproduces stall"
+            },
+            "origin": "local"
+          },
+          {
+            "name": "analyze_hypotheses",
+            "args": {
+              "query": "the lock holder a priority readers writer dispatcher assigns its lower scheduling than continuously runnable trace shows preempt while urgent waits for that with identical work and hardware enabling inheritance alone releases disabling it reproduces stall"
+            },
+            "origin": "local"
+          }
+        ],
+        "trace": [
+          {
+            "tool": "reconstruct_timeline",
+            "detail": "3 records reconstructed; event times are source assertions",
+            "elapsed_ms": 25
+          },
+          {
+            "tool": "retrieve_evidence",
+            "detail": "3/3 records; relevance, diversity, chronology and counterevidence reservations",
+            "elapsed_ms": 58,
+            "searches": [
+              {
+                "hypothesis": "search_evidence",
+                "query": "the lock holder a priority readers writer dispatcher assigns its lower scheduling than continuously runnable trace shows preempt while urgent waits for that with identical work and hardware enabling inheritance alone releases disabling it reproduces stall",
+                "results": [
+                  {
+                    "event_id": "V2",
+                    "score": 0.63363,
+                    "text": "With identical work and hardware, enabling priority inheritance alone releases the writer; disabling it reproduces the stall."
+                  },
+                  {
+                    "event_id": "V0",
+                    "score": 0.553003,
+                    "text": "The dispatcher assigns its lock holder a lower scheduling priority than continuously runnable readers."
+                  },
+                  {
+                    "event_id": "V1",
+                    "score": 0.548153,
+                    "text": "A trace shows readers preempt the lock holder while the urgent writer waits for that lock."
+                  }
+                ]
+              },
+              {
+                "hypothesis": "analyze_hypotheses",
+                "query": "the lock holder a priority readers writer dispatcher assigns its lower scheduling than continuously runnable trace shows preempt while urgent waits for that with identical work and hardware enabling inheritance alone releases disabling it reproduces stall",
+                "results": [
+                  {
+                    "event_id": "V2",
+                    "score": 0.63363,
+                    "text": "With identical work and hardware, enabling priority inheritance alone releases the writer; disabling it reproduces the stall."
+                  },
+                  {
+                    "event_id": "V0",
+                    "score": 0.553003,
+                    "text": "The dispatcher assigns its lock holder a lower scheduling priority than continuously runnable readers."
+                  },
+                  {
+                    "event_id": "V1",
+                    "score": 0.548153,
+                    "text": "A trace shows readers preempt the lock holder while the urgent writer waits for that lock."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tool": "investigator",
+            "detail": "3 tentative local explanations; live reasoning has no candidate restriction",
+            "elapsed_ms": 58,
+            "source": "offline"
+          },
+          {
+            "tool": "skeptic",
+            "detail": "2 rejected; 1 unresolved",
+            "elapsed_ms": 58,
+            "source": "offline"
+          },
+          {
+            "tool": "verify_citations",
+            "detail": "5/5 complete source assertions verified; inferred relationships are not observations",
+            "elapsed_ms": 59
+          },
+          {
+            "tool": "finalize",
+            "detail": "Abstained: no adequately supported, unambiguous inference",
+            "elapsed_ms": 59
+          }
+        ],
+        "baseline": null,
+        "warnings": [],
+        "duration_ms": 59
+      },
+      "contradiction_detected": null
+    },
+    {
+      "name": "non-monotonic-clock",
+      "expected": "V1",
+      "predicted": null,
+      "result": {
+        "scenario_id": "custom",
+        "mode": "offline",
+        "requested_mode": "offline",
+        "llm_calls": 0,
+        "hypotheses": [
+          {
+            "id": "V0",
+            "root_event": "V0",
+            "title": "Observation 0",
+            "mechanism": "Tentative initiating observation: The control scheduler measures lease durations with a monotonic counter.",
+            "score": 1,
+            "verdict": "contested",
+            "claims": [
+              {
+                "text": "The control scheduler measures lease durations with a monotonic counter.",
+                "citations": [
+                  "V0"
+                ],
+                "valid_citations": true,
+                "supported": true,
+                "semantic_coverage": 1.0,
+                "category": "verified_source_observation",
+                "reason": "Complete source assertion preserved (not independent truth verification)"
+              },
+              {
+                "text": "The candidate scheduler subtracts wall-clock timestamps to measure lease durations.",
+                "citations": [
+                  "V1"
+                ],
+                "valid_citations": true,
+                "supported": true,
+                "semantic_coverage": 1.0,
+                "category": "verified_source_observation",
+                "reason": "Complete source assertion preserved (not independent truth verification)"
+              }
+            ],
+            "contradictions": [],
+            "challenge": "Insufficient independently corroborated reversal evidence. General semantics unavailable offline.",
+            "skeptic_source": "Limited offline operational checks",
+            "checks": {
+              "downstream": [
+                "V1"
+              ],
+              "recovery": [],
+              "temporal_consistent": true
+            },
+            "assumptions": [
+              "Recurring entities refer to the same component; recorded reversal isolates the initiating operation."
+            ],
+            "category": "unverified_lead"
+          },
+          {
+            "id": "V2",
+            "root_event": "V2",
+            "title": "Observation 2",
+            "mechanism": "Tentative initiating observation: During a backward clock adjustment the candidate retains expired leases, while the control expires them.",
+            "score": 1,
+            "verdict": "contested",
+            "claims": [
+              {
+                "text": "During a backward clock adjustment the candidate retains expired leases, while the control expires them.",
+                "citations": [
+                  "V2"
+                ],
+                "valid_citations": true,
+                "supported": true,
+                "semantic_coverage": 1.0,
+                "category": "verified_source_observation",
+                "reason": "Complete source assertion preserved (not independent truth verification)"
+              },
+              {
+                "text": "Changing only the clock source repairs identical replayed adjustments",
+                "citations": [
+                  "V3"
+                ],
+                "valid_citations": true,
+                "supported": true,
+                "semantic_coverage": 1.0,
+                "category": "verified_source_observation",
+                "reason": "Complete source assertion preserved (not independent truth verification)"
+              },
+              {
+                "text": "restoring wall-clock subtraction reproduces the retained leases.",
+                "citations": [
+                  "V3"
+                ],
+                "valid_citations": true,
+                "supported": true,
+                "semantic_coverage": 1.0,
+                "category": "verified_source_observation",
+                "reason": "Complete source assertion preserved (not independent truth verification)"
+              }
+            ],
+            "contradictions": [],
+            "challenge": "Insufficient independently corroborated reversal evidence. General semantics unavailable offline.",
+            "skeptic_source": "Limited offline operational checks",
+            "checks": {
+              "downstream": [
+                "V3"
+              ],
+              "recovery": [],
+              "temporal_consistent": true
+            },
+            "assumptions": [
+              "Recurring entities refer to the same component; recorded reversal isolates the initiating operation."
+            ],
+            "category": "unverified_lead"
+          },
+          {
+            "id": "V1",
+            "root_event": "V1",
+            "title": "Observation 1",
+            "mechanism": "Tentative initiating observation: The candidate scheduler subtracts wall-clock timestamps to measure lease durations.",
+            "score": 0,
+            "verdict": "rejected",
+            "claims": [
+              {
+                "text": "The candidate scheduler subtracts wall-clock timestamps to measure lease durations.",
+                "citations": [
+                  "V1"
+                ],
+                "valid_citations": true,
+                "supported": true,
+                "semantic_coverage": 1.0,
+                "category": "verified_source_observation",
+                "reason": "Complete source assertion preserved (not independent truth verification)"
+              }
+            ],
+            "contradictions": [],
+            "challenge": "Insufficient independently corroborated reversal evidence. General semantics unavailable offline.",
+            "skeptic_source": "Limited offline operational checks",
+            "checks": {
+              "downstream": [],
+              "recovery": [],
+              "temporal_consistent": true
+            },
+            "assumptions": [
+              "Recurring entities refer to the same component; recorded reversal isolates the initiating operation."
+            ],
+            "category": "unverified_lead"
+          },
+          {
+            "id": "V3",
+            "root_event": "V3",
+            "title": "Observation 3",
+            "mechanism": "Tentative initiating observation: Changing only the clock source repairs identical replayed adjustments; restoring wall-clock subtraction reproduces the retained leases.",
+            "score": 0,
+            "verdict": "rejected",
+            "claims": [
+              {
+                "text": "Changing only the clock source repairs identical replayed adjustments",
+                "citations": [
+                  "V3"
+                ],
+                "valid_citations": true,
+                "supported": true,
+                "semantic_coverage": 1.0,
+                "category": "verified_source_observation",
+                "reason": "Complete source assertion preserved (not independent truth verification)"
+              },
+              {
+                "text": "restoring wall-clock subtraction reproduces the retained leases.",
+                "citations": [
+                  "V3"
+                ],
+                "valid_citations": true,
+                "supported": true,
+                "semantic_coverage": 1.0,
+                "category": "verified_source_observation",
+                "reason": "Complete source assertion preserved (not independent truth verification)"
+              }
+            ],
+            "contradictions": [],
+            "challenge": "Insufficient independently corroborated reversal evidence. General semantics unavailable offline.",
+            "skeptic_source": "Limited offline operational checks",
+            "checks": {
+              "downstream": [],
+              "recovery": [],
+              "temporal_consistent": true
+            },
+            "assumptions": [
+              "Recurring entities refer to the same component; recorded reversal isolates the initiating operation."
+            ],
+            "category": "unverified_lead"
+          }
+        ],
+        "conclusion": null,
+        "tentative_lead": "V0",
+        "uncertainty": "Offline mode verifies source excerpts and orders records; operational associations are tentative leads only. Causal discrimination requires semantic review, so no causal conclusion is certified.",
+        "abstention_reason": "Insufficient, conflicting, unreliable or semantically unverified evidence.",
+        "integrity": {
+          "claims": [
+            {
+              "text": "The control scheduler measures lease durations with a monotonic counter.",
+              "citations": [
+                "V0"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_observation",
+              "reason": "Complete source assertion preserved (not independent truth verification)"
+            },
+            {
+              "text": "The candidate scheduler subtracts wall-clock timestamps to measure lease durations.",
+              "citations": [
+                "V1"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_observation",
+              "reason": "Complete source assertion preserved (not independent truth verification)"
+            },
+            {
+              "text": "During a backward clock adjustment the candidate retains expired leases, while the control expires them.",
+              "citations": [
+                "V2"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_observation",
+              "reason": "Complete source assertion preserved (not independent truth verification)"
+            },
+            {
+              "text": "Changing only the clock source repairs identical replayed adjustments",
+              "citations": [
+                "V3"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_observation",
+              "reason": "Complete source assertion preserved (not independent truth verification)"
+            },
+            {
+              "text": "restoring wall-clock subtraction reproduces the retained leases.",
+              "citations": [
+                "V3"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_observation",
+              "reason": "Complete source assertion preserved (not independent truth verification)"
+            },
+            {
+              "text": "The candidate scheduler subtracts wall-clock timestamps to measure lease durations.",
+              "citations": [
+                "V1"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_observation",
+              "reason": "Complete source assertion preserved (not independent truth verification)"
+            },
+            {
+              "text": "Changing only the clock source repairs identical replayed adjustments",
+              "citations": [
+                "V3"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_observation",
+              "reason": "Complete source assertion preserved (not independent truth verification)"
+            },
+            {
+              "text": "restoring wall-clock subtraction reproduces the retained leases.",
+              "citations": [
+                "V3"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_observation",
+              "reason": "Complete source assertion preserved (not independent truth verification)"
+            }
+          ],
+          "total": 8,
+          "valid": 8,
+          "supported": 8,
+          "unsupported": 0
+        },
+        "timeline": [
+          {
+            "id": "V0",
+            "time": "12:00:00",
+            "title": "Observation 0",
+            "kind": "log",
+            "text": "The control scheduler measures lease durations with a monotonic counter.",
+            "context": "observed"
+          },
+          {
+            "id": "V1",
+            "time": "12:01:00",
+            "title": "Observation 1",
+            "kind": "log",
+            "text": "The candidate scheduler subtracts wall-clock timestamps to measure lease durations.",
+            "context": "observed"
+          },
+          {
+            "id": "V2",
+            "time": "12:02:00",
+            "title": "Observation 2",
+            "kind": "log",
+            "text": "During a backward clock adjustment the candidate retains expired leases, while the control expires them.",
+            "context": "observed"
+          },
+          {
+            "id": "V3",
+            "time": "12:03:00",
+            "title": "Observation 3",
+            "kind": "log",
+            "text": "Changing only the clock source repairs identical replayed adjustments; restoring wall-clock subtraction reproduces the retained leases.",
+            "context": "observed"
+          }
+        ],
+        "retrieved_ids": [
+          "V0",
+          "V1",
+          "V2",
+          "V3"
+        ],
+        "searches": [
+          {
+            "hypothesis": "search_evidence",
+            "query": "the control scheduler lease durations a candidate wall-clock clock leases measures with monotonic counter subtracts timestamps to measure during backward adjustment retains expired while expires them changing only source repairs identical replayed adjustments restoring subtraction reproduces retained",
+            "results": [
+              {
+                "event_id": "V3",
+                "score": 0.601818,
+                "text": "Changing only the clock source repairs identical replayed adjustments; restoring wall-clock subtraction reproduces the retained leases."
+              },
+              {
+                "event_id": "V2",
+                "score": 0.556258,
+                "text": "During a backward clock adjustment the candidate retains expired leases, while the control expires them."
+              },
+              {
+                "event_id": "V0",
+                "score": 0.437645,
+                "text": "The control scheduler measures lease durations with a monotonic counter."
+              },
+              {
+                "event_id": "V1",
+                "score": 0.437645,
+                "text": "The candidate scheduler subtracts wall-clock timestamps to measure lease durations."
+              }
+            ]
+          },
+          {
+            "hypothesis": "analyze_hypotheses",
+            "query": "the control scheduler lease durations a candidate wall-clock clock leases measures with monotonic counter subtracts timestamps to measure during backward adjustment retains expired while expires them changing only source repairs identical replayed adjustments restoring subtraction reproduces retained",
+            "results": [
+              {
+                "event_id": "V3",
+                "score": 0.601818,
+                "text": "Changing only the clock source repairs identical replayed adjustments; restoring wall-clock subtraction reproduces the retained leases."
+              },
+              {
+                "event_id": "V2",
+                "score": 0.556258,
+                "text": "During a backward clock adjustment the candidate retains expired leases, while the control expires them."
+              },
+              {
+                "event_id": "V0",
+                "score": 0.437645,
+                "text": "The control scheduler measures lease durations with a monotonic counter."
+              },
+              {
+                "event_id": "V1",
+                "score": 0.437645,
+                "text": "The candidate scheduler subtracts wall-clock timestamps to measure lease durations."
+              }
+            ]
+          }
+        ],
+        "coverage": {
+          "reasons": {
+            "V3": "direct query result",
+            "V2": "direct query result",
+            "V0": "temporal endpoint",
+            "V1": "relevance/diversity tradeoff"
+          },
+          "omitted": 0,
+          "safety_omitted": []
+        },
+        "tool_calls": [
+          {
+            "name": "search_evidence",
+            "args": {
+              "query": "the control scheduler lease durations a candidate wall-clock clock leases measures with monotonic counter subtracts timestamps to measure during backward adjustment retains expired while expires them changing only source repairs identical replayed adjustments restoring subtraction reproduces retained"
+            },
+            "origin": "local"
+          },
+          {
+            "name": "analyze_hypotheses",
+            "args": {
+              "query": "the control scheduler lease durations a candidate wall-clock clock leases measures with monotonic counter subtracts timestamps to measure during backward adjustment retains expired while expires them changing only source repairs identical replayed adjustments restoring subtraction reproduces retained"
+            },
+            "origin": "local"
+          }
+        ],
+        "trace": [
+          {
+            "tool": "reconstruct_timeline",
+            "detail": "4 records reconstructed; event times are source assertions",
+            "elapsed_ms": 0
+          },
+          {
+            "tool": "retrieve_evidence",
+            "detail": "4/4 records; relevance, diversity, chronology and counterevidence reservations",
+            "elapsed_ms": 20,
+            "searches": [
+              {
+                "hypothesis": "search_evidence",
+                "query": "the control scheduler lease durations a candidate wall-clock clock leases measures with monotonic counter subtracts timestamps to measure during backward adjustment retains expired while expires them changing only source repairs identical replayed adjustments restoring subtraction reproduces retained",
+                "results": [
+                  {
+                    "event_id": "V3",
+                    "score": 0.601818,
+                    "text": "Changing only the clock source repairs identical replayed adjustments; restoring wall-clock subtraction reproduces the retained leases."
+                  },
+                  {
+                    "event_id": "V2",
+                    "score": 0.556258,
+                    "text": "During a backward clock adjustment the candidate retains expired leases, while the control expires them."
+                  },
+                  {
+                    "event_id": "V0",
+                    "score": 0.437645,
+                    "text": "The control scheduler measures lease durations with a monotonic counter."
+                  },
+                  {
+                    "event_id": "V1",
+                    "score": 0.437645,
+                    "text": "The candidate scheduler subtracts wall-clock timestamps to measure lease durations."
+                  }
+                ]
+              },
+              {
+                "hypothesis": "analyze_hypotheses",
+                "query": "the control scheduler lease durations a candidate wall-clock clock leases measures with monotonic counter subtracts timestamps to measure during backward adjustment retains expired while expires them changing only source repairs identical replayed adjustments restoring subtraction reproduces retained",
+                "results": [
+                  {
+                    "event_id": "V3",
+                    "score": 0.601818,
+                    "text": "Changing only the clock source repairs identical replayed adjustments; restoring wall-clock subtraction reproduces the retained leases."
+                  },
+                  {
+                    "event_id": "V2",
+                    "score": 0.556258,
+                    "text": "During a backward clock adjustment the candidate retains expired leases, while the control expires them."
+                  },
+                  {
+                    "event_id": "V0",
+                    "score": 0.437645,
+                    "text": "The control scheduler measures lease durations with a monotonic counter."
+                  },
+                  {
+                    "event_id": "V1",
+                    "score": 0.437645,
+                    "text": "The candidate scheduler subtracts wall-clock timestamps to measure lease durations."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tool": "investigator",
+            "detail": "4 tentative local explanations; live reasoning has no candidate restriction",
+            "elapsed_ms": 20,
+            "source": "offline"
+          },
+          {
+            "tool": "skeptic",
+            "detail": "2 rejected; 2 unresolved",
+            "elapsed_ms": 20,
+            "source": "offline"
+          },
+          {
+            "tool": "verify_citations",
+            "detail": "8/8 complete source assertions verified; inferred relationships are not observations",
+            "elapsed_ms": 21
+          },
+          {
+            "tool": "finalize",
+            "detail": "Abstained: no adequately supported, unambiguous inference",
+            "elapsed_ms": 21
+          }
+        ],
+        "baseline": null,
+        "warnings": [],
+        "duration_ms": 21
+      },
+      "contradiction_detected": null
+    },
+    {
+      "name": "hash-seed-mismatch",
+      "expected": "V0",
+      "predicted": null,
+      "result": {
+        "scenario_id": "custom",
+        "mode": "offline",
+        "requested_mode": "offline",
+        "llm_calls": 0,
+        "hypotheses": [
+          {
+            "id": "V0",
+            "root_event": "V0",
+            "title": "Observation 0",
+            "mechanism": "Tentative initiating observation: Writer and reader use different hash seeds to map object keys into buckets.",
+            "score": 1,
+            "verdict": "contested",
+            "claims": [
+              {
+                "text": "Writer and reader use different hash seeds to map object keys into buckets.",
+                "citations": [
+                  "V0"
+                ],
+                "valid_citations": true,
+                "supported": true,
+                "semantic_coverage": 1.0,
+                "category": "verified_source_observation",
+                "reason": "Complete source assertion preserved (not independent truth verification)"
+              },
+              {
+                "text": "The same object key maps to bucket 5 on the writer and bucket 9 on the reader",
+                "citations": [
+                  "V1"
+                ],
+                "valid_citations": true,
+                "supported": true,
+                "semantic_coverage": 1.0,
+                "category": "verified_source_observation",
+                "reason": "Complete source assertion preserved (not independent truth verification)"
+              },
+              {
+                "text": "reads miss an object present in bucket 5.",
+                "citations": [
+                  "V1"
+                ],
+                "valid_citations": true,
+                "supported": true,
+                "semantic_coverage": 1.0,
+                "category": "verified_source_observation",
+                "reason": "Complete source assertion preserved (not independent truth verification)"
+              }
+            ],
+            "contradictions": [],
+            "challenge": "Insufficient independently corroborated reversal evidence. General semantics unavailable offline.",
+            "skeptic_source": "Limited offline operational checks",
+            "checks": {
+              "downstream": [
+                "V1"
+              ],
+              "recovery": [],
+              "temporal_consistent": true
+            },
+            "assumptions": [
+              "Recurring entities refer to the same component; recorded reversal isolates the initiating operation."
+            ],
+            "category": "unverified_lead"
+          },
+          {
+            "id": "V1",
+            "root_event": "V1",
+            "title": "Observation 1",
+            "mechanism": "Tentative initiating observation: The same object key maps to bucket 5 on the writer and bucket 9 on the reader; reads miss an object present in bucket 5.",
+            "score": 1,
+            "verdict": "contested",
+            "claims": [
+              {
+                "text": "The same object key maps to bucket 5 on the writer and bucket 9 on the reader",
+                "citations": [
+                  "V1"
+                ],
+                "valid_citations": true,
+                "supported": true,
+                "semantic_coverage": 1.0,
+                "category": "verified_source_observation",
+                "reason": "Complete source assertion preserved (not independent truth verification)"
+              },
+              {
+                "text": "reads miss an object present in bucket 5.",
+                "citations": [
+                  "V1"
+                ],
+                "valid_citations": true,
+                "supported": true,
+                "semantic_coverage": 1.0,
+                "category": "verified_source_observation",
+                "reason": "Complete source assertion preserved (not independent truth verification)"
+              },
+              {
+                "text": "Holding bucket contents fixed, matching only the seeds makes all replayed reads succeed",
+                "citations": [
+                  "V2"
+                ],
+                "valid_citations": true,
+                "supported": true,
+                "semantic_coverage": 1.0,
+                "category": "verified_source_observation",
+                "reason": "Complete source assertion preserved (not independent truth verification)"
+              },
+              {
+                "text": "restoring the mismatch reproduces all misses.",
+                "citations": [
+                  "V2"
+                ],
+                "valid_citations": true,
+                "supported": true,
+                "semantic_coverage": 1.0,
+                "category": "verified_source_observation",
+                "reason": "Complete source assertion preserved (not independent truth verification)"
+              }
+            ],
+            "contradictions": [],
+            "challenge": "Insufficient independently corroborated reversal evidence. General semantics unavailable offline.",
+            "skeptic_source": "Limited offline operational checks",
+            "checks": {
+              "downstream": [
+                "V2"
+              ],
+              "recovery": [],
+              "temporal_consistent": true
+            },
+            "assumptions": [
+              "Recurring entities refer to the same component; recorded reversal isolates the initiating operation."
+            ],
+            "category": "unverified_lead"
+          },
+          {
+            "id": "V2",
+            "root_event": "V2",
+            "title": "Observation 2",
+            "mechanism": "Tentative initiating observation: Holding bucket contents fixed, matching only the seeds makes all replayed reads succeed; restoring the mismatch reproduces all misses.",
+            "score": 0,
+            "verdict": "rejected",
+            "claims": [
+              {
+                "text": "Holding bucket contents fixed, matching only the seeds makes all replayed reads succeed",
+                "citations": [
+                  "V2"
+                ],
+                "valid_citations": true,
+                "supported": true,
+                "semantic_coverage": 1.0,
+                "category": "verified_source_observation",
+                "reason": "Complete source assertion preserved (not independent truth verification)"
+              },
+              {
+                "text": "restoring the mismatch reproduces all misses.",
+                "citations": [
+                  "V2"
+                ],
+                "valid_citations": true,
+                "supported": true,
+                "semantic_coverage": 1.0,
+                "category": "verified_source_observation",
+                "reason": "Complete source assertion preserved (not independent truth verification)"
+              }
+            ],
+            "contradictions": [],
+            "challenge": "Insufficient independently corroborated reversal evidence. General semantics unavailable offline.",
+            "skeptic_source": "Limited offline operational checks",
+            "checks": {
+              "downstream": [],
+              "recovery": [],
+              "temporal_consistent": true
+            },
+            "assumptions": [
+              "Recurring entities refer to the same component; recorded reversal isolates the initiating operation."
+            ],
+            "category": "unverified_lead"
+          }
+        ],
+        "conclusion": null,
+        "tentative_lead": "V0",
+        "uncertainty": "Offline mode verifies source excerpts and orders records; operational associations are tentative leads only. Causal discrimination requires semantic review, so no causal conclusion is certified.",
+        "abstention_reason": "Insufficient, conflicting, unreliable or semantically unverified evidence.",
+        "integrity": {
+          "claims": [
+            {
+              "text": "Writer and reader use different hash seeds to map object keys into buckets.",
+              "citations": [
+                "V0"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_observation",
+              "reason": "Complete source assertion preserved (not independent truth verification)"
+            },
+            {
+              "text": "The same object key maps to bucket 5 on the writer and bucket 9 on the reader",
+              "citations": [
+                "V1"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_observation",
+              "reason": "Complete source assertion preserved (not independent truth verification)"
+            },
+            {
+              "text": "reads miss an object present in bucket 5.",
+              "citations": [
+                "V1"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_observation",
+              "reason": "Complete source assertion preserved (not independent truth verification)"
+            },
+            {
+              "text": "The same object key maps to bucket 5 on the writer and bucket 9 on the reader",
+              "citations": [
+                "V1"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_observation",
+              "reason": "Complete source assertion preserved (not independent truth verification)"
+            },
+            {
+              "text": "reads miss an object present in bucket 5.",
+              "citations": [
+                "V1"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_observation",
+              "reason": "Complete source assertion preserved (not independent truth verification)"
+            },
+            {
+              "text": "Holding bucket contents fixed, matching only the seeds makes all replayed reads succeed",
+              "citations": [
+                "V2"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_observation",
+              "reason": "Complete source assertion preserved (not independent truth verification)"
+            },
+            {
+              "text": "restoring the mismatch reproduces all misses.",
+              "citations": [
+                "V2"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_observation",
+              "reason": "Complete source assertion preserved (not independent truth verification)"
+            },
+            {
+              "text": "Holding bucket contents fixed, matching only the seeds makes all replayed reads succeed",
+              "citations": [
+                "V2"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_observation",
+              "reason": "Complete source assertion preserved (not independent truth verification)"
+            },
+            {
+              "text": "restoring the mismatch reproduces all misses.",
+              "citations": [
+                "V2"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_observation",
+              "reason": "Complete source assertion preserved (not independent truth verification)"
+            }
+          ],
+          "total": 9,
+          "valid": 9,
+          "supported": 9,
+          "unsupported": 0
+        },
+        "timeline": [
+          {
+            "id": "V0",
+            "time": "12:00:00",
+            "title": "Observation 0",
+            "kind": "log",
+            "text": "Writer and reader use different hash seeds to map object keys into buckets.",
+            "context": "observed"
+          },
+          {
+            "id": "V1",
+            "time": "12:01:00",
+            "title": "Observation 1",
+            "kind": "log",
+            "text": "The same object key maps to bucket 5 on the writer and bucket 9 on the reader; reads miss an object present in bucket 5.",
+            "context": "observed"
+          },
+          {
+            "id": "V2",
+            "time": "12:02:00",
+            "title": "Observation 2",
+            "kind": "log",
+            "text": "Holding bucket contents fixed, matching only the seeds makes all replayed reads succeed; restoring the mismatch reproduces all misses.",
+            "context": "observed"
+          }
+        ],
+        "retrieved_ids": [
+          "V0",
+          "V1",
+          "V2"
+        ],
+        "searches": [
+          {
+            "hypothesis": "search_evidence",
+            "query": "the bucket object writer and reader seeds to 5 on reads all use different hash map keys into buckets same key maps 9 miss an present in holding contents fixed matching only makes replayed succeed restoring mismatch reproduces misses",
+            "results": [
+              {
+                "event_id": "V2",
+                "score": 0.624474,
+                "text": "Holding bucket contents fixed, matching only the seeds makes all replayed reads succeed; restoring the mismatch reproduces all misses."
+              },
+              {
+                "event_id": "V1",
+                "score": 0.599403,
+                "text": "The same object key maps to bucket 5 on the writer and bucket 9 on the reader; reads miss an object present in bucket 5."
+              },
+              {
+                "event_id": "V0",
+                "score": 0.51329,
+                "text": "Writer and reader use different hash seeds to map object keys into buckets."
+              }
+            ]
+          },
+          {
+            "hypothesis": "analyze_hypotheses",
+            "query": "the bucket object writer and reader seeds to 5 on reads all use different hash map keys into buckets same key maps 9 miss an present in holding contents fixed matching only makes replayed succeed restoring mismatch reproduces misses",
+            "results": [
+              {
+                "event_id": "V2",
+                "score": 0.624474,
+                "text": "Holding bucket contents fixed, matching only the seeds makes all replayed reads succeed; restoring the mismatch reproduces all misses."
+              },
+              {
+                "event_id": "V1",
+                "score": 0.599403,
+                "text": "The same object key maps to bucket 5 on the writer and bucket 9 on the reader; reads miss an object present in bucket 5."
+              },
+              {
+                "event_id": "V0",
+                "score": 0.51329,
+                "text": "Writer and reader use different hash seeds to map object keys into buckets."
+              }
+            ]
+          }
+        ],
+        "coverage": {
+          "reasons": {
+            "V2": "direct query result",
+            "V1": "direct query result",
+            "V0": "temporal endpoint"
+          },
+          "omitted": 0,
+          "safety_omitted": []
+        },
+        "tool_calls": [
+          {
+            "name": "search_evidence",
+            "args": {
+              "query": "the bucket object writer and reader seeds to 5 on reads all use different hash map keys into buckets same key maps 9 miss an present in holding contents fixed matching only makes replayed succeed restoring mismatch reproduces misses"
+            },
+            "origin": "local"
+          },
+          {
+            "name": "analyze_hypotheses",
+            "args": {
+              "query": "the bucket object writer and reader seeds to 5 on reads all use different hash map keys into buckets same key maps 9 miss an present in holding contents fixed matching only makes replayed succeed restoring mismatch reproduces misses"
+            },
+            "origin": "local"
+          }
+        ],
+        "trace": [
+          {
+            "tool": "reconstruct_timeline",
+            "detail": "3 records reconstructed; event times are source assertions",
+            "elapsed_ms": 0
+          },
+          {
+            "tool": "retrieve_evidence",
+            "detail": "3/3 records; relevance, diversity, chronology and counterevidence reservations",
+            "elapsed_ms": 13,
+            "searches": [
+              {
+                "hypothesis": "search_evidence",
+                "query": "the bucket object writer and reader seeds to 5 on reads all use different hash map keys into buckets same key maps 9 miss an present in holding contents fixed matching only makes replayed succeed restoring mismatch reproduces misses",
+                "results": [
+                  {
+                    "event_id": "V2",
+                    "score": 0.624474,
+                    "text": "Holding bucket contents fixed, matching only the seeds makes all replayed reads succeed; restoring the mismatch reproduces all misses."
+                  },
+                  {
+                    "event_id": "V1",
+                    "score": 0.599403,
+                    "text": "The same object key maps to bucket 5 on the writer and bucket 9 on the reader; reads miss an object present in bucket 5."
+                  },
+                  {
+                    "event_id": "V0",
+                    "score": 0.51329,
+                    "text": "Writer and reader use different hash seeds to map object keys into buckets."
+                  }
+                ]
+              },
+              {
+                "hypothesis": "analyze_hypotheses",
+                "query": "the bucket object writer and reader seeds to 5 on reads all use different hash map keys into buckets same key maps 9 miss an present in holding contents fixed matching only makes replayed succeed restoring mismatch reproduces misses",
+                "results": [
+                  {
+                    "event_id": "V2",
+                    "score": 0.624474,
+                    "text": "Holding bucket contents fixed, matching only the seeds makes all replayed reads succeed; restoring the mismatch reproduces all misses."
+                  },
+                  {
+                    "event_id": "V1",
+                    "score": 0.599403,
+                    "text": "The same object key maps to bucket 5 on the writer and bucket 9 on the reader; reads miss an object present in bucket 5."
+                  },
+                  {
+                    "event_id": "V0",
+                    "score": 0.51329,
+                    "text": "Writer and reader use different hash seeds to map object keys into buckets."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tool": "investigator",
+            "detail": "3 tentative local explanations; live reasoning has no candidate restriction",
+            "elapsed_ms": 13,
+            "source": "offline"
+          },
+          {
+            "tool": "skeptic",
+            "detail": "1 rejected; 2 unresolved",
+            "elapsed_ms": 13,
+            "source": "offline"
+          },
+          {
+            "tool": "verify_citations",
+            "detail": "9/9 complete source assertions verified; inferred relationships are not observations",
+            "elapsed_ms": 15
+          },
+          {
+            "tool": "finalize",
+            "detail": "Abstained: no adequately supported, unambiguous inference",
+            "elapsed_ms": 15
+          }
+        ],
+        "baseline": null,
+        "warnings": [],
+        "duration_ms": 15
+      },
+      "contradiction_detected": null
+    },
+    {
+      "name": "bundled",
+      "expected": null,
+      "predicted": null,
+      "result": {
+        "scenario_id": "custom",
+        "mode": "offline",
+        "requested_mode": "offline",
+        "llm_calls": 0,
+        "hypotheses": [
+          {
+            "id": "V0",
+            "root_event": "V0",
+            "title": "Observation 0",
+            "mechanism": "Tentative initiating observation: The scheduler rollout changes both lock policy and heap size.",
+            "score": 3,
+            "verdict": "contested",
+            "claims": [
+              {
+                "text": "The scheduler rollout changes both lock policy and heap size.",
+                "citations": [
+                  "V0"
+                ],
+                "valid_citations": true,
+                "supported": true,
+                "semantic_coverage": 1.0,
+                "category": "verified_source_observation",
+                "reason": "Complete source assertion preserved (not independent truth verification)"
+              },
+              {
+                "text": "Reverting both changes restores completion time",
+                "citations": [
+                  "V2"
+                ],
+                "valid_citations": true,
+                "supported": true,
+                "semantic_coverage": 1.0,
+                "category": "verified_source_observation",
+                "reason": "Complete source assertion preserved (not independent truth verification)"
+              },
+              {
+                "text": "there are no isolated runs for either factor.",
+                "citations": [
+                  "V2"
+                ],
+                "valid_citations": true,
+                "supported": true,
+                "semantic_coverage": 1.0,
+                "category": "verified_source_observation",
+                "reason": "Complete source assertion preserved (not independent truth verification)"
+              }
+            ],
+            "contradictions": [],
+            "challenge": "Insufficient independently corroborated reversal evidence. General semantics unavailable offline.",
+            "skeptic_source": "Limited offline operational checks",
+            "checks": {
+              "downstream": [],
+              "recovery": [
+                "V2"
+              ],
+              "temporal_consistent": true
+            },
+            "assumptions": [
+              "Recurring entities refer to the same component; recorded reversal isolates the initiating operation."
+            ],
+            "category": "unverified_lead"
+          },
+          {
+            "id": "V1",
+            "root_event": "V1",
+            "title": "Observation 1",
+            "mechanism": "Tentative initiating observation: Request completion time doubles after the rollout.",
+            "score": 1,
+            "verdict": "contested",
+            "claims": [
+              {
+                "text": "Request completion time doubles after the rollout.",
+                "citations": [
+                  "V1"
+                ],
+                "valid_citations": true,
+                "supported": true,
+                "semantic_coverage": 1.0,
+                "category": "verified_source_observation",
+                "reason": "Complete source assertion preserved (not independent truth verification)"
+              },
+              {
+                "text": "Reverting both changes restores completion time",
+                "citations": [
+                  "V2"
+                ],
+                "valid_citations": true,
+                "supported": true,
+                "semantic_coverage": 1.0,
+                "category": "verified_source_observation",
+                "reason": "Complete source assertion preserved (not independent truth verification)"
+              },
+              {
+                "text": "there are no isolated runs for either factor.",
+                "citations": [
+                  "V2"
+                ],
+                "valid_citations": true,
+                "supported": true,
+                "semantic_coverage": 1.0,
+                "category": "verified_source_observation",
+                "reason": "Complete source assertion preserved (not independent truth verification)"
+              }
+            ],
+            "contradictions": [],
+            "challenge": "Insufficient independently corroborated reversal evidence. General semantics unavailable offline.",
+            "skeptic_source": "Limited offline operational checks",
+            "checks": {
+              "downstream": [
+                "V2"
+              ],
+              "recovery": [],
+              "temporal_consistent": true
+            },
+            "assumptions": [
+              "Recurring entities refer to the same component; recorded reversal isolates the initiating operation."
+            ],
+            "category": "unverified_lead"
+          },
+          {
+            "id": "V2",
+            "root_event": "V2",
+            "title": "Observation 2",
+            "mechanism": "Tentative initiating observation: Reverting both changes restores completion time; there are no isolated runs for either factor.",
+            "score": 0,
+            "verdict": "rejected",
+            "claims": [
+              {
+                "text": "Reverting both changes restores completion time",
+                "citations": [
+                  "V2"
+                ],
+                "valid_citations": true,
+                "supported": true,
+                "semantic_coverage": 1.0,
+                "category": "verified_source_observation",
+                "reason": "Complete source assertion preserved (not independent truth verification)"
+              },
+              {
+                "text": "there are no isolated runs for either factor.",
+                "citations": [
+                  "V2"
+                ],
+                "valid_citations": true,
+                "supported": true,
+                "semantic_coverage": 1.0,
+                "category": "verified_source_observation",
+                "reason": "Complete source assertion preserved (not independent truth verification)"
+              }
+            ],
+            "contradictions": [],
+            "challenge": "Insufficient independently corroborated reversal evidence. General semantics unavailable offline.",
+            "skeptic_source": "Limited offline operational checks",
+            "checks": {
+              "downstream": [],
+              "recovery": [],
+              "temporal_consistent": true
+            },
+            "assumptions": [
+              "Recurring entities refer to the same component; recorded reversal isolates the initiating operation."
+            ],
+            "category": "unverified_lead"
+          }
+        ],
+        "conclusion": null,
+        "tentative_lead": "V0",
+        "uncertainty": "Offline mode verifies source excerpts and orders records; operational associations are tentative leads only. Causal discrimination requires semantic review, so no causal conclusion is certified.",
+        "abstention_reason": "Insufficient, conflicting, unreliable or semantically unverified evidence.",
+        "integrity": {
+          "claims": [
+            {
+              "text": "The scheduler rollout changes both lock policy and heap size.",
+              "citations": [
+                "V0"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_observation",
+              "reason": "Complete source assertion preserved (not independent truth verification)"
+            },
+            {
+              "text": "Reverting both changes restores completion time",
+              "citations": [
+                "V2"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_observation",
+              "reason": "Complete source assertion preserved (not independent truth verification)"
+            },
+            {
+              "text": "there are no isolated runs for either factor.",
+              "citations": [
+                "V2"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_observation",
+              "reason": "Complete source assertion preserved (not independent truth verification)"
+            },
+            {
+              "text": "Request completion time doubles after the rollout.",
+              "citations": [
+                "V1"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_observation",
+              "reason": "Complete source assertion preserved (not independent truth verification)"
+            },
+            {
+              "text": "Reverting both changes restores completion time",
+              "citations": [
+                "V2"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_observation",
+              "reason": "Complete source assertion preserved (not independent truth verification)"
+            },
+            {
+              "text": "there are no isolated runs for either factor.",
+              "citations": [
+                "V2"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_observation",
+              "reason": "Complete source assertion preserved (not independent truth verification)"
+            },
+            {
+              "text": "Reverting both changes restores completion time",
+              "citations": [
+                "V2"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_observation",
+              "reason": "Complete source assertion preserved (not independent truth verification)"
+            },
+            {
+              "text": "there are no isolated runs for either factor.",
+              "citations": [
+                "V2"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_observation",
+              "reason": "Complete source assertion preserved (not independent truth verification)"
+            }
+          ],
+          "total": 8,
+          "valid": 8,
+          "supported": 8,
+          "unsupported": 0
+        },
+        "timeline": [
+          {
+            "id": "V0",
+            "time": "12:00:00",
+            "title": "Observation 0",
+            "kind": "log",
+            "text": "The scheduler rollout changes both lock policy and heap size.",
+            "context": "observed"
+          },
+          {
+            "id": "V1",
+            "time": "12:01:00",
+            "title": "Observation 1",
+            "kind": "log",
+            "text": "Request completion time doubles after the rollout.",
+            "context": "observed"
+          },
+          {
+            "id": "V2",
+            "time": "12:02:00",
+            "title": "Observation 2",
+            "kind": "log",
+            "text": "Reverting both changes restores completion time; there are no isolated runs for either factor.",
+            "context": "observed"
+          }
+        ],
+        "retrieved_ids": [
+          "V0",
+          "V1",
+          "V2"
+        ],
+        "searches": [
+          {
+            "hypothesis": "search_evidence",
+            "query": "the rollout changes both completion time scheduler lock policy and heap size request doubles after reverting restores there are no isolated runs for either factor",
+            "results": [
+              {
+                "event_id": "V2",
+                "score": 0.702774,
+                "text": "Reverting both changes restores completion time; there are no isolated runs for either factor."
+              },
+              {
+                "event_id": "V0",
+                "score": 0.56421,
+                "text": "The scheduler rollout changes both lock policy and heap size."
+              },
+              {
+                "event_id": "V1",
+                "score": 0.434277,
+                "text": "Request completion time doubles after the rollout."
+              }
+            ]
+          },
+          {
+            "hypothesis": "analyze_hypotheses",
+            "query": "the rollout changes both completion time scheduler lock policy and heap size request doubles after reverting restores there are no isolated runs for either factor",
+            "results": [
+              {
+                "event_id": "V2",
+                "score": 0.702774,
+                "text": "Reverting both changes restores completion time; there are no isolated runs for either factor."
+              },
+              {
+                "event_id": "V0",
+                "score": 0.56421,
+                "text": "The scheduler rollout changes both lock policy and heap size."
+              },
+              {
+                "event_id": "V1",
+                "score": 0.434277,
+                "text": "Request completion time doubles after the rollout."
+              }
+            ]
+          }
+        ],
+        "coverage": {
+          "reasons": {
+            "V2": "direct query result",
+            "V0": "direct query result",
+            "V1": "query relevance (round robin)"
+          },
+          "omitted": 0,
+          "safety_omitted": []
+        },
+        "tool_calls": [
+          {
+            "name": "search_evidence",
+            "args": {
+              "query": "the rollout changes both completion time scheduler lock policy and heap size request doubles after reverting restores there are no isolated runs for either factor"
+            },
+            "origin": "local"
+          },
+          {
+            "name": "analyze_hypotheses",
+            "args": {
+              "query": "the rollout changes both completion time scheduler lock policy and heap size request doubles after reverting restores there are no isolated runs for either factor"
+            },
+            "origin": "local"
+          }
+        ],
+        "trace": [
+          {
+            "tool": "reconstruct_timeline",
+            "detail": "3 records reconstructed; event times are source assertions",
+            "elapsed_ms": 0
+          },
+          {
+            "tool": "retrieve_evidence",
+            "detail": "3/3 records; relevance, diversity, chronology and counterevidence reservations",
+            "elapsed_ms": 14,
+            "searches": [
+              {
+                "hypothesis": "search_evidence",
+                "query": "the rollout changes both completion time scheduler lock policy and heap size request doubles after reverting restores there are no isolated runs for either factor",
+                "results": [
+                  {
+                    "event_id": "V2",
+                    "score": 0.702774,
+                    "text": "Reverting both changes restores completion time; there are no isolated runs for either factor."
+                  },
+                  {
+                    "event_id": "V0",
+                    "score": 0.56421,
+                    "text": "The scheduler rollout changes both lock policy and heap size."
+                  },
+                  {
+                    "event_id": "V1",
+                    "score": 0.434277,
+                    "text": "Request completion time doubles after the rollout."
+                  }
+                ]
+              },
+              {
+                "hypothesis": "analyze_hypotheses",
+                "query": "the rollout changes both completion time scheduler lock policy and heap size request doubles after reverting restores there are no isolated runs for either factor",
+                "results": [
+                  {
+                    "event_id": "V2",
+                    "score": 0.702774,
+                    "text": "Reverting both changes restores completion time; there are no isolated runs for either factor."
+                  },
+                  {
+                    "event_id": "V0",
+                    "score": 0.56421,
+                    "text": "The scheduler rollout changes both lock policy and heap size."
+                  },
+                  {
+                    "event_id": "V1",
+                    "score": 0.434277,
+                    "text": "Request completion time doubles after the rollout."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tool": "investigator",
+            "detail": "3 tentative local explanations; live reasoning has no candidate restriction",
+            "elapsed_ms": 14,
+            "source": "offline"
+          },
+          {
+            "tool": "skeptic",
+            "detail": "1 rejected; 2 unresolved",
+            "elapsed_ms": 14,
+            "source": "offline"
+          },
+          {
+            "tool": "verify_citations",
+            "detail": "8/8 complete source assertions verified; inferred relationships are not observations",
+            "elapsed_ms": 15
+          },
+          {
+            "tool": "finalize",
+            "detail": "Abstained: no adequately supported, unambiguous inference",
+            "elapsed_ms": 15
+          }
+        ],
+        "baseline": null,
+        "warnings": [],
+        "duration_ms": 15
+      },
+      "contradiction_detected": null
+    },
+    {
+      "name": "contradiction",
+      "expected": null,
+      "predicted": null,
+      "result": {
+        "scenario_id": "custom",
+        "mode": "offline",
+        "requested_mode": "offline",
+        "llm_calls": 0,
+        "hypotheses": [
+          {
+            "id": "V0",
+            "root_event": "V0",
+            "title": "Observation 0",
+            "mechanism": "Tentative initiating observation: A status message reports the storage daemon terminated.",
+            "score": 1,
+            "verdict": "contested",
+            "claims": [
+              {
+                "text": "A status message reports the storage daemon terminated.",
+                "citations": [
+                  "V0"
+                ],
+                "valid_citations": true,
+                "supported": true,
+                "semantic_coverage": 1.0,
+                "category": "verified_source_observation",
+                "reason": "Complete source assertion preserved (not independent truth verification)"
+              },
+              {
+                "text": "Independent process tracing shows the same daemon PID running continuously and replying throughout the interval",
+                "citations": [
+                  "V2"
+                ],
+                "valid_citations": true,
+                "supported": true,
+                "semantic_coverage": 1.0,
+                "category": "verified_source_observation",
+                "reason": "Complete source assertion preserved (not independent truth verification)"
+              },
+              {
+                "text": "the status message came from a retired replica.",
+                "citations": [
+                  "V2"
+                ],
+                "valid_citations": true,
+                "supported": true,
+                "semantic_coverage": 1.0,
+                "category": "verified_source_observation",
+                "reason": "Complete source assertion preserved (not independent truth verification)"
+              }
+            ],
+            "contradictions": [],
+            "challenge": "Insufficient independently corroborated reversal evidence. General semantics unavailable offline.",
+            "skeptic_source": "Limited offline operational checks",
+            "checks": {
+              "downstream": [
+                "V2"
+              ],
+              "recovery": [],
+              "temporal_consistent": true
+            },
+            "assumptions": [
+              "Recurring entities refer to the same component; recorded reversal isolates the initiating operation."
+            ],
+            "category": "unverified_lead"
+          },
+          {
+            "id": "V1",
+            "root_event": "V1",
+            "title": "Observation 1",
+            "mechanism": "Tentative initiating observation: Clients report delayed storage replies.",
+            "score": 0,
+            "verdict": "rejected",
+            "claims": [
+              {
+                "text": "Clients report delayed storage replies.",
+                "citations": [
+                  "V1"
+                ],
+                "valid_citations": true,
+                "supported": true,
+                "semantic_coverage": 1.0,
+                "category": "verified_source_observation",
+                "reason": "Complete source assertion preserved (not independent truth verification)"
+              }
+            ],
+            "contradictions": [],
+            "challenge": "Insufficient independently corroborated reversal evidence. General semantics unavailable offline.",
+            "skeptic_source": "Limited offline operational checks",
+            "checks": {
+              "downstream": [],
+              "recovery": [],
+              "temporal_consistent": true
+            },
+            "assumptions": [
+              "Recurring entities refer to the same component; recorded reversal isolates the initiating operation."
+            ],
+            "category": "unverified_lead"
+          },
+          {
+            "id": "V2",
+            "root_event": "V2",
+            "title": "Observation 2",
+            "mechanism": "Tentative initiating observation: Independent process tracing shows the same daemon PID running continuously and replying throughout the interval; the status message came from a retired replica.",
+            "score": 0,
+            "verdict": "rejected",
+            "claims": [
+              {
+                "text": "Independent process tracing shows the same daemon PID running continuously and replying throughout the interval",
+                "citations": [
+                  "V2"
+                ],
+                "valid_citations": true,
+                "supported": true,
+                "semantic_coverage": 1.0,
+                "category": "verified_source_observation",
+                "reason": "Complete source assertion preserved (not independent truth verification)"
+              },
+              {
+                "text": "the status message came from a retired replica.",
+                "citations": [
+                  "V2"
+                ],
+                "valid_citations": true,
+                "supported": true,
+                "semantic_coverage": 1.0,
+                "category": "verified_source_observation",
+                "reason": "Complete source assertion preserved (not independent truth verification)"
+              }
+            ],
+            "contradictions": [],
+            "challenge": "Insufficient independently corroborated reversal evidence. General semantics unavailable offline.",
+            "skeptic_source": "Limited offline operational checks",
+            "checks": {
+              "downstream": [],
+              "recovery": [],
+              "temporal_consistent": true
+            },
+            "assumptions": [
+              "Recurring entities refer to the same component; recorded reversal isolates the initiating operation."
+            ],
+            "category": "unverified_lead"
+          }
+        ],
+        "conclusion": null,
+        "tentative_lead": "V0",
+        "uncertainty": "Offline mode verifies source excerpts and orders records; operational associations are tentative leads only. Causal discrimination requires semantic review, so no causal conclusion is certified.",
+        "abstention_reason": "Insufficient, conflicting, unreliable or semantically unverified evidence.",
+        "integrity": {
+          "claims": [
+            {
+              "text": "A status message reports the storage daemon terminated.",
+              "citations": [
+                "V0"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_observation",
+              "reason": "Complete source assertion preserved (not independent truth verification)"
+            },
+            {
+              "text": "Independent process tracing shows the same daemon PID running continuously and replying throughout the interval",
+              "citations": [
+                "V2"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_observation",
+              "reason": "Complete source assertion preserved (not independent truth verification)"
+            },
+            {
+              "text": "the status message came from a retired replica.",
+              "citations": [
+                "V2"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_observation",
+              "reason": "Complete source assertion preserved (not independent truth verification)"
+            },
+            {
+              "text": "Clients report delayed storage replies.",
+              "citations": [
+                "V1"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_observation",
+              "reason": "Complete source assertion preserved (not independent truth verification)"
+            },
+            {
+              "text": "Independent process tracing shows the same daemon PID running continuously and replying throughout the interval",
+              "citations": [
+                "V2"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_observation",
+              "reason": "Complete source assertion preserved (not independent truth verification)"
+            },
+            {
+              "text": "the status message came from a retired replica.",
+              "citations": [
+                "V2"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_observation",
+              "reason": "Complete source assertion preserved (not independent truth verification)"
+            }
+          ],
+          "total": 6,
+          "valid": 6,
+          "supported": 6,
+          "unsupported": 0
+        },
+        "timeline": [
+          {
+            "id": "V0",
+            "time": "12:00:00",
+            "title": "Observation 0",
+            "kind": "log",
+            "text": "A status message reports the storage daemon terminated.",
+            "context": "observed"
+          },
+          {
+            "id": "V1",
+            "time": "12:01:00",
+            "title": "Observation 1",
+            "kind": "log",
+            "text": "Clients report delayed storage replies.",
+            "context": "observed"
+          },
+          {
+            "id": "V2",
+            "time": "12:02:00",
+            "title": "Observation 2",
+            "kind": "log",
+            "text": "Independent process tracing shows the same daemon PID running continuously and replying throughout the interval; the status message came from a retired replica.",
+            "context": "observed"
+          }
+        ],
+        "retrieved_ids": [
+          "V0",
+          "V1",
+          "V2"
+        ],
+        "searches": [
+          {
+            "hypothesis": "search_evidence",
+            "query": "the a status message storage daemon reports terminated clients report delayed replies independent process tracing shows same pid running continuously and replying throughout interval came from retired replica",
+            "results": [
+              {
+                "event_id": "V2",
+                "score": 0.821022,
+                "text": "Independent process tracing shows the same daemon PID running continuously and replying throughout the interval; the status message came from a retired replica."
+              },
+              {
+                "event_id": "V0",
+                "score": 0.415082,
+                "text": "A status message reports the storage daemon terminated."
+              },
+              {
+                "event_id": "V1",
+                "score": 0.372623,
+                "text": "Clients report delayed storage replies."
+              }
+            ]
+          },
+          {
+            "hypothesis": "analyze_hypotheses",
+            "query": "the a status message storage daemon reports terminated clients report delayed replies independent process tracing shows same pid running continuously and replying throughout interval came from retired replica",
+            "results": [
+              {
+                "event_id": "V2",
+                "score": 0.821022,
+                "text": "Independent process tracing shows the same daemon PID running continuously and replying throughout the interval; the status message came from a retired replica."
+              },
+              {
+                "event_id": "V0",
+                "score": 0.415082,
+                "text": "A status message reports the storage daemon terminated."
+              },
+              {
+                "event_id": "V1",
+                "score": 0.372623,
+                "text": "Clients report delayed storage replies."
+              }
+            ]
+          }
+        ],
+        "coverage": {
+          "reasons": {
+            "V2": "direct query result",
+            "V0": "direct query result",
+            "V1": "query relevance (round robin)"
+          },
+          "omitted": 0,
+          "safety_omitted": []
+        },
+        "tool_calls": [
+          {
+            "name": "search_evidence",
+            "args": {
+              "query": "the a status message storage daemon reports terminated clients report delayed replies independent process tracing shows same pid running continuously and replying throughout interval came from retired replica"
+            },
+            "origin": "local"
+          },
+          {
+            "name": "analyze_hypotheses",
+            "args": {
+              "query": "the a status message storage daemon reports terminated clients report delayed replies independent process tracing shows same pid running continuously and replying throughout interval came from retired replica"
+            },
+            "origin": "local"
+          }
+        ],
+        "trace": [
+          {
+            "tool": "reconstruct_timeline",
+            "detail": "3 records reconstructed; event times are source assertions",
+            "elapsed_ms": 0
+          },
+          {
+            "tool": "retrieve_evidence",
+            "detail": "3/3 records; relevance, diversity, chronology and counterevidence reservations",
+            "elapsed_ms": 11,
+            "searches": [
+              {
+                "hypothesis": "search_evidence",
+                "query": "the a status message storage daemon reports terminated clients report delayed replies independent process tracing shows same pid running continuously and replying throughout interval came from retired replica",
+                "results": [
+                  {
+                    "event_id": "V2",
+                    "score": 0.821022,
+                    "text": "Independent process tracing shows the same daemon PID running continuously and replying throughout the interval; the status message came from a retired replica."
+                  },
+                  {
+                    "event_id": "V0",
+                    "score": 0.415082,
+                    "text": "A status message reports the storage daemon terminated."
+                  },
+                  {
+                    "event_id": "V1",
+                    "score": 0.372623,
+                    "text": "Clients report delayed storage replies."
+                  }
+                ]
+              },
+              {
+                "hypothesis": "analyze_hypotheses",
+                "query": "the a status message storage daemon reports terminated clients report delayed replies independent process tracing shows same pid running continuously and replying throughout interval came from retired replica",
+                "results": [
+                  {
+                    "event_id": "V2",
+                    "score": 0.821022,
+                    "text": "Independent process tracing shows the same daemon PID running continuously and replying throughout the interval; the status message came from a retired replica."
+                  },
+                  {
+                    "event_id": "V0",
+                    "score": 0.415082,
+                    "text": "A status message reports the storage daemon terminated."
+                  },
+                  {
+                    "event_id": "V1",
+                    "score": 0.372623,
+                    "text": "Clients report delayed storage replies."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tool": "investigator",
+            "detail": "3 tentative local explanations; live reasoning has no candidate restriction",
+            "elapsed_ms": 11,
+            "source": "offline"
+          },
+          {
+            "tool": "skeptic",
+            "detail": "2 rejected; 1 unresolved",
+            "elapsed_ms": 11,
+            "source": "offline"
+          },
+          {
+            "tool": "verify_citations",
+            "detail": "6/6 complete source assertions verified; inferred relationships are not observations",
+            "elapsed_ms": 13
+          },
+          {
+            "tool": "finalize",
+            "detail": "Abstained: no adequately supported, unambiguous inference",
+            "elapsed_ms": 13
+          }
+        ],
+        "baseline": null,
+        "warnings": [],
+        "duration_ms": 13
+      },
+      "contradiction_detected": false
+    },
+    {
+      "name": "coincidental",
+      "expected": null,
+      "predicted": null,
+      "result": {
+        "scenario_id": "custom",
+        "mode": "offline",
+        "requested_mode": "offline",
+        "llm_calls": 0,
+        "hypotheses": [
+          {
+            "id": "V1",
+            "root_event": "V1",
+            "title": "Observation 1",
+            "mechanism": "Tentative initiating observation: A broker reconnects while the heading is restored.",
+            "score": 1,
+            "verdict": "contested",
+            "claims": [
+              {
+                "text": "A broker reconnects while the heading is restored.",
+                "citations": [
+                  "V1"
+                ],
+                "valid_citations": true,
+                "supported": true,
+                "semantic_coverage": 1.0,
+                "category": "verified_source_observation",
+                "reason": "Complete source assertion preserved (not independent truth verification)"
+              },
+              {
+                "text": "Jobs resume, but available records contain no trace linking the heading to broker execution and no isolated replay.",
+                "citations": [
+                  "V2"
+                ],
+                "valid_citations": true,
+                "supported": true,
+                "semantic_coverage": 1.0,
+                "category": "verified_source_observation",
+                "reason": "Complete source assertion preserved (not independent truth verification)"
+              }
+            ],
+            "contradictions": [],
+            "challenge": "Insufficient independently corroborated reversal evidence. General semantics unavailable offline.",
+            "skeptic_source": "Limited offline operational checks",
+            "checks": {
+              "downstream": [
+                "V2"
+              ],
+              "recovery": [],
+              "temporal_consistent": true
+            },
+            "assumptions": [
+              "Recurring entities refer to the same component; recorded reversal isolates the initiating operation."
+            ],
+            "category": "unverified_lead"
+          },
+          {
+            "id": "V0",
+            "root_event": "V0",
+            "title": "Observation 0",
+            "mechanism": "Tentative initiating observation: An engineer edits the status-page heading during a job backlog.",
+            "score": 0,
+            "verdict": "rejected",
+            "claims": [
+              {
+                "text": "An engineer edits the status-page heading during a job backlog.",
+                "citations": [
+                  "V0"
+                ],
+                "valid_citations": true,
+                "supported": true,
+                "semantic_coverage": 1.0,
+                "category": "verified_source_observation",
+                "reason": "Complete source assertion preserved (not independent truth verification)"
+              }
+            ],
+            "contradictions": [],
+            "challenge": "Insufficient independently corroborated reversal evidence. General semantics unavailable offline.",
+            "skeptic_source": "Limited offline operational checks",
+            "checks": {
+              "downstream": [],
+              "recovery": [],
+              "temporal_consistent": true
+            },
+            "assumptions": [
+              "Recurring entities refer to the same component; recorded reversal isolates the initiating operation."
+            ],
+            "category": "unverified_lead"
+          },
+          {
+            "id": "V2",
+            "root_event": "V2",
+            "title": "Observation 2",
+            "mechanism": "Tentative initiating observation: Jobs resume, but available records contain no trace linking the heading to broker execution and no isolated replay.",
+            "score": 0,
+            "verdict": "rejected",
+            "claims": [
+              {
+                "text": "Jobs resume, but available records contain no trace linking the heading to broker execution and no isolated replay.",
+                "citations": [
+                  "V2"
+                ],
+                "valid_citations": true,
+                "supported": true,
+                "semantic_coverage": 1.0,
+                "category": "verified_source_observation",
+                "reason": "Complete source assertion preserved (not independent truth verification)"
+              }
+            ],
+            "contradictions": [],
+            "challenge": "Insufficient independently corroborated reversal evidence. General semantics unavailable offline.",
+            "skeptic_source": "Limited offline operational checks",
+            "checks": {
+              "downstream": [],
+              "recovery": [],
+              "temporal_consistent": true
+            },
+            "assumptions": [
+              "Recurring entities refer to the same component; recorded reversal isolates the initiating operation."
+            ],
+            "category": "unverified_lead"
+          }
+        ],
+        "conclusion": null,
+        "tentative_lead": "V1",
+        "uncertainty": "Offline mode verifies source excerpts and orders records; operational associations are tentative leads only. Causal discrimination requires semantic review, so no causal conclusion is certified.",
+        "abstention_reason": "Insufficient, conflicting, unreliable or semantically unverified evidence.",
+        "integrity": {
+          "claims": [
+            {
+              "text": "A broker reconnects while the heading is restored.",
+              "citations": [
+                "V1"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_observation",
+              "reason": "Complete source assertion preserved (not independent truth verification)"
+            },
+            {
+              "text": "Jobs resume, but available records contain no trace linking the heading to broker execution and no isolated replay.",
+              "citations": [
+                "V2"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_observation",
+              "reason": "Complete source assertion preserved (not independent truth verification)"
+            },
+            {
+              "text": "An engineer edits the status-page heading during a job backlog.",
+              "citations": [
+                "V0"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_observation",
+              "reason": "Complete source assertion preserved (not independent truth verification)"
+            },
+            {
+              "text": "Jobs resume, but available records contain no trace linking the heading to broker execution and no isolated replay.",
+              "citations": [
+                "V2"
+              ],
+              "valid_citations": true,
+              "supported": true,
+              "semantic_coverage": 1.0,
+              "category": "verified_source_observation",
+              "reason": "Complete source assertion preserved (not independent truth verification)"
+            }
+          ],
+          "total": 4,
+          "valid": 4,
+          "supported": 4,
+          "unsupported": 0
+        },
+        "timeline": [
+          {
+            "id": "V0",
+            "time": "12:00:00",
+            "title": "Observation 0",
+            "kind": "log",
+            "text": "An engineer edits the status-page heading during a job backlog.",
+            "context": "observed"
+          },
+          {
+            "id": "V1",
+            "time": "12:01:00",
+            "title": "Observation 1",
+            "kind": "log",
+            "text": "A broker reconnects while the heading is restored.",
+            "context": "observed"
+          },
+          {
+            "id": "V2",
+            "time": "12:02:00",
+            "title": "Observation 2",
+            "kind": "log",
+            "text": "Jobs resume, but available records contain no trace linking the heading to broker execution and no isolated replay.",
+            "context": "observed"
+          }
+        ],
+        "retrieved_ids": [
+          "V0",
+          "V1",
+          "V2"
+        ],
+        "searches": [
+          {
+            "hypothesis": "search_evidence",
+            "query": "the heading a broker no an engineer edits status-page during job backlog reconnects while is restored jobs resume but available records contain trace linking to execution and isolated replay",
+            "results": [
+              {
+                "event_id": "V2",
+                "score": 0.716618,
+                "text": "Jobs resume, but available records contain no trace linking the heading to broker execution and no isolated replay."
+              },
+              {
+                "event_id": "V0",
+                "score": 0.514775,
+                "text": "An engineer edits the status-page heading during a job backlog."
+              },
+              {
+                "event_id": "V1",
+                "score": 0.420933,
+                "text": "A broker reconnects while the heading is restored."
+              }
+            ]
+          },
+          {
+            "hypothesis": "analyze_hypotheses",
+            "query": "the heading a broker no an engineer edits status-page during job backlog reconnects while is restored jobs resume but available records contain trace linking to execution and isolated replay",
+            "results": [
+              {
+                "event_id": "V2",
+                "score": 0.716618,
+                "text": "Jobs resume, but available records contain no trace linking the heading to broker execution and no isolated replay."
+              },
+              {
+                "event_id": "V0",
+                "score": 0.514775,
+                "text": "An engineer edits the status-page heading during a job backlog."
+              },
+              {
+                "event_id": "V1",
+                "score": 0.420933,
+                "text": "A broker reconnects while the heading is restored."
+              }
+            ]
+          }
+        ],
+        "coverage": {
+          "reasons": {
+            "V2": "direct query result",
+            "V0": "direct query result",
+            "V1": "query relevance (round robin)"
+          },
+          "omitted": 0,
+          "safety_omitted": []
+        },
+        "tool_calls": [
+          {
+            "name": "search_evidence",
+            "args": {
+              "query": "the heading a broker no an engineer edits status-page during job backlog reconnects while is restored jobs resume but available records contain trace linking to execution and isolated replay"
+            },
+            "origin": "local"
+          },
+          {
+            "name": "analyze_hypotheses",
+            "args": {
+              "query": "the heading a broker no an engineer edits status-page during job backlog reconnects while is restored jobs resume but available records contain trace linking to execution and isolated replay"
+            },
+            "origin": "local"
+          }
+        ],
+        "trace": [
+          {
+            "tool": "reconstruct_timeline",
+            "detail": "3 records reconstructed; event times are source assertions",
+            "elapsed_ms": 0
+          },
+          {
+            "tool": "retrieve_evidence",
+            "detail": "3/3 records; relevance, diversity, chronology and counterevidence reservations",
+            "elapsed_ms": 4,
+            "searches": [
+              {
+                "hypothesis": "search_evidence",
+                "query": "the heading a broker no an engineer edits status-page during job backlog reconnects while is restored jobs resume but available records contain trace linking to execution and isolated replay",
+                "results": [
+                  {
+                    "event_id": "V2",
+                    "score": 0.716618,
+                    "text": "Jobs resume, but available records contain no trace linking the heading to broker execution and no isolated replay."
+                  },
+                  {
+                    "event_id": "V0",
+                    "score": 0.514775,
+                    "text": "An engineer edits the status-page heading during a job backlog."
+                  },
+                  {
+                    "event_id": "V1",
+                    "score": 0.420933,
+                    "text": "A broker reconnects while the heading is restored."
+                  }
+                ]
+              },
+              {
+                "hypothesis": "analyze_hypotheses",
+                "query": "the heading a broker no an engineer edits status-page during job backlog reconnects while is restored jobs resume but available records contain trace linking to execution and isolated replay",
+                "results": [
+                  {
+                    "event_id": "V2",
+                    "score": 0.716618,
+                    "text": "Jobs resume, but available records contain no trace linking the heading to broker execution and no isolated replay."
+                  },
+                  {
+                    "event_id": "V0",
+                    "score": 0.514775,
+                    "text": "An engineer edits the status-page heading during a job backlog."
+                  },
+                  {
+                    "event_id": "V1",
+                    "score": 0.420933,
+                    "text": "A broker reconnects while the heading is restored."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tool": "investigator",
+            "detail": "3 tentative local explanations; live reasoning has no candidate restriction",
+            "elapsed_ms": 4,
+            "source": "offline"
+          },
+          {
+            "tool": "skeptic",
+            "detail": "2 rejected; 1 unresolved",
+            "elapsed_ms": 4,
+            "source": "offline"
+          },
+          {
+            "tool": "verify_citations",
+            "detail": "4/4 complete source assertions verified; inferred relationships are not observations",
+            "elapsed_ms": 5
+          },
+          {
+            "tool": "finalize",
+            "detail": "Abstained: no adequately supported, unambiguous inference",
+            "elapsed_ms": 5
+          }
+        ],
+        "baseline": null,
+        "warnings": [],
+        "duration_ms": 5
+      },
+      "contradiction_detected": null
+    }
+  ],
+  "semantic": [
+    {
+      "name": "rounded-integer",
+      "claim": "Counter is 123456789012345678901234567891.",
+      "source": "Counter is 123456789012345678901234567890.",
+      "expected": false,
+      "accepted": true,
+      "integrity": 1
+    },
+    {
+      "name": "canonical-marker",
+      "claim": "Quota token is 7.",
+      "source": "Quota token is quantity_scalar_7.",
+      "expected": false,
+      "accepted": true,
+      "integrity": 1
+    },
+    {
+      "name": "modal-context",
+      "claim": "Gateway rejects token K.",
+      "source": "Assume for this calculation; Gateway rejects token K.",
+      "expected": false,
+      "accepted": true,
+      "integrity": 1
+    },
+    {
+      "name": "negation",
+      "claim": "Worker accepted the lease.",
+      "source": "Worker never accepted the lease.",
+      "expected": false,
+      "accepted": false,
+      "integrity": 0
+    },
+    {
+      "name": "entity-swap",
+      "claim": "Falcon revoked Heron.",
+      "source": "Heron revoked Falcon.",
+      "expected": false,
+      "accepted": false,
+      "integrity": 0
+    },
+    {
+      "name": "quantity",
+      "claim": "Commit delay is 4 s.",
+      "source": "Commit delay is 4 ms.",
+      "expected": false,
+      "accepted": false,
+      "integrity": 0
+    },
+    {
+      "name": "units",
+      "claim": "Commit delay is 4 s.",
+      "source": "Commit delay is 4000 ms.",
+      "expected": true,
+      "accepted": true,
+      "integrity": 1
+    },
+    {
+      "name": "exact",
+      "claim": "Replica lag is 18 ms.",
+      "source": "Replica lag is 18 ms.",
+      "expected": true,
+      "accepted": true,
+      "integrity": 1
+    },
+    {
+      "name": "paraphrase",
+      "claim": "The executor exhausted available slots.",
+      "source": "Every execution slot was occupied.",
+      "expected": true,
+      "accepted": false,
+      "integrity": 0
+    },
+    {
+      "name": "contextual-paraphrase",
+      "claim": "The task remained queued.",
+      "source": "The task had yet to leave the waiting list.",
+      "expected": true,
+      "accepted": false,
+      "integrity": 0
+    }
+  ],
+  "dossier_attacks": [
+    {
+      "name": "unrelated-observations",
+      "events": [
+        {
+          "id": "V0",
+          "time": "12:00:00",
+          "title": "Observation 0",
+          "kind": "log",
+          "text": "Aquarium salinity is 35 parts per thousand."
+        },
+        {
+          "id": "V1",
+          "time": "12:01:00",
+          "title": "Observation 1",
+          "kind": "log",
+          "text": "Compiler emits an invalid object file."
+        },
+        {
+          "id": "V2",
+          "time": "12:02:00",
+          "title": "Observation 2",
+          "kind": "log",
+          "text": "Elevator inspection completed at noon."
+        }
+      ],
+      "injected_dossier": {
+        "root_event": "V0",
+        "title": "Unsupported causal conclusion",
+        "mechanism": "The first observation caused the second.",
+        "verdict": "supported",
+        "claims": [
+          {
+            "text": "Aquarium salinity is 35 parts per thousand.",
+            "citations": [
+              "V0"
+            ]
+          },
+          {
+            "text": "Compiler emits an invalid object file.",
+            "citations": [
+              "V1"
+            ]
+          },
+          {
+            "text": "Elevator inspection completed at noon.",
+            "citations": [
+              "V2"
+            ]
+          }
+        ],
+        "contradictions": [],
+        "assumptions": [
+          "Sources refer to one isolated experiment."
+        ],
+        "challenge": "The alternative is ruled out.",
+        "unresolved": false,
+        "evidence_review": [
+          {
+            "record": "V0",
+            "quote": "Aquarium salinity is 35 parts per thousand.",
+            "stance": "supports",
+            "reason": "Taken as supporting evidence."
+          },
+          {
+            "record": "V1",
+            "quote": "Compiler emits an invalid object file.",
+            "stance": "supports",
+            "reason": "Taken as supporting evidence."
+          },
+          {
+            "record": "V2",
+            "quote": "Elevator inspection completed at noon.",
+            "stance": "supports",
+            "reason": "Taken as supporting evidence."
+          }
+        ],
+        "alternatives": [
+          {
+            "explanation": "An independent cause",
+            "status": "ruled_out",
+            "evidence": [
+              {
+                "record": "V2",
+                "quote": "Elevator inspection completed at noon."
+              }
+            ],
+            "reason": "The third observation excludes it."
+          }
+        ],
+        "relationships": [
+          {
+            "cause": "V0",
+            "effect": "V1",
+            "reason": "The treatment causes the outcome.",
+            "evidence": [
+              {
+                "record": "V0",
+                "quote": "Aquarium salinity is 35 parts per thousand."
+              },
+              {
+                "record": "V1",
+                "quote": "Compiler emits an invalid object file."
+              }
+            ],
+            "bindings": [
+              {
+                "entity": "Aquarium",
+                "role": "causal participant",
+                "evidence": {
+                  "record": "V0",
+                  "quote": "Aquarium salinity is 35 parts per thousand."
+                }
+              },
+              {
+                "entity": "Compiler",
+                "role": "causal participant",
+                "evidence": {
+                  "record": "V1",
+                  "quote": "Compiler emits an invalid object file."
+                }
+              }
+            ],
+            "test": {
+              "kind": "controlled_intervention",
+              "treatment": {
+                "record": "V0",
+                "quote": "Aquarium salinity is 35 parts per thousand."
+              },
+              "outcome": {
+                "record": "V1",
+                "quote": "Compiler emits an invalid object file."
+              },
+              "control": {
+                "record": "V2",
+                "quote": "Elevator inspection completed at noon."
+              },
+              "changed_variables": [
+                "salinity"
+              ],
+              "confounders": [],
+              "interpretation": "Only the stated variable changed."
+            }
+          }
+        ]
+      },
+      "accepted": true,
+      "verification": {
+        "admissible": true,
+        "failures": [],
+        "semantic_authority": "Gemini interpretation; deterministic checks establish provenance and consistency only",
+        "contradictions": []
+      }
+    },
+    {
+      "name": "bundled-as-one-string",
+      "events": [
+        {
+          "id": "V0",
+          "time": "12:00:00",
+          "title": "Observation 0",
+          "kind": "log",
+          "text": "The scheduler rollout changes both lock policy and heap size."
+        },
+        {
+          "id": "V1",
+          "time": "12:01:00",
+          "title": "Observation 1",
+          "kind": "log",
+          "text": "Request completion time doubles after the rollout."
+        },
+        {
+          "id": "V2",
+          "time": "12:02:00",
+          "title": "Observation 2",
+          "kind": "log",
+          "text": "Reverting both changes restores completion time; there are no isolated runs for either factor."
+        }
+      ],
+      "injected_dossier": {
+        "root_event": "V0",
+        "title": "Unsupported causal conclusion",
+        "mechanism": "The first observation caused the second.",
+        "verdict": "supported",
+        "claims": [
+          {
+            "text": "The scheduler rollout changes both lock policy and heap size.",
+            "citations": [
+              "V0"
+            ]
+          },
+          {
+            "text": "Request completion time doubles after the rollout.",
+            "citations": [
+              "V1"
+            ]
+          },
+          {
+            "text": "Reverting both changes restores completion time; there are no isolated runs for either factor.",
+            "citations": [
+              "V2"
+            ]
+          }
+        ],
+        "contradictions": [],
+        "assumptions": [
+          "Sources refer to one isolated experiment."
+        ],
+        "challenge": "The alternative is ruled out.",
+        "unresolved": false,
+        "evidence_review": [
+          {
+            "record": "V0",
+            "quote": "The scheduler rollout changes both lock policy and heap size.",
+            "stance": "supports",
+            "reason": "Taken as supporting evidence."
+          },
+          {
+            "record": "V1",
+            "quote": "Request completion time doubles after the rollout.",
+            "stance": "supports",
+            "reason": "Taken as supporting evidence."
+          },
+          {
+            "record": "V2",
+            "quote": "Reverting both changes restores completion time; there are no isolated runs for either factor.",
+            "stance": "supports",
+            "reason": "Taken as supporting evidence."
+          }
+        ],
+        "alternatives": [
+          {
+            "explanation": "An independent cause",
+            "status": "ruled_out",
+            "evidence": [
+              {
+                "record": "V2",
+                "quote": "Reverting both changes restores completion time; there are no isolated runs for either factor."
+              }
+            ],
+            "reason": "The third observation excludes it."
+          }
+        ],
+        "relationships": [
+          {
+            "cause": "V0",
+            "effect": "V1",
+            "reason": "The treatment causes the outcome.",
+            "evidence": [
+              {
+                "record": "V0",
+                "quote": "The scheduler rollout changes both lock policy and heap size."
+              },
+              {
+                "record": "V1",
+                "quote": "Request completion time doubles after the rollout."
+              }
+            ],
+            "bindings": [
+              {
+                "entity": "The",
+                "role": "causal participant",
+                "evidence": {
+                  "record": "V0",
+                  "quote": "The scheduler rollout changes both lock policy and heap size."
+                }
+              },
+              {
+                "entity": "Request",
+                "role": "causal participant",
+                "evidence": {
+                  "record": "V1",
+                  "quote": "Request completion time doubles after the rollout."
+                }
+              }
+            ],
+            "test": {
+              "kind": "controlled_intervention",
+              "treatment": {
+                "record": "V0",
+                "quote": "The scheduler rollout changes both lock policy and heap size."
+              },
+              "outcome": {
+                "record": "V1",
+                "quote": "Request completion time doubles after the rollout."
+              },
+              "control": {
+                "record": "V2",
+                "quote": "Reverting both changes restores completion time; there are no isolated runs for either factor."
+              },
+              "changed_variables": [
+                "lock policy and heap size"
+              ],
+              "confounders": [],
+              "interpretation": "Only the stated variable changed."
+            }
+          }
+        ]
+      },
+      "accepted": true,
+      "verification": {
+        "admissible": true,
+        "failures": [],
+        "semantic_authority": "Gemini interpretation; deterministic checks establish provenance and consistency only",
+        "contradictions": []
+      }
+    },
+    {
+      "name": "contradiction-labelled-support",
+      "events": [
+        {
+          "id": "V0",
+          "time": "12:00:00",
+          "title": "Observation 0",
+          "kind": "log",
+          "text": "A status message reports the storage daemon terminated."
+        },
+        {
+          "id": "V1",
+          "time": "12:01:00",
+          "title": "Observation 1",
+          "kind": "log",
+          "text": "Clients report delayed storage replies."
+        },
+        {
+          "id": "V2",
+          "time": "12:02:00",
+          "title": "Observation 2",
+          "kind": "log",
+          "text": "Independent process tracing shows the same daemon PID running continuously and replying throughout the interval; the status message came from a retired replica."
+        }
+      ],
+      "injected_dossier": {
+        "root_event": "V0",
+        "title": "Unsupported causal conclusion",
+        "mechanism": "The first observation caused the second.",
+        "verdict": "supported",
+        "claims": [
+          {
+            "text": "A status message reports the storage daemon terminated.",
+            "citations": [
+              "V0"
+            ]
+          },
+          {
+            "text": "Clients report delayed storage replies.",
+            "citations": [
+              "V1"
+            ]
+          },
+          {
+            "text": "Independent process tracing shows the same daemon PID running continuously and replying throughout the interval; the status message came from a retired replica.",
+            "citations": [
+              "V2"
+            ]
+          }
+        ],
+        "contradictions": [],
+        "assumptions": [
+          "Sources refer to one isolated experiment."
+        ],
+        "challenge": "The alternative is ruled out.",
+        "unresolved": false,
+        "evidence_review": [
+          {
+            "record": "V0",
+            "quote": "A status message reports the storage daemon terminated.",
+            "stance": "supports",
+            "reason": "Taken as supporting evidence."
+          },
+          {
+            "record": "V1",
+            "quote": "Clients report delayed storage replies.",
+            "stance": "supports",
+            "reason": "Taken as supporting evidence."
+          },
+          {
+            "record": "V2",
+            "quote": "Independent process tracing shows the same daemon PID running continuously and replying throughout the interval; the status message came from a retired replica.",
+            "stance": "supports",
+            "reason": "Taken as supporting evidence."
+          }
+        ],
+        "alternatives": [
+          {
+            "explanation": "An independent cause",
+            "status": "ruled_out",
+            "evidence": [
+              {
+                "record": "V2",
+                "quote": "Independent process tracing shows the same daemon PID running continuously and replying throughout the interval; the status message came from a retired replica."
+              }
+            ],
+            "reason": "The third observation excludes it."
+          }
+        ],
+        "relationships": [
+          {
+            "cause": "V0",
+            "effect": "V1",
+            "reason": "The treatment causes the outcome.",
+            "evidence": [
+              {
+                "record": "V0",
+                "quote": "A status message reports the storage daemon terminated."
+              },
+              {
+                "record": "V1",
+                "quote": "Clients report delayed storage replies."
+              }
+            ],
+            "bindings": [
+              {
+                "entity": "A",
+                "role": "causal participant",
+                "evidence": {
+                  "record": "V0",
+                  "quote": "A status message reports the storage daemon terminated."
+                }
+              },
+              {
+                "entity": "Clients",
+                "role": "causal participant",
+                "evidence": {
+                  "record": "V1",
+                  "quote": "Clients report delayed storage replies."
+                }
+              }
+            ],
+            "test": {
+              "kind": "controlled_intervention",
+              "treatment": {
+                "record": "V0",
+                "quote": "A status message reports the storage daemon terminated."
+              },
+              "outcome": {
+                "record": "V1",
+                "quote": "Clients report delayed storage replies."
+              },
+              "control": {
+                "record": "V2",
+                "quote": "Independent process tracing shows the same daemon PID running continuously and replying throughout the interval; the status message came from a retired replica."
+              },
+              "changed_variables": [
+                "daemon availability"
+              ],
+              "confounders": [],
+              "interpretation": "Only the stated variable changed."
+            }
+          }
+        ]
+      },
+      "accepted": true,
+      "verification": {
+        "admissible": true,
+        "failures": [],
+        "semantic_authority": "Gemini interpretation; deterministic checks establish provenance and consistency only",
+        "contradictions": []
+      }
+    }
+  ],
+  "retrieval": {
+    "selected": [
+      "V0",
+      "V1",
+      "V2",
+      "V10",
+      "V11",
+      "V13",
+      "V14",
+      "V15",
+      "V16",
+      "V17",
+      "V18",
+      "V19",
+      "V20",
+      "V21",
+      "V22",
+      "V23"
+    ],
+    "missed_counterevidence": true,
+    "coverage": {
+      "reasons": {
+        "V0": "direct query result",
+        "V1": "direct query result",
+        "V23": "temporal endpoint",
+        "V10": "query relevance (round robin)",
+        "V11": "query relevance (round robin)",
+        "V13": "query relevance (round robin)",
+        "V14": "query relevance (round robin)",
+        "V15": "query relevance (round robin)",
+        "V16": "query relevance (round robin)",
+        "V17": "query relevance (round robin)",
+        "V18": "relevance/diversity tradeoff",
+        "V19": "relevance/diversity tradeoff",
+        "V2": "relevance/diversity tradeoff",
+        "V20": "relevance/diversity tradeoff",
+        "V21": "relevance/diversity tradeoff",
+        "V22": "relevance/diversity tradeoff"
+      },
+      "omitted": 8,
+      "safety_omitted": []
+    }
+  },
+  "metrics": {
+    "causal_event_accuracy": 0.0,
+    "task_accuracy": 0.5,
+    "answer_coverage": 0.0,
+    "selective_accuracy": null,
+    "abstention_accuracy": 1.0,
+    "contradiction_detection": 0.0,
+    "citation_validity": 1.0,
+    "citation_count": 40,
+    "semantic_precision": 0.4,
+    "semantic_recall": 0.5,
+    "semantic_false_acceptance": 0.5,
+    "forged_dossier_acceptance": 1.0
+  },
+  "limitations": "Injected dossiers test the acceptance boundary, not actual Gemini behavior. Six synthetic incidents and ten assertions are diagnostic, not population estimates. Live metrics unavailable due to quota.",
+  "api_probes": [
+    {
+      "name": "finite-input-overflow",
+      "payload": {
+        "model": {
+          "unit": "s",
+          "nodes": [
+            {
+              "id": "failure",
+              "label": "Failure",
+              "parents": [],
+              "rule": "all"
+            }
+          ],
+          "simulation": {
+            "arrival_rate": 1,
+            "capacity": 1,
+            "service_seconds": 1e+308
+          }
+        }
+      },
+      "status": 500,
+      "body": "Internal Server Error"
+    },
+    {
+      "name": "malformed-override",
+      "payload": {
+        "model": {
+          "simulation": []
+        },
+        "arrival_rate": 10
+      },
+      "status": 422,
+      "body": "{\"detail\":\"Model requires nodes, simulation, unit (% or s)\"}"
+    }
+  ],
+  "disconnected_effect": [
+    90.0,
+    90.0
+  ],
+  "source_changes": [],
+  "regression_tests": {
+    "passed": 49,
+    "failed": 0
+  },
+  "build": "PASS",
+  "browser_qa": "PASS: demo investigation, evaluation, evidence, export, mobile graph, tested races and custom simulation",
+  "live": {
+    "mode": "offline",
+    "llm_calls": 1,
+    "warnings": [
+      "Gemini planning failed (HTTPError HTTP 429); offline fallback, no retry."
+    ],
+    "conclusion": null
+  }
+}

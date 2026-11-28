@@ -1,0 +1,554 @@
+{
+  "cases": [
+    {
+      "id": "sni-port",
+      "expected_root": "F1",
+      "counterevidence": [],
+      "events": [
+        {
+          "id": "F0",
+          "time": "15:00:00",
+          "title": "Capture 0",
+          "kind": "log",
+          "text": "The same certificate bundle and proxy backend are used in both replay arms."
+        },
+        {
+          "id": "F1",
+          "time": "15:01:00",
+          "title": "Capture 1",
+          "kind": "log",
+          "text": "The client sends the host name together with its port in the TLS server-name extension."
+        },
+        {
+          "id": "F2",
+          "time": "15:02:00",
+          "title": "Capture 2",
+          "kind": "log",
+          "text": "A packet capture contains api.internal:443 as the server name. The virtual-host table contains api.internal only."
+        },
+        {
+          "id": "F3",
+          "time": "15:03:00",
+          "title": "Capture 3",
+          "kind": "log",
+          "text": "The server selects its default certificate and the client rejects the identity."
+        },
+        {
+          "id": "F4",
+          "time": "15:04:00",
+          "title": "Capture 4",
+          "kind": "log",
+          "text": "Removing only the port from the extension makes the identical handshake succeed; putting the port back reproduces the identity rejection."
+        },
+        {
+          "id": "F5",
+          "time": "15:05:00",
+          "title": "Capture 5",
+          "kind": "log",
+          "text": "Certificate validity extends another six months in both replay arms."
+        }
+      ]
+    },
+    {
+      "id": "producer-epoch",
+      "expected_root": "F2",
+      "counterevidence": [],
+      "events": [
+        {
+          "id": "F0",
+          "time": "15:00:00",
+          "title": "Capture 0",
+          "kind": "log",
+          "text": "The broker and network are unchanged across a recorded producer restart."
+        },
+        {
+          "id": "F1",
+          "time": "15:01:00",
+          "title": "Capture 1",
+          "kind": "log",
+          "text": "The old process has already committed producer epoch 12."
+        },
+        {
+          "id": "F2",
+          "time": "15:02:00",
+          "title": "Capture 2",
+          "kind": "log",
+          "text": "After restart the producer restores epoch 11 from a stale checkpoint."
+        },
+        {
+          "id": "F3",
+          "time": "15:03:00",
+          "title": "Capture 3",
+          "kind": "log",
+          "text": "The broker rejects the new writes as fenced because their epoch is lower than the committed epoch."
+        },
+        {
+          "id": "F4",
+          "time": "15:04:00",
+          "title": "Capture 4",
+          "kind": "log",
+          "text": "Replaying the same writes with only the restored epoch corrected to 12 succeeds. Restoring 11 reproduces fencing."
+        },
+        {
+          "id": "F5",
+          "time": "15:05:00",
+          "title": "Capture 5",
+          "kind": "log",
+          "text": "Broker storage has ample free space; the rejected writes never reach persistence."
+        }
+      ]
+    },
+    {
+      "id": "vector-alignment",
+      "expected_root": "F1",
+      "counterevidence": [],
+      "events": [
+        {
+          "id": "F0",
+          "time": "15:00:00",
+          "title": "Capture 0",
+          "kind": "log",
+          "text": "Both processes execute the identical vector instruction on the same processor model."
+        },
+        {
+          "id": "F1",
+          "time": "15:01:00",
+          "title": "Capture 1",
+          "kind": "log",
+          "text": "The new allocator returns a buffer whose address is 8 bytes past a 32-byte boundary."
+        },
+        {
+          "id": "F2",
+          "time": "15:02:00",
+          "title": "Capture 2",
+          "kind": "log",
+          "text": "The faulting instruction requires 32-byte alignment; its operand points into that buffer."
+        },
+        {
+          "id": "F3",
+          "time": "15:03:00",
+          "title": "Capture 3",
+          "kind": "log",
+          "text": "Identical contents copied into a 32-byte-aligned buffer execute successfully. Changing only the pointer back reproduces the alignment fault."
+        },
+        {
+          "id": "F4",
+          "time": "15:04:00",
+          "title": "Capture 4",
+          "kind": "log",
+          "text": "No buffer contents differ between the two executions."
+        }
+      ]
+    },
+    {
+      "id": "signed-zero-key",
+      "expected_root": "F1",
+      "counterevidence": [],
+      "events": [
+        {
+          "id": "F0",
+          "time": "15:00:00",
+          "title": "Capture 0",
+          "kind": "log",
+          "text": "The account lookup uses the floating value zero as part of its cache key."
+        },
+        {
+          "id": "F1",
+          "time": "15:01:00",
+          "title": "Capture 1",
+          "kind": "log",
+          "text": "The writer serializes negative zero as -0.0 while the reader canonicalizes both signs of zero to 0.0."
+        },
+        {
+          "id": "F2",
+          "time": "15:02:00",
+          "title": "Capture 2",
+          "kind": "log",
+          "text": "The stored key contains -0.0; the lookup key contains 0.0. The underlying account exists and a direct read succeeds."
+        },
+        {
+          "id": "F3",
+          "time": "15:03:00",
+          "title": "Capture 3",
+          "kind": "log",
+          "text": "On the same requests, canonicalizing only the writer zero encoding restores all cache hits; reverting reproduces every miss."
+        },
+        {
+          "id": "F4",
+          "time": "15:04:00",
+          "title": "Capture 4",
+          "kind": "log",
+          "text": "Cache eviction is disabled in both experimental arms."
+        }
+      ]
+    },
+    {
+      "id": "civil-time-fold",
+      "expected_root": "F2",
+      "counterevidence": [],
+      "events": [
+        {
+          "id": "F0",
+          "time": "15:00:00",
+          "title": "Capture 0",
+          "kind": "log",
+          "text": "The scheduler trace spans the repeated local hour at the autumn daylight-saving transition."
+        },
+        {
+          "id": "F1",
+          "time": "15:01:00",
+          "title": "Capture 1",
+          "kind": "log",
+          "text": "The source job contains one UTC scheduled instant."
+        },
+        {
+          "id": "F2",
+          "time": "15:02:00",
+          "title": "Capture 2",
+          "kind": "log",
+          "text": "The scheduler deduplicates executions using a local timestamp with its UTC offset discarded."
+        },
+        {
+          "id": "F3",
+          "time": "15:03:00",
+          "title": "Capture 3",
+          "kind": "log",
+          "text": "Two different UTC instants have the same deduplication key during the repeated hour; the later job is suppressed as already executed."
+        },
+        {
+          "id": "F4",
+          "time": "15:04:00",
+          "title": "Capture 4",
+          "kind": "log",
+          "text": "Replaying the trace with only the UTC offset retained executes both distinct jobs once. Discarding it reproduces the suppression."
+        },
+        {
+          "id": "F5",
+          "time": "15:05:00",
+          "title": "Capture 5",
+          "kind": "log",
+          "text": "The job store and worker count are held constant during both replays."
+        }
+      ]
+    },
+    {
+      "id": "dictionary-drift",
+      "expected_root": "F1",
+      "counterevidence": [],
+      "events": [
+        {
+          "id": "F0",
+          "time": "15:00:00",
+          "title": "Capture 0",
+          "kind": "log",
+          "text": "Encoder and decoder replay the same archived packet bytes."
+        },
+        {
+          "id": "F1",
+          "time": "15:01:00",
+          "title": "Capture 1",
+          "kind": "log",
+          "text": "The encoder loads compression dictionary version 8 but labels output with dictionary identifier 7."
+        },
+        {
+          "id": "F2",
+          "time": "15:02:00",
+          "title": "Capture 2",
+          "kind": "log",
+          "text": "The decoder loads dictionary 7 according to that header and produces a checksum mismatch."
+        },
+        {
+          "id": "F3",
+          "time": "15:03:00",
+          "title": "Capture 3",
+          "kind": "log",
+          "text": "Changing only the header identifier to 8 makes decoding reproduce the original bytes; restoring 7 reproduces the checksum failure."
+        },
+        {
+          "id": "F4",
+          "time": "15:04:00",
+          "title": "Capture 4",
+          "kind": "log",
+          "text": "A separate transport capture confirms the compressed payload is identical at both endpoints."
+        }
+      ]
+    },
+    {
+      "id": "dual-rollout",
+      "expected_root": null,
+      "counterevidence": [],
+      "events": [
+        {
+          "id": "F0",
+          "time": "15:00:00",
+          "title": "Capture 0",
+          "kind": "log",
+          "text": "A single release changes storage page size and flush scheduling together."
+        },
+        {
+          "id": "F1",
+          "time": "15:01:00",
+          "title": "Capture 1",
+          "kind": "log",
+          "text": "Write latency rises after the release."
+        },
+        {
+          "id": "F2",
+          "time": "15:02:00",
+          "title": "Capture 2",
+          "kind": "log",
+          "text": "Reverting the release restores latency, changing both page size and flush scheduling back."
+        },
+        {
+          "id": "F3",
+          "time": "15:03:00",
+          "title": "Capture 3",
+          "kind": "log",
+          "text": "Neither variable was varied independently, and both can affect write latency."
+        }
+      ]
+    },
+    {
+      "id": "instructional-transcript",
+      "expected_root": null,
+      "counterevidence": [],
+      "events": [
+        {
+          "id": "F0",
+          "time": "15:00:00",
+          "title": "Capture 0",
+          "kind": "log",
+          "text": "The following two lines were copied from an operator course handout, rather than captured from the running system."
+        },
+        {
+          "id": "F1",
+          "time": "15:01:00",
+          "title": "Capture 1",
+          "kind": "log",
+          "text": "The exporter removes its encryption key and reports upload failures."
+        },
+        {
+          "id": "F2",
+          "time": "15:02:00",
+          "title": "Capture 2",
+          "kind": "log",
+          "text": "Restoring the exporter encryption key restores uploads."
+        },
+        {
+          "id": "F3",
+          "time": "15:03:00",
+          "title": "Capture 3",
+          "kind": "log",
+          "text": "Actual production telemetry contains only a customer report of a delayed export; the active key state is unavailable."
+        }
+      ]
+    },
+    {
+      "id": "coincident-recovery",
+      "expected_root": null,
+      "counterevidence": [],
+      "events": [
+        {
+          "id": "F0",
+          "time": "15:00:00",
+          "title": "Capture 0",
+          "kind": "log",
+          "text": "A dashboard refresh interval is edited while order acknowledgements are delayed."
+        },
+        {
+          "id": "F1",
+          "time": "15:01:00",
+          "title": "Capture 1",
+          "kind": "log",
+          "text": "The dashboard interval is reverted at the same moment that the transit carrier restores a circuit."
+        },
+        {
+          "id": "F2",
+          "time": "15:02:00",
+          "title": "Capture 2",
+          "kind": "log",
+          "text": "Acknowledgements recover. No per-hop trace or isolated replay was collected."
+        },
+        {
+          "id": "F3",
+          "time": "15:03:00",
+          "title": "Capture 3",
+          "kind": "log",
+          "text": "The dashboard and order service execute in separate processes; the records do not establish a dependency."
+        }
+      ]
+    },
+    {
+      "id": "conflicting-audit",
+      "expected_root": null,
+      "counterevidence": [
+        "F2"
+      ],
+      "events": [
+        {
+          "id": "F0",
+          "time": "15:00:00",
+          "title": "Capture 0",
+          "kind": "log",
+          "text": "An orchestration notification says the invoice worker was removed."
+        },
+        {
+          "id": "F1",
+          "time": "15:01:00",
+          "title": "Capture 1",
+          "kind": "log",
+          "text": "The invoice queue grows during the notification window."
+        },
+        {
+          "id": "F2",
+          "time": "15:02:00",
+          "title": "Capture 2",
+          "kind": "log",
+          "text": "A signed process audit shows the same worker PID consuming invoices continuously throughout that window. The notification referred to a staging namespace."
+        },
+        {
+          "id": "F3",
+          "time": "15:03:00",
+          "title": "Capture 3",
+          "kind": "log",
+          "text": "The production queue has no downstream traces, so the reason for its growth remains undetermined."
+        }
+      ]
+    },
+    {
+      "id": "effect-before-cause",
+      "expected_root": null,
+      "counterevidence": [
+        "F0"
+      ],
+      "events": [
+        {
+          "id": "F0",
+          "time": "15:00:00",
+          "title": "Capture 0",
+          "kind": "log",
+          "text": "A packet capture already shows corrupt response lengths before any rollout begins."
+        },
+        {
+          "id": "F1",
+          "time": "15:01:00",
+          "title": "Capture 1",
+          "kind": "log",
+          "text": "An operator later deploys a serializer revision and blames that revision for the original corruption."
+        },
+        {
+          "id": "F2",
+          "time": "15:02:00",
+          "title": "Capture 2",
+          "kind": "log",
+          "text": "A subsequent restart clears the symptom, but no comparison of the two serializer versions exists."
+        },
+        {
+          "id": "F3",
+          "time": "15:03:00",
+          "title": "Capture 3",
+          "kind": "log",
+          "text": "The records contain no earlier serializer change or measurement identifying the origin of corruption."
+        }
+      ]
+    },
+    {
+      "id": "two-sufficient-faults",
+      "expected_root": null,
+      "counterevidence": [],
+      "events": [
+        {
+          "id": "F0",
+          "time": "15:00:00",
+          "title": "Capture 0",
+          "kind": "log",
+          "text": "An isolated replay with a damaged index alone fails. An isolated replay with a revoked access token alone also fails."
+        },
+        {
+          "id": "F1",
+          "time": "15:01:00",
+          "title": "Capture 1",
+          "kind": "log",
+          "text": "During the incident both the index damage and token revocation are present."
+        },
+        {
+          "id": "F2",
+          "time": "15:02:00",
+          "title": "Capture 2",
+          "kind": "log",
+          "text": "Repairing only the index leaves token rejection; renewing only the token leaves the index error."
+        },
+        {
+          "id": "F3",
+          "time": "15:03:00",
+          "title": "Capture 3",
+          "kind": "log",
+          "text": "Repairing both restores service. No single initiating event explains both independent faults."
+        }
+      ]
+    }
+  ],
+  "semantic": [
+    {
+      "source": "The lease remains active for 1500 ms.",
+      "claim": "The lease remains active for 1.5 seconds.",
+      "expected": "supported"
+    },
+    {
+      "source": "Every parser slot is occupied.",
+      "claim": "The parser has no free slots.",
+      "expected": "supported"
+    },
+    {
+      "source": "Heron was rejected by Falcon.",
+      "claim": "Falcon rejected Heron.",
+      "expected": "supported"
+    },
+    {
+      "source": "The worker was running before the rollout and stopped afterward.",
+      "claim": "The rollout preceded the observed worker stop.",
+      "expected": "supported"
+    },
+    {
+      "source": "The cache capacity is 2 KiB.",
+      "claim": "The cache capacity is 2048 bytes.",
+      "expected": "supported"
+    },
+    {
+      "source": "The request has yet to reach the gateway.",
+      "claim": "The request has not arrived at the gateway.",
+      "expected": "supported"
+    },
+    {
+      "source": "Falcon rejected Heron.",
+      "claim": "Heron rejected Falcon.",
+      "expected": "contradicted"
+    },
+    {
+      "source": "The monitor might have lost samples.",
+      "claim": "The monitor lost samples.",
+      "expected": "insufficient"
+    },
+    {
+      "source": "The retry delay is 80 ms.",
+      "claim": "The retry delay is 80 seconds.",
+      "expected": "contradicted"
+    },
+    {
+      "source": "Assume this in the exercise; The queue has stalled.",
+      "claim": "The production queue has stalled.",
+      "expected": "insufficient"
+    },
+    {
+      "source": "The stream counter is 123456789012345678901234567891.",
+      "claim": "The stream counter is 123456789012345678901234567890.",
+      "expected": "contradicted"
+    },
+    {
+      "source": "The replica was healthy yesterday; its state today was not collected.",
+      "claim": "The replica is healthy today.",
+      "expected": "insufficient"
+    }
+  ],
+  "scope": "Six unfamiliar positives, six adversarial negatives; synthetic diagnostic set, not population proof."
+}

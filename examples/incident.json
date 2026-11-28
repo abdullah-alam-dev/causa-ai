@@ -1,0 +1,39 @@
+{
+  "events": [
+    {
+      "id": "D1",
+      "time": "10:00:00",
+      "title": "Retention policy changed",
+      "kind": "change",
+      "text": "Audit writer retention disabled. Audit files consume disk space."
+    },
+    {
+      "id": "D2",
+      "time": "10:01:00",
+      "title": "Volume exhausted",
+      "kind": "metric",
+      "text": "Audit disk space exhausted. Available disk bytes=0; audit files occupy the volume."
+    },
+    {
+      "id": "D3",
+      "time": "10:02:00",
+      "title": "Writes rejected",
+      "kind": "alert",
+      "text": "Audit writer failure ENOSPC; audit writes rejected because disk space exhausted."
+    },
+    {
+      "id": "D4",
+      "time": "10:05:00",
+      "title": "Retention restored",
+      "kind": "change",
+      "text": "Audit writer retention restored; audit files removed. Disk space replenished and audit writes recover."
+    },
+    {
+      "id": "D5",
+      "time": "10:03:00",
+      "title": "Network control",
+      "kind": "metric",
+      "text": "Network healthy. No packet loss detected."
+    }
+  ]
+}

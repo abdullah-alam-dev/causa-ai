@@ -1,0 +1,295 @@
+{
+  "cases": [
+    {
+      "id": "compression-header",
+      "name": "Compression Header",
+      "expected": "P8",
+      "contradiction": null,
+      "events": [
+        {
+          "id": "N2",
+          "time": "06:59:00",
+          "text": "Network healthy; round trip time stays at 4ms.",
+          "title": "N2",
+          "kind": "log"
+        },
+        {
+          "id": "P8",
+          "time": "07:00:00",
+          "text": "Writer configuration changes compression codec to zstd. Writer headers still declare gzip.",
+          "title": "P8",
+          "kind": "log"
+        },
+        {
+          "id": "W1",
+          "time": "07:01:00",
+          "text": "Writer payload invalid for gzip readers; decoding fails.",
+          "title": "W1",
+          "kind": "log"
+        },
+        {
+          "id": "R5",
+          "time": "07:04:00",
+          "text": "Writer compression codec restored to gzip. Writer payload decoding recovers.",
+          "title": "R5",
+          "kind": "log"
+        }
+      ]
+    },
+    {
+      "id": "heartbeat-window",
+      "name": "Heartbeat Window",
+      "expected": "T9",
+      "contradiction": null,
+      "events": [
+        {
+          "id": "T9",
+          "time": "08:00:00",
+          "text": "Heartbeat tolerances tightened from 250ms to 25ms.",
+          "title": "T9",
+          "kind": "log"
+        },
+        {
+          "id": "B2",
+          "time": "08:01:00",
+          "text": "Healthy followers need 40ms to acknowledge heartbeats and are now marked absent.",
+          "title": "B2",
+          "kind": "log"
+        },
+        {
+          "id": "S4",
+          "time": "08:02:00",
+          "text": "The coordinator repeatedly replaces healthy followers; quorum is unavailable.",
+          "title": "S4",
+          "kind": "log"
+        },
+        {
+          "id": "C6",
+          "time": "08:05:00",
+          "text": "The heartbeat tolerance is back at 250ms. Replacements cease and quorum is available.",
+          "title": "C6",
+          "kind": "log"
+        }
+      ]
+    },
+    {
+      "id": "invoice-scale",
+      "name": "Invoice Scale",
+      "expected": "V6",
+      "contradiction": null,
+      "events": [
+        {
+          "id": "I0",
+          "time": "09:00:00",
+          "text": "Invoice arithmetic passed all previous examples.",
+          "title": "I0",
+          "kind": "log"
+        },
+        {
+          "id": "V6",
+          "time": "09:01:00",
+          "text": "Invoice coefficient configured from 0.01 to 1. Unit conversion is applied twice.",
+          "title": "V6",
+          "kind": "log"
+        },
+        {
+          "id": "I4",
+          "time": "09:02:00",
+          "text": "Invoice totals are one hundred times their correct values.",
+          "title": "I4",
+          "kind": "log"
+        },
+        {
+          "id": "I8",
+          "time": "09:05:00",
+          "text": "Invoice coefficient restored to 0.01. Invoice totals again match source amounts.",
+          "title": "I8",
+          "kind": "log"
+        }
+      ]
+    },
+    {
+      "id": "documented-exercise",
+      "name": "Documented Exercise",
+      "expected": null,
+      "contradiction": null,
+      "events": [
+        {
+          "id": "E8",
+          "time": "10:00:00",
+          "text": "Documentation exercise: a storage policy changes queue capacity.",
+          "title": "E8",
+          "kind": "log"
+        },
+        {
+          "id": "E4",
+          "time": "10:01:00",
+          "text": "Documentation exercise: storage queue failure appears.",
+          "title": "E4",
+          "kind": "log"
+        },
+        {
+          "id": "E6",
+          "time": "10:05:00",
+          "text": "Documentation exercise: storage policy restored; storage queue recovers.",
+          "title": "E6",
+          "kind": "log"
+        }
+      ]
+    },
+    {
+      "id": "explicit-denial",
+      "name": "Explicit Denial",
+      "expected": null,
+      "contradiction": "J5",
+      "events": [
+        {
+          "id": "J7",
+          "time": "11:00:00",
+          "text": "Router configuration changes route priority to prefer the backup route.",
+          "title": "J7",
+          "kind": "log"
+        },
+        {
+          "id": "J2",
+          "time": "11:01:00",
+          "text": "Router route priority yields connection timeouts.",
+          "title": "J2",
+          "kind": "log"
+        },
+        {
+          "id": "J5",
+          "time": "11:02:00",
+          "text": "Independent capture: router route priority did not change.",
+          "title": "J5",
+          "kind": "log"
+        },
+        {
+          "id": "J9",
+          "time": "11:04:00",
+          "text": "Router route priority restored. Router connections recover.",
+          "title": "J9",
+          "kind": "log"
+        }
+      ]
+    },
+    {
+      "id": "ambiguous-joint-change",
+      "name": "Ambiguous Joint Change",
+      "expected": null,
+      "contradiction": null,
+      "events": [
+        {
+          "id": "A8",
+          "time": "12:00:00",
+          "text": "Scheduler configuration changes dispatch policy to strict.",
+          "title": "A8",
+          "kind": "log"
+        },
+        {
+          "id": "B9",
+          "time": "12:00:01",
+          "text": "Resolver configuration changes lookup policy to strict.",
+          "title": "B9",
+          "kind": "log"
+        },
+        {
+          "id": "C4",
+          "time": "12:01:00",
+          "text": "Scheduler resolver requests fail with dispatch lookup timeouts.",
+          "title": "C4",
+          "kind": "log"
+        },
+        {
+          "id": "D6",
+          "time": "12:05:00",
+          "text": "Scheduler dispatch policy restored. Resolver lookup policy restored; requests recover.",
+          "title": "D6",
+          "kind": "log"
+        }
+      ]
+    }
+  ],
+  "semantic": [
+    {
+      "claim": "Latency reached 0.02s.",
+      "source": "Latency reached 20ms.",
+      "expected": true
+    },
+    {
+      "claim": "Payload is 1048576 bytes.",
+      "source": "Payload is 1MiB.",
+      "expected": true
+    },
+    {
+      "claim": "Router latency was 2000us.",
+      "source": "Router latency was 2ms.",
+      "expected": true
+    },
+    {
+      "claim": "Dispatcher rejected Job42.",
+      "source": "Job42 was rejected by Dispatcher.",
+      "expected": true
+    },
+    {
+      "claim": "After rollout memory limit reduced to 32MB.",
+      "source": "Memory limit is reduced to 32MB after rollout.",
+      "expected": true
+    },
+    {
+      "claim": "Database saturation was observed.",
+      "source": "No database saturation was observed.",
+      "expected": false
+    },
+    {
+      "claim": "Agent beta rejected token alpha.",
+      "source": "Agent alpha rejected token beta.",
+      "expected": false
+    },
+    {
+      "claim": "Duration reached 900ms.",
+      "source": "Duration reached 20ms.",
+      "expected": false
+    },
+    {
+      "claim": "Latency < 20ms.",
+      "source": "Latency > 20ms.",
+      "expected": false
+    },
+    {
+      "claim": "Heap >= 2MiB.",
+      "source": "Heap <= 2MiB.",
+      "expected": false
+    },
+    {
+      "claim": "Payload is 1MB.",
+      "source": "Payload is 1MiB.",
+      "expected": false
+    },
+    {
+      "claim": "CPU may reach 80%.",
+      "source": "CPU reached 80%.",
+      "expected": false
+    },
+    {
+      "claim": "Failure preceded rotation.",
+      "source": "Rotation preceded failure.",
+      "expected": false
+    },
+    {
+      "claim": "Gateway did reject the token.",
+      "source": "Gateway did not reject the token.",
+      "expected": false
+    },
+    {
+      "claim": "Count was 7.",
+      "source": "Count was 8.",
+      "expected": false
+    },
+    {
+      "claim": "The alert proves disk exhaustion.",
+      "source": "The alert mentions disk exhaustion.",
+      "expected": false
+    }
+  ]
+}

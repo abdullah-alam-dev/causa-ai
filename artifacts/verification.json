@@ -1,0 +1,30 @@
+{
+  "regression_tests": {
+    "passed": 58,
+    "failed": 0,
+    "command": "python -m unittest discover -s tests -v"
+  },
+  "production_build": {
+    "passed": true,
+    "command": "npm ci && npm run build",
+    "directory": "frontend",
+    "modules": 1573
+  },
+  "npm_audit": {
+    "vulnerabilities_reported": 0
+  },
+  "evidence_check": {
+    "passed": true,
+    "command": "python scripts/verify_evidence.py"
+  },
+  "security_check": {
+    "findings": 0,
+    "command": "python scripts/scan_secrets.py --history",
+    "note": "Fresh repository had no pre-existing Git history; scan repeated after initial commit before upload."
+  },
+  "live_evaluation": {
+    "reused_recorded_evidence": true,
+    "new_model_calls_during_preparation": 0
+  },
+  "license_added": false
+}
