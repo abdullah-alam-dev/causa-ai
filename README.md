@@ -1,4 +1,4 @@
-﻿<div align="center">
+<div align="center">
 
 # CausaAI
 ### Evidence-Driven AI Incident Investigator
@@ -12,7 +12,7 @@ Investigate software failures. Challenge explanations. Trace conclusions to evid
 ![Gemini](https://img.shields.io/badge/Gemini-Native_tool_calling-8E75B2?logo=googlegemini&logoColor=white)
 ![Tests](https://img.shields.io/badge/Regression_tests-58_passed-2EA44F)
 
-[Quick start](#quick-start) · [Architecture](#architecture) · [Measured results](#measured-results) · [Evaluation evidence](docs/evaluation.md)
+[**▶ Live demo**](https://abdullah-code-causa-ai.hf.space) · [Quick start](#quick-start) · [Architecture](#architecture) · [Measured results](#measured-results) · [Evaluation evidence](docs/evaluation.md)
 
 </div>
 
