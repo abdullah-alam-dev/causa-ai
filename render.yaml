@@ -1,0 +1,12 @@
+# Render Blueprint — one-click deploy of CausaAI (Docker, free plan).
+# Runs in offline mode by default (no API key required). Set GEMINI_API_KEY
+# in the Render dashboard to enable live Gemini investigations.
+services:
+  - type: web
+    name: causa-ai
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
