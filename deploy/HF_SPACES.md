@@ -6,6 +6,11 @@ launcher (`app.py` on the `hf-space` branch) that installs `requirements.txt`, i
 `backend.main:app` and serves it with the prebuilt `frontend/dist` from that branch. The
 Docker route below remains a supported alternative for a fresh Space or another host.
 
+The Space launcher also adds two hosting-layer protections without changing the evaluated
+engine: Gemini calls are retried twice on transient provider overload (HTTP 500/502/503/504;
+quota 429 is never retried), and every response carries security headers (CSP with
+`frame-ancestors` limited to the Space page, `nosniff`, `Referrer-Policy`, `Permissions-Policy`).
+
 ## What was verified locally (same steps the Docker build runs)
 
 - `npm ci && npm run build` in `frontend/` — succeeds (Vite 6, dist ~310 KB total).
