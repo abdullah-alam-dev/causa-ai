@@ -14,6 +14,8 @@ Investigate software failures. Challenge explanations. Trace conclusions to evid
 
 [**▶ Live demo**](https://abdullah-code-causa-ai.hf.space) · [Quick start](#quick-start) · [Architecture](#architecture) · [Measured results](#measured-results) · [Evaluation evidence](docs/evaluation.md)
 
+<sub>The hosted demo runs in offline (deterministic) mode with no API key configured; selecting <strong>Gemini + skeptic</strong> there falls back to offline analysis with a visible notice.</sub>
+
 </div>
 
 CausaAI is an Applied AI Engineering workbench for investigating software incidents. It combines bounded Gemini tool calling, local evidence retrieval, adversarial synthesis and deterministic provenance checks. An interactive React dashboard makes hypotheses, source records, timelines and conditional counterfactuals inspectable.
@@ -32,7 +34,7 @@ CausaAI is an Applied AI Engineering workbench for investigating software incide
 - **Inspectable evidence:** TF-IDF retrieval, explicit-ID priority, diversity and temporal/context coverage. Source IDs, exact excerpts and rational quantity normalization are checked locally. Semantic support remains a model judgment.
 - **Counterfactuals with exposed assumptions:** a deterministic dependency model recomputes node states, load, capacity and incident thresholds after interventions. It does not claim to discover or prove real-world causality.
 - **Honest failure handling:** invalid live output restores the local evidence/search/hypothesis snapshot atomically. Offline mode offers conservative record-dependent leads and tools, without claiming general semantic understanding.
-- **A complete local application:** three demo incidents, custom JSON records and optional causal models, evidence inspection, timeline, search, report export and responsive layouts. No database, authentication, Docker or external infrastructure.
+- **A complete local application:** three demo incidents, custom JSON records and optional causal models, evidence inspection, timeline, search, report export and responsive layouts. No database, authentication or external infrastructure; Docker is optional (see [Deployment](#deployment)).
 
 ## Measured results
 
@@ -183,6 +185,10 @@ Run live scripts sequentially to respect process-local pacing. Results can vary;
 
 Optional Windows browser QA, with the server running and Chrome/Edge installed: `node scripts/browser-check.mjs`. Adding `--live` performs one real Gemini UI investigation and consumes quota. Browser captures and exports go to ignored run output.
 
+## Deployment
+
+The root `Dockerfile` builds the React frontend and serves it from FastAPI on `${PORT:-7860}`, in offline mode unless `GEMINI_API_KEY` is set as a host secret. `render.yaml` is a Render Blueprint for the same image. The [live demo](https://abdullah-code-causa-ai.hf.space) is hosted on Hugging Face Spaces; see [deploy/HF_SPACES.md](deploy/HF_SPACES.md).
+
 ## Repository map
 
 ```text
@@ -193,6 +199,8 @@ tests/               58 regressions; synthetic historical fixtures
 scripts/             Evidence checks, secret scan, live evaluation and browser QA
 artifacts/           Sanitized frozen benchmarks, traces and publication manifest
 docs/                Evaluation methodology, limitations and actual screenshots
+deploy/             Hugging Face Spaces deployment notes
+Dockerfile           Single-image build (frontend + API); render.yaml for Render
 .github/workflows/   API-free automated verification
 ```
 
