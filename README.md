@@ -14,7 +14,7 @@ Investigate software failures. Challenge explanations. Trace conclusions to evid
 
 [**▶ Live demo**](https://abdullah-code-causa-ai.hf.space) · [Quick start](#quick-start) · [Architecture](#architecture) · [Measured results](#measured-results) · [Evaluation evidence](docs/evaluation.md)
 
-<sub>The hosted demo runs in offline (deterministic) mode with no API key configured; selecting <strong>Gemini + skeptic</strong> there falls back to offline analysis with a visible notice.</sub>
+<sub>The hosted demo has live Gemini configured: choose <strong>Gemini + skeptic</strong> for a real model investigation. If the model is unavailable or over quota, the run falls back to offline analysis with a visible notice.</sub>
 
 </div>
 
