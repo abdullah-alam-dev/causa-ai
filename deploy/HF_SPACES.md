@@ -1,7 +1,10 @@
 # Deploying CausaAI to Hugging Face Spaces (Docker)
 
-Status: prepared and locally verified 2026-12-06. Not yet deployed — deployment requires
-account access (Hugging Face login + the GitHub publishing step).
+Status: deployed at https://abdullah-code-causa-ai.hf.space (offline mode, no API key
+configured). The live Space does not use the Docker SDK described below: it runs a Gradio SDK
+launcher (`app.py` on the `hf-space` branch) that installs `requirements.txt`, imports
+`backend.main:app` and serves it with the prebuilt `frontend/dist` from that branch. The
+Docker route below remains a supported alternative for a fresh Space or another host.
 
 ## What was verified locally (same steps the Docker build runs)
 
