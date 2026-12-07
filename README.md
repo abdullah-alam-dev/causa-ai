@@ -1,3 +1,7 @@
+<p align="center"><a href="https://abdullah-code-causa-ai.hf.space"><img src="docs/assets/card.svg" width="100%" alt="CausaAI — open the live demo"/></a></p>
+
+<p align="center"><a href="https://abdullah-code-causa-ai.hf.space"><img src="https://img.shields.io/badge/%E2%96%B6_Open_the_live_demo_%E2%80%94_pick_an_incident,_choose_Gemini_%2B_skeptic-1d6b5a?style=for-the-badge&logoColor=white" alt="Open the live demo"/></a></p>
+
 <div align="center">
 
 # CausaAI
