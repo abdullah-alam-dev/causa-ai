@@ -199,7 +199,7 @@ tests/               58 regressions; synthetic historical fixtures
 scripts/             Evidence checks, secret scan, live evaluation and browser QA
 artifacts/           Sanitized frozen benchmarks, traces and publication manifest
 docs/                Evaluation methodology, limitations and actual screenshots
-deploy/             Hugging Face Spaces deployment notes
+deploy/              Hugging Face Spaces deployment notes
 Dockerfile           Single-image build (frontend + API); render.yaml for Render
 .github/workflows/   API-free automated verification
 ```
