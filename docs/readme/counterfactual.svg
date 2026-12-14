@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img"><style>
+@keyframes scan{0%,100%{transform:translate(0,0)}25%{transform:translate(120px,38px)}50%{transform:translate(40px,86px)}75%{transform:translate(-90px,40px)}}
+@keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes dash{to{stroke-dashoffset:-40}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.15}}
+@keyframes rise{0%{transform:translateY(14px);opacity:0}18%,82%{transform:translateY(0);opacity:1}100%{transform:translateY(-10px);opacity:0}}
+.scan{animation:scan 9s ease-in-out infinite}.pulse{animation:pulse 2.4s ease-in-out infinite}
+.wire{stroke-dasharray:6 6;animation:dash 1.6s linear infinite}.blink{animation:blink 1.8s infinite}
+.rise{animation:rise 7s ease-in-out infinite}
+</style>
+<defs><linearGradient id="bg" x1="0" x2="1"><stop offset="0" stop-color="#0a0f24"/><stop offset="1" stop-color="#160b2a"/></linearGradient></defs>
+<rect width="1200" height="300" rx="24" fill="url(#bg)"/>
+<text x="600" y="48" text-anchor="middle" font-size="24" font-weight="700" fill="#fff" font-family="Segoe UI,system-ui,-apple-system,Helvetica,Arial,sans-serif">What if it hadn't happened?</text>
+<g stroke-width="3" fill="none">
+<path class="wire" d="M140,150 C360,150 430,86 640,86" stroke="#38bdf8"/>
+<path class="wire" d="M140,150 C360,150 430,150 640,150" stroke="#f59e0b"/>
+<path class="wire" d="M140,150 C360,150 430,214 640,214" stroke="#a78bfa"/></g>
+<circle cx="140" cy="150" r="30" fill="#172554" stroke="#fbbf24" stroke-width="3"/>
+<text x="140" y="157" text-anchor="middle" font-size="15" fill="#fff" font-family="Segoe UI,system-ui,-apple-system,Helvetica,Arial,sans-serif">incident</text>
+<g><rect x="650" y="59" width="410" height="54" rx="14" fill="#101a3d" stroke="#38bdf8"/><text x="676" y="92" font-size="19" fill="#e2e8f0" font-family="Segoe UI,system-ui,-apple-system,Helvetica,Arial,sans-serif">No deploy → checkout stays healthy</text><circle class="pulse" cx="1024" cy="86" r="8" fill="#38bdf8" style="animation-delay:0s"/></g><g><rect x="650" y="123" width="410" height="54" rx="14" fill="#101a3d" stroke="#f59e0b"/><text x="676" y="156" font-size="19" fill="#e2e8f0" font-family="Segoe UI,system-ui,-apple-system,Helvetica,Arial,sans-serif">Half traffic → errors halve, queue drains</text><circle class="pulse" cx="1024" cy="150" r="8" fill="#f59e0b" style="animation-delay:0.6s"/></g><g><rect x="650" y="187" width="410" height="54" rx="14" fill="#101a3d" stroke="#a78bfa"/><text x="676" y="220" font-size="19" fill="#e2e8f0" font-family="Segoe UI,system-ui,-apple-system,Helvetica,Arial,sans-serif">Rollback → recovery in minutes</text><circle class="pulse" cx="1024" cy="214" r="8" fill="#a78bfa" style="animation-delay:1.2s"/></g>
+<text x="600" y="282" text-anchor="middle" font-size="16" fill="#94a3b8" font-family="Segoe UI,system-ui,-apple-system,Helvetica,Arial,sans-serif">Counterfactual branches, simulated from the same evidence — max 2 model calls, no retries.</text></svg>

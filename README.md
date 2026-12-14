@@ -1,5 +1,8 @@
 <div align="center">
 
+<img src="docs/readme/hero.svg" width="100%" alt="Animated CausaAI evidence board: magnifier scanning connected incident nodes to the root cause — cross-examines its own conclusions"/>
+
+
 <a href="https://abdullah-code-causa-ai.hf.space"><img src="docs/assets/card.svg" width="100%" alt="CausaAI — open the live demo"/></a>
 
 # 🔍 CausaAI
@@ -17,6 +20,8 @@
 | 🕵️ 2 model calls max | 🎯 6/6 root causes found | 🛡️ 0/6 false accusations | 📎 100% valid citations | ✅ 58 tests |
 |:---:|:---:|:---:|:---:|:---:|
 | bounded, no retries | on the frozen diagnostic set | on adversarial cases | checked locally, every run | no API key needed to run them |
+
+<img src="docs/readme/counterfactual.svg" width="100%" alt="Animated counterfactual branches splitting from one incident into three simulated outcomes"/>
 
 ## [▶ Open the live demo — pick an incident, choose *Gemini + skeptic*](https://abdullah-code-causa-ai.hf.space)
 
@@ -220,6 +225,8 @@ Dockerfile           Single-image build (frontend + API); render.yaml for Render
 ```
 
 ---
+
+<img src="docs/readme/divider.svg" width="100%" alt=""/>
 
 ## ⚖️ Honest limitations
 
