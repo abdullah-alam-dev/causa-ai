@@ -1,9 +1,6 @@
 <div align="center">
 
-<img src="docs/readme/hero.svg" width="100%" alt="Animated CausaAI evidence board: magnifier scanning connected incident nodes to the root cause — cross-examines its own conclusions"/>
-
-
-<a href="https://abdullah-code-causa-ai.hf.space"><img src="docs/assets/card.svg" width="100%" alt="CausaAI — open the live demo"/></a>
+<a href="https://abdullah-code-causa-ai.hf.space"><img src="docs/readme/hero-causa.svg" width="100%" alt="CausaAI cinematic evidence board: deploy, latency, errors and queue nodes wired to a pulsing ROOT CAUSE core under a sweeping magnifier — cross-examines its own conclusions"/></a>
 
 # 🔍 CausaAI
 ### *The AI investigator that cross-examines its own conclusions.*
@@ -17,19 +14,21 @@
 [![Gemini](https://img.shields.io/badge/Gemini-native_tool_calling-8E75B2?logo=googlegemini&logoColor=white)](https://ai.google.dev/)
 [![Tests](https://img.shields.io/badge/tests-58_passing-2EA44F?logo=pytest&logoColor=white)](#-the-proof)
 
+<img src="docs/readme/proof-strip.svg" width="100%" alt="Proof strip: 6/6 root causes, 0/6 false accusations, 100% valid citations, max 2 model calls, 58 tests"/>
+
 | 🕵️ 2 model calls max | 🎯 6/6 root causes found | 🛡️ 0/6 false accusations | 📎 100% valid citations | ✅ 58 tests |
 |:---:|:---:|:---:|:---:|:---:|
 | bounded, no retries | on the frozen diagnostic set | on adversarial cases | checked locally, every run | no API key needed to run them |
 
-<img src="docs/readme/counterfactual.svg" width="100%" alt="Animated counterfactual branches splitting from one incident into three simulated outcomes"/>
-
 ## [▶ Open the live demo — pick an incident, choose *Gemini + skeptic*](https://abdullah-code-causa-ai.hf.space)
 
-[**Your first 60 seconds**](#-your-first-60-seconds) · [**How it investigates**](#-how-it-investigates) · [**The proof**](#-the-proof) · [**Quick start**](#-quick-start) · [**Architecture**](#-architecture) · [**Honest limitations**](#-honest-limitations)
+[**Your first 60 seconds**](#-your-first-60-seconds) · [**How it investigates**](#-how-it-investigates) · [**Gallery**](#-gallery) · [**The proof**](#-the-proof) · [**Quick start**](#-quick-start) · [**Architecture**](#-architecture) · [**Honest limitations**](#-honest-limitations)
 
 <sub>The hosted demo has live Gemini configured. If the model is unavailable or over quota, the run falls back to offline analysis — with a visible notice, never silently.</sub>
 
 <br/>
+
+<img src="docs/readme/investigation-story.svg" width="100%" alt="Animated investigation story: alert fires, tools gather evidence, the skeptic challenges the hypothesis, counterfactual branches split, verdict with citations"/>
 
 <img src="docs/screenshots/investigation.png" alt="CausaAI dashboard showing a live Gemini investigation with citations and causal assumptions" width="94%"/>
 
@@ -100,14 +99,24 @@ sequenceDiagram
 
 The first call sees up to six retrieved records plus an ID/time/title/kind manifest; the second sees the union with up to 24 adaptively retrieved records. Small incidents can be retrieved in full; omitted records remain explicitly unreviewed. No evaluation labels or simulation graphs leak into investigation reasoning. Causal event edges impose source-time ordering; observation, intervention, and recovery references stay distinct. These checks constrain output integrity — they are not a semantic oracle, and CausaAI never pretends otherwise.
 
-<details>
-<summary><strong>📸 Counterfactual lab and mobile layout</strong></summary>
+---
 
-![Deterministic counterfactual workflow](docs/screenshots/counterfactual.png)
+## 📸 Gallery
 
-![Mobile investigation layout](docs/screenshots/mobile.png)
+| The investigation | The counterfactual lab |
+|:---:|:---:|
+| ![CausaAI dashboard showing a live Gemini investigation with citations and causal assumptions](docs/screenshots/investigation.png) | ![Deterministic counterfactual workflow](docs/screenshots/counterfactual.png) |
+| *Supported diagnosis, source citations, causal assumptions, two-call trace.* | *Intervene on the model; every assumption exposed, outcomes recomputed.* |
 
-</details>
+<div align="center">
+
+<img src="docs/screenshots/mobile.png" alt="Mobile investigation layout" width="46%"/>
+
+<sub><i>The same interrogation, pocket-sized — responsive mobile layout.</i></sub>
+
+<img src="docs/readme/counterfactual.svg" width="100%" alt="Animated counterfactual branches splitting from one incident into three simulated outcomes"/>
+
+</div>
 
 ---
 
@@ -226,7 +235,7 @@ Dockerfile           Single-image build (frontend + API); render.yaml for Render
 
 ---
 
-<img src="docs/readme/divider.svg" width="100%" alt=""/>
+<img src="docs/readme/divider-tape.svg" width="100%" alt="Evidence tape divider: evidence, skeptic, verdict, proof"/>
 
 ## ⚖️ Honest limitations
 
